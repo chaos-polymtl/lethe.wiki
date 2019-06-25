@@ -1,3 +1,5 @@
+# [[images/logo_v5.png]]
+
 Welcome to the Lethe wiki!
 
 Lethe is an open source CFD code for flow and particulate flow simulations.
