@@ -10,3 +10,4 @@ Lethe is based on the following frameworks:
 * dealii (https://www.dealii.org/ and https://github.com/dealii/dealii)
 * Trilinos (https://github.com/trilinos/Trilinos)
 * p4est (https://github.com/cburstedde/p4est)
+
