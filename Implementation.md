@@ -1,4 +1,3 @@
 Lethe code is written in c++ language using the dealii library. For every flow problem, the geometry is either defined using dealii functions or using gmsh software to create the meshes.
 The parameter file containing the description of the boundary conditions, initial conditions, output file name, end time of the simulation, FEM space order, and dimension, linear solver and non-linear solver parameters, etc. are defined.
-The lethe repository is cloned on the local computer on the terminal and the code is edited using the Qtcreator editor. 
-After the compilation of the code using the build option in the editor, the simulation is run by using the name of the executable file and the parameter file.
+The lethe repository is cloned on the local computer on the terminal and after the compilation of the code using the build option in the editor, the simulation is run by using the name of the executable file and the parameter file.
