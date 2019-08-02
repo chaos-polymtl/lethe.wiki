@@ -31,6 +31,10 @@ Steps of the procedures are numbered as such. Classes indicate functions that mu
 
  Evaluate the gradient of the shape functions at the location of the quadrature points
 
- ### Function 1.5 - 
+ ### Function 1.5 - Interpolation of a variable in a triangle
+ 
+ ### Function 1.6 - Gradient of a variable
+
+ 
 
  
