@@ -4,13 +4,19 @@ Lethe can be installed on Linux either on a dedicated machine or on a virtual ma
 Lethe has been tested on numerous distributions, including Ubuntu 18.04 LTS and Centos 7
 
 The installation of Lethe consists in three major steps:
-* Installation of dealii dependency (p4est and trilinos)
+* Installation of dealii dependency (mpi, p4est and trilinos)
 * Installation of dealii
 * Installation of lethe
 
 Lethe cannot be installed without p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. Lethe generally supports the lastest release of the dealii library.
 
 # 1. Installation of dealii dependencies
+
+## MPI
+
+MPI, for Message Passing Interface, is required for the installation of all components of Lethe. Therefore it should be the first thing you install. On most Linux based OS, MPI can be installed directly from your package manager. As an example, in Ubuntu:
+
+`sudo apt-get install libopenmpi-dev openmpi-bin openmpi-common`
 
 ## P4est
 
