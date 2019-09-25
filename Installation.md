@@ -50,7 +50,7 @@ Depending on how you have installed p4est and Trilinos, you may need to specify 
 
 * Compile dealii
 
-`$ make -j install`
+`$ make -j<nprocessor> install`
 
 * Create an environment variable for the DEALII directory. 
 
