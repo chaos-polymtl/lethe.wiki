@@ -1,4 +1,4 @@
-The launching of an application required an executable, the solver, and a parameters file (.prm) that can refer to a mesh file (.msh). In the terminal, you must specify the solver and the parameters file this way "**solver parameter_file**" :
+The launching of an application requires an executable, the solver, and a parameters file (.prm) that can refer to a mesh file (.msh). In the terminal, you must specify the solver and the parameters file this way "**solver parameter_file**" :
 * For example, "./glsNS2d poiseuille2d.prm"
 
 # Parameters file (.prm) # 
