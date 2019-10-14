@@ -18,6 +18,13 @@ MPI, for Message Passing Interface, is required for the installation of all comp
 
 `sudo apt-get install libopenmpi-dev openmpi-bin openmpi-common`
 
+## numdiff
+
+numdiff is used within the automatic testing procedure of Lethe to compare files obtained through floating point arithmetic. Without numdiff, Lethe automatic tests may fail when they should not. Numdiff can be installed directly from your package manager.
+
+`sudo apt-get install numdiff`
+
+
 ## P4est
 
 To install p4est, the usual installation procedure of dealii can be followed:
@@ -76,5 +83,12 @@ Depending on how you have installed p4est and Trilinos, you may need to specify 
 or
 
 `cmake ../lethe -DCMAKE_BUILD_TYPE=Release`
+
+# 4. Testing your installation
+
+The validity of your installation can be tested by running Lethe test suite. Within the build folder, the test suite can be launched with the following command:
+
+`ctest -j<numprocs>`
+
 
 
