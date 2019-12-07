@@ -1,7 +1,7 @@
 # Installation
 
 Lethe can be installed on Linux either on a dedicated machine or on a virtual machine.
-Lethe has been tested on numerous distributions, including Ubuntu 18.04 LTS and Centos 7
+Lethe has been tested on numerous distributions, including Ubuntu 18.04 LTS, Centos 7 and Manjaro.
 
 The installation of Lethe consists in three major steps:
 * Installation of dealii dependency (mpi, p4est and trilinos)
