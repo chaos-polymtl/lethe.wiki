@@ -1,8 +1,8 @@
-The folder structure of Lethe is relatively complex. Once you have cloned and compiled Lethe, it is normal that you might be confused as to the meaning of the various folder in the cloned directory (the source) or in the build folder. This section of the wiki aims at demystifying these elements.
+The folder structure of Lethe is relatively complex. Once you have cloned and compiled Lethe, it is normal that you might be confused as to the meaning of the various folder in the cloned directory (which we will refer to as the lethe folder) or in the build folder. This section of the wiki aims at demystifying these elements.
 
-# The source folder
+# The lethe folder
 
-The source folder is the folder which has been cloned from github. At the top of the source folder, the following structure is present:
+The lethe folder is the folder which has been cloned from github. At the top of the source folder, the following structure is present:
 * `/applications `
 * `/applications_tests`
 * `/contrib`
@@ -25,3 +25,31 @@ The `/applications_tests` folder contains the functional tests for the applicati
 For example the `cylinder_gls` test is made of three files : `cylinder_gls.output`, which is the expected output, `cylinder_gls.prm`, which is the parameter file used to control the simulation (with the appropriate boundary conditions, etc.) and the `cylinder_structured.msh` file which is a GMSH mesh that is required for the simulation to run.
 
 You may notice that some outputs are preceded by a `mpirun=2` prefix. For example, the `mms-2d_gls.mpirun=2.output` file. This additional prefix indicates that the test will be run with two processors. If this prefix is not present, the test will always be run with a single processor. To ensure enhanced compatibility with the CI, tests should not use over 3 processors.
+
+## The include and the source folder
+
+The `include` folder houses the prototypes for all the functions and the classes within lethe whereas the `source` folder houses the source code. All the files within the `include` folder are `.h` files whereas all files within the source folder are `.cc`, as per the deal.II standards.
+
+It can readily be noticed that the include and source folder are subdivided in additional sub-directories. At the time of this writing the sub-directories are : 
+* `core`
+* `solvers`
+
+The content of Lethe is subdivided in modules which are generally independent of one another. This encapsulates furthermore the content of the software. The core module contains the core functionality of Lethe, whereas the solvers module contains the applications that are related to the finite element solution of multiphysics problem. The dependency between the module can only be uni-directional. For example, the solvers module requires the core module, but the core module could not require the solvers module.
+
+## The tests folder
+
+The `/tests` folder houses the unit tests for all of the modules of Lethe. The unit tests are different from the applications tests. Their scope is only to verify that a single class or functions behaves in the expected manner. They are used to test individual components of the Lethe and not complete applications. Hence, these tests are grouped by modules.
+
+## The prototypes folder
+
+The `/prototypes` folder houses temporary applications in Lethe. These applications are prototypes which are very close to the steps of deal.II. They are used to tests novel development before they are fully integrated within Lethe. The prototypes are not expected to be stable.
+
+## The contrib folder
+
+The `/contrib` folder houses various scripts which help for the maintenance of Lethe. It notably contains the `contrib/utilities/indent-all` script which can be used to automatically indent the entire Lethe source code to ensure that it adheres to the clang-format rules contained in the `/contrib folder
+
+## The logo folder
+
+The `/logo` folder is the simplest one, it houses the logo of Lethe in various format :)!
+
+
