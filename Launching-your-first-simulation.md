@@ -34,4 +34,5 @@ In these subsections, the control options of linear and non-linear solvers are s
 ## Post-Processing ##
 This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy or kinetic energy in the post-processing.
 
+# **Visualization** # 
 Once the solver executable and parameter file are provided, the simulation can be started. After finishing the simulation, user can open the output files (with extension .vtu in the test folder) using visualization software, such as ParaView.
