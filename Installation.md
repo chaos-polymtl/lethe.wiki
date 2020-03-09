@@ -40,7 +40,7 @@ The installation of Trilinos should be done using the installation procedure of 
 https://www.dealii.org/current/external-libs/trilinos.html
 
 ## Candi
-To install the dependencies by Candi, the procedure can be followed:
+To install the dependencies (mpi, p4est and trilinos) all together by Candi, the procedure can be followed:
 https://github.com/dealii/candi.git
 
 # 2. Installation of dealii
