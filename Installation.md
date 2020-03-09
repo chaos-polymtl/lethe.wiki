@@ -8,6 +8,8 @@ The installation of Lethe consists in three major steps:
 * Installation of dealii
 * Installation of lethe
 
+There are two methods to install the dependencies. They can be either installed manually or through candi. The candi.sh shell script can download, configure, build, and installs all the dependencies.Then dealii should be installed manually.
+
 Lethe cannot be installed without p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. Lethe generally supports the lastest release of the dealii library.
 
 # 1. Installation of dealii dependencies
@@ -36,6 +38,10 @@ https://www.dealii.org/current/external-libs/p4est.html
 The installation of Trilinos should be done using the installation procedure of dealii:
 
 https://www.dealii.org/current/external-libs/trilinos.html
+
+## Candi
+To install the dependencies by Candi the procedure can be followed:
+https://github.com/dealii/candi.git
 
 # 2. Installation of dealii
 
