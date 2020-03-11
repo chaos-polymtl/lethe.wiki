@@ -44,6 +44,13 @@ The `/tests` folder houses the unit tests for all of the modules of Lethe. The u
 
 The `/prototypes` folder houses temporary applications in Lethe. These applications are prototypes that are very close to the steps of deal.II. They are used to tests novel development before they are fully integrated within Lethe. The prototypes are not expected to be stable.
 
+When implementing a new prototype, the following should be done:
+* Copy the template folder to a new folder within the prototypes folder that bears the name of what you want to develop
+* Within the new folder, modify the CMakeLists.txt file to ensure that the name of the application has the name you want it to have. This is achieved my modifying the SET(TARGET "protype_template") line to SET(TARGET "my_project_name")
+* Modify the name of the .cc files so that it corresponds to the name of your prototype. All .cc and .h files will be detected automatically by the CMakeLists.txt GLOB instructions
+* Add the new folder to the list of prototypes to be taken into account by modifying the prototypes/CMakeLists.txt and adding a  ADD_SUBDIRECTORY(my_prototype)
+
+
 ## The contrib folder
 
 The `/contrib` folder houses various scripts that help for the maintenance of Lethe. It notably contains the `contrib/utilities/indent-all` script which can be used to automatically indent the entire Lethe source code to ensure that it adheres to the clang-format rules contained in the `/contrib folder
