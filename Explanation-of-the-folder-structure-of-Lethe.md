@@ -44,7 +44,7 @@ The `/tests` folder houses the unit tests for all of the modules of Lethe. The u
 
 The `/prototypes` folder houses temporary applications in Lethe. These applications are prototypes that are very close to the steps of deal.II. They are used to tests novel development before they are fully integrated within Lethe. The prototypes are not expected to be stable.
 
-When implementing a new prototype, the following should be done:
+The prototypes folder contains a template folder which contains a virgin prototype. Each prototype should be implemented within their own folder. When implementing a new prototype, the following should be done:
 * Copy the template folder to a new folder within the prototypes folder that bears the name of what you want to develop
 * Within the new folder, modify the CMakeLists.txt file to ensure that the name of the application has the name you want it to have. This is achieved my modifying the SET(TARGET "protype_template") line to SET(TARGET "my_project_name")
 * Modify the name of the .cc files so that it corresponds to the name of your prototype. All .cc and .h files will be detected automatically by the CMakeLists.txt GLOB instructions
