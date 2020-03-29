@@ -10,15 +10,6 @@ Lethe originally started that as a week-end project, but ended up slowly growing
 
 Note: Lethe would not exist without the thorough dedicated work of the deal.II authors. The authors of Lethe would like to emphasize that without deal.II, dedicated solvers like Lethe could not exist.
 
-Authors:
---------
-Main developer :
-- Bruno Blais (https://www.polymtl.ca/expertises/en/blais-bruno)
-
-Contributors:
-- Rajeshwari Kamble
-- Antoine Avrit
-
 Installation:
 ------------
 Lethe can be installed on Linux either on a dedicated machine or on a virtual machine.
@@ -30,4 +21,18 @@ The installation of Lethe consists in three major steps:
 * Installation of lethe
 
 Lethe cannot be installed without p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. Lethe generally supports the lastest release of the dealii library.
+
+Authors:
+--------
+Main developer :
+- Bruno Blais (https://www.polymtl.ca/expertises/en/blais-bruno)
+
+Contributors:
+- Antoine Avrit
+- Ghazaleh Mirakhori
+- Shahab Golshan
+- Lucka Barbeau
+- Valérie Bibeau
+- Simon Gauvin
+- Rajeshwari Kamble
 
