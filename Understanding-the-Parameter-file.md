@@ -2,11 +2,15 @@ Launching of an application requires an executable of the required solver, and a
 * For example, "./glsNS2d poiseuille2d.prm"
 
 # **Parameters file** (.prm) # 
-The parameter file is composed of different subsections that have meaningful titles. In the following, some subsections of a parameter template file are explained. To better understand the parameter file, the "mms2d_gls.prm" file will be used.
+The parameter file is composed of different subsections that have meaningful titles. In the following, some subsections of a parameter template file are explained. The complete options for the parameter file can be obtained by doing the following:
+Go to /lethe/build/applications/navier_stokes_parameter_template/
+and run the navier_stokes_parameter_template using the command ./navier_stokes_parameter_template.
+Two parameter files are obtained for 2D and 3D respectively. These files contain all options and information regarding the parameters.
+To better understand the parameter file, the "mms2d_gls.prm" file will be used.
 
 ## Simulation and IO Control ##
 This subsection contains the general information of the simulation, including method and the general output names.
-[[/images/1.png|ALT TEXT]]
+[[/images/1.png|width=100]]
 The available options for the set method are: 
 * steady
 * bdf1 (1st order backward differentiation)
