@@ -25,11 +25,14 @@ The set output name option allows the determination of the name of the output fi
 
 ## Physical Properties ##
 In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the "mms2d_gls.prm" file, the only physical property defined is the kinematic viscosity.
-[[/images/2.png|ALT TEXT]]
+
+[[/images/2.png|width=400px]]
 
 ## Mesh ##
 This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = gmsh.
-[[/images/3.png|ALT TEXT]]
+
+[[/images/3.png|width=400px]]
+
 The following choices for the mesh type are available:
 * gmsh
 * dealii 
@@ -46,7 +49,9 @@ In this subsection, the general information of the finite element method utilize
 
 ## Boundary conditions ##
 This subsection's purpose is defining the boundary conditions associated to the problem. 
-[[/images/4.png|ALT TEXT]]
+
+[[/images/4.png|width=400px]]
+
 * Number:
 This is the number of boundary conditions of the problem. Periodicity between 2 boundaries counts as 1 condition.
 * Type <slip|noslip|periodic|function>
@@ -59,7 +64,9 @@ If the problem being simulated has a known analytical solution, it can be added 
 
 ## Mesh Adaptation Control ##
 This subsection controls the mesh adaptation method.
-[[/images/5.png|ALT TEXT]]
+
+[[/images/5.png|width=400px]]
+
 The different options available for the type of mesh adaptation are:
 * none
 * uniform
@@ -70,7 +77,9 @@ If the option kelly is chosen, variables for kelly estimation should be specifie
 
 ## Linear Solver Control and Non-Linear Solver Control ##
 In these subsections, the control options of linear and non-linear solvers are specified. These control options may include solution method, maximum number of iterations, tolerance, residual precision and preconditioner information.
-[[/images/6.png|ALT TEXT]]
+
+[[/images/6.png|width=400px]]
+
 The options for iterative linear solver are:
 * gmres
 * bicgstab
