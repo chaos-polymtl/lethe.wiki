@@ -10,7 +10,7 @@ To better understand the parameter file, the "mms2d_gls.prm" file will be used.
 
 ## Simulation and IO Control ##
 This subsection contains the general information of the simulation, including method and the general output names.
-[[/images/1.png|ALT TEXT|width=400px]]
+[[/images/1.png|width=400px]]
 The available options for the set method are: 
 * steady
 * bdf1 (1st order backward differentiation)
