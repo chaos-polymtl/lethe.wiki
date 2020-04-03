@@ -6,5 +6,6 @@ Step 1: Create a folder to execute the solver. In this example, we are going to 
 * CMakeFiles 
 * Prototypes 
 * source 
-* tests 
+* tests
+ 
 Inside the folder applications, there is one folder for each type of solver from Lethe. In this case, we open the gls_navier_stokes_2d. Inside this folder, we found the solver itself. The solver is the executable file with that same name as the folder: gls_navier_stokes_2d. This executable file can then be copy and past in any folder of your choice where you wish to lunch your first simulation. In this example, we create a file named first_simulation on the desktop and run the solver from this folder.
