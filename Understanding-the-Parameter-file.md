@@ -1,17 +1,18 @@
-Launching of an application requires an executable of the required solver, and a parameters file (with extension .prm that can refer to a mesh file with extension .msh). After building Lethe, the solver executable files can be found in "$BUILD_FOLDER/applications" directory. For instance, gd_navier_stokes_2d executable is located in the gd_navier_stokes_2d directory. It is recommended to copy mentioned files (solver executable and parameter file) in a separate test folder for your first simulation. Open the terminal in the test folder. In the terminal, you must specify the solver and the parameter file in the following format: "**solver parameter_file**" :
-* For example, "./glsNS2d poiseuille2d.prm"
+Launching of an application requires an executable of the required solver, and a parameters file (with extension .prm if it uses the parameter file format, or .json if it uses the JSON file format). The parameter file controls all aspect of Lethe and drives the simulation. This section aims at describing the various parameters available within Lethe.
 
 # **Parameters file** (.prm) # 
-The parameter file is composed of different subsections that have meaningful titles. In the following, some subsections of a parameter template file are explained. The complete options for the parameter file can be obtained by doing the following:
-Go to /lethe/build/applications/navier_stokes_parameter_template/
-and run the navier_stokes_parameter_template using the command ./navier_stokes_parameter_template.
-Two parameter files are obtained for 2D and 3D respectively. These files contain all options and information regarding the parameters.
-To better understand the parameter file, the "mms2d_gls.prm" file will be used.
 
-## Simulation and IO Control ##
-This subsection contains the general information of the simulation, including method and the general output names.
+The parameter file is composed of different subsections that have meaningful titles. In the following, the subsections of a parameter template file are explained. The complete options for the parameter file can be obtained by doing the following:
+* Go to /lethe/build/applications/navier_stokes_parameter_template/
+* Run the navier_stokes_parameter_template using the command ./navier_stokes_parameter_template.
+Two parameter files are obtained for 2D and 3D respectively. These files contain all options and information regarding the parameters that can be used to run a simulation.
 
-[[/images/1.png|width=400px]]
+In the parameter file format, the parameters are established one by one using the following syntax: 'set time end = 10' would fixe the end time to 10. The arguments can be either doubles, integers, strings or a choice between a pre-defined number of variable.
+
+## Simulation Control ##
+This subsection contains the general information of the simulation, including the time integratin method and the general output names. It is the most commonly modified section for a simulation.
+
+
 
 The available options for the set method are: 
 * steady
