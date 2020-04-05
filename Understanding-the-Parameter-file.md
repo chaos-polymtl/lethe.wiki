@@ -101,6 +101,25 @@ end
 ## FEM ##
 In this subsection, the general information of the finite element method utilized in the simulation are specified. The interpolation orders of velocity and pressure, as well as other options for using high order mapping all over the simulation domain, are defined in this section.
 
+<pre><code>subsection FEM
+  # interpolation order pressure
+  set pressure order    = 1
+
+  # Apply high order mapping everywhere
+  set qmapping all      = false
+
+  # Number of quadrature points
+  set quadrature points = 0
+
+  # interpolation order velocity
+  set velocity order    = 1
+end
+</code></pre>
+
+* The `qmapping all` option enables the use of isoparametric elements everywhere in the domain. By default these are only used on the elements which have a boundary face
+
+* The `quadrature points` option controls the number of quadrature point. When a value less than 1 is given, the number of quadrature point is automatically defaulted to the velocity order+1
+
 ## Boundary conditions ##
 This subsection's purpose is defining the boundary conditions associated to the problem. 
 
