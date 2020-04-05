@@ -2,16 +2,53 @@ Launching of an application requires an executable of the required solver, and a
 
 # **Parameters file** (.prm) # 
 
-The parameter file is composed of different subsections that have meaningful titles. In the following, the subsections of a parameter template file are explained. The complete options for the parameter file can be obtained by doing the following:
+The parameter file is composed of different subsections that have meaningful titles. In the following, the principal subsections of a parameter template file are explained. The complete options for the parameter file can be obtained by doing the following:
 * Go to /lethe/build/applications/navier_stokes_parameter_template/
 * Run the navier_stokes_parameter_template using the command ./navier_stokes_parameter_template.
 Two parameter files are obtained for 2D and 3D respectively. These files contain all options and information regarding the parameters that can be used to run a simulation.
 
-In the parameter file format, the parameters are established one by one using the following syntax: 'set time end = 10' would fixe the end time to 10. The arguments can be either doubles, integers, strings or a choice between a pre-defined number of variable.
+In the parameter file format, the parameters are established one by one using the following syntax: 'set time end = 10' would fixe the end time to 10. The arguments can be either doubles, integers, strings or a choice between a pre-defined number of variable. In the parameter files, comments are preceded by the sharp symbol (e.g. '#comment').
 
 ## Simulation Control ##
 This subsection contains the general information of the simulation, including the time integratin method and the general output names. It is the most commonly modified section for a simulation.
 
+<pre><code>
+subsection simulation control
+  # Adaptative time-stepping <true|false>  
+  set adapt                = false
+
+  # Maximal number of vtu output files  
+  set group files          = 1
+
+  # Maximum CFL value  
+  set max cfl              = 1
+
+  # The kind of solver for the linear system. Choices are
+  # <steady|bdf1|bdf2|bdf3|sdirk2|sdirk3>.
+  set method               = steady
+
+  # Number of mesh adaptation (for steady simulations)
+  set number mesh adapt    = 0
+
+  # Output frequency
+  set output frequency     = 1
+
+  # File output prefix
+  set output name          = out
+
+  # File output prefix
+  set output path          = ./
+
+  # Subdivision of mesh cell in postprocessing
+  set subdivision          = 1
+
+  # Time step value
+  set time end             = 1
+
+  # Time step value
+  set time step            = 1.
+end
+</code></pre>
 
 
 The available options for the set method are: 
