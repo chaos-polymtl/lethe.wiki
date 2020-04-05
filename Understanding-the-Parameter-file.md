@@ -23,8 +23,8 @@ subsection simulation control
   # Maximum CFL value  
   set max cfl              = 1
 
-  # The kind of solver for the linear system. Choices are
-  # <steady|bdf1|bdf2|bdf3|sdirk2|sdirk3>.
+  # The time-stepping method.
+  # Choices are steady|bdf1|bdf2|bdf3|sdirk2|sdirk3.
   set method               = steady
 
   # Number of mesh adaptation (for steady simulations)
