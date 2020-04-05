@@ -123,22 +123,100 @@ end
 ## Boundary conditions ##
 This subsection's purpose is defining the boundary conditions associated to the problem. 
 
-[[/images/4.png|width=400px]]
+<pre><code>subsection boundary conditions
+  set number                  = 2
+  subsection bc 0
+        set type              = function
+        subsection u
+            set Function expression = -y
+        end
+        subsection v
+            set Function expression = x
+        end
+        subsection w
+            set Function expression = 0
+        end
+  end
+  subsection bc 1
+        set type              = noslip
+  end
+end
+</code></pre>
 
-* Number:
-This is the number of boundary conditions of the problem. Periodicity between 2 boundaries counts as 1 condition.
-* Type <slip|noslip|periodic|function>
+* `number`: This is the number of boundary conditions of the problem. Periodicity between 2 boundaries counts as 1 condition.
+* `type` is the type of the boundary condition. At the moment, only slip, no-slip, periodic and function are enabled. The function boundary condition enables one to set the individual value of u,v,w using a user-defined function. At the moment, these function can only depend on position (x,y,z) and not on time.
 
 ## Source term ##
 Possible present source terms can be added to the simulation using this subsection. With enabling the source term by setting the set enable = true, the specified function expression is added as a source term to the simulation.
 
+<pre><code>subsection source term
+  # Enable the calculation of the analytical solution and L2 error
+  set enable = true
+
+
+  subsection xyz
+    # Sometimes it is convenient to use symbolic constants in the expression
+    # that describes the function, rather than having to use its numeric value
+    # everywhere the constant appears. These values can be defined using this
+    # parameter, in the form `var1=value1, var2=value2, ...'.
+    # 
+    # A typical example would be to set this runtime parameter to
+    # `pi=3.1415926536' and then use `pi' in the expression of the actual
+    # formula. (That said, for convenience this class actually defines both
+    # `pi' and `Pi' by default, but you get the idea.)
+    set Function constants  = 
+
+    # The formula that denotes the function you want to evaluate for
+    # particular values of the independent variables. This expression may
+    # contain any of the usual operations such as addition or multiplication,
+    # as well as all of the common functions such as `sin' or `cos'. In
+    # addition, it may contain expressions like `if(x>0, 1, -1)' where the
+    # expression evaluates to the second argument if the first argument is
+    # true, and to the third argument otherwise. For a full overview of
+    # possible expressions accepted see the documentation of the muparser
+    # library at http://muparser.beltoforion.de/.
+    # 
+    # If the function you are describing represents a vector-valued function
+    # with multiple components, then separate the expressions for individual
+    # components by a semicolon.
+    set Function expression = 0; 0; 0 
+
+    # The names of the variables as they will be used in the function,
+    # separated by commas. By default, the names of variables at which the
+    # function will be evaluated are `x' (in 1d), `x,y' (in 2d) or `x,y,z' (in
+    # 3d) for spatial coordinates and `t' for time. You can then use these
+    # variable names in your function expression and they will be replaced by
+    # the values of these variables at which the function is currently
+    # evaluated. 
+    set Variable names      = x,y,t
+  end
+end
+</code></pre>
+
 ## Analytical Solution ##
 If the problem being simulated has a known analytical solution, it can be added in this section by first setting the set enable = true. This allows for calculation of the error in the simulation by comparing the analytical solution with the simulated results.
+
+<pre><code>subsection analytical solution
+  set enable                 = true
+    subsection uvw
+            set Function constants = eta=0.25, ri=0.25
+            set Function expression = eta*x; ri*y ; 0
+    end
+end
+</code></pre>
+
 
 ## Mesh Adaptation Control ##
 This subsection controls the mesh adaptation method.
 
-[[/images/5.png|width=400px]]
+<pre><code>subsection analytical solution
+  set enable                 = true
+    subsection uvw
+            set Function constants = eta=0.25, ri=0.25
+            set Function expression = eta*x; ri*y ; 0
+    end
+end
+</code></pre>
 
 The different options available for the type of mesh adaptation are:
 * none
@@ -147,6 +225,31 @@ The different options available for the type of mesh adaptation are:
 If the option kelly is chosen, variables for kelly estimation should be specified:
 * velocity
 * pressure
+
+
+## Restart ##
+This subsection controls the restart and checkpointing of the simulation.
+
+<pre><code>subsection restart
+  # Enable checkpointing
+  set checkpoint = false
+
+  # Prefix for the filename of checkpoints
+  set filename   = restart
+
+  # Frequency for checkpointing
+  set frequency  = 1
+
+  # Frequency for checkpointing
+  set restart    = false
+end
+</code></pre>
+
+* The `restart` option controls if the simulation will be restarted from a previous checkpoint
+* The `filename` option fixes the prefix of all the checkpointing files
+* The frequency controls the checkpointing frequency. Checkpointing is very intensive from an I/O point of view, consequently it should not be done at every iteration.
+* The `checkpoint` option enables (true) or disables (false) checkpointing.
+
 
 ## Linear Solver Control and Non-Linear Solver Control ##
 In these subsections, the control options of linear and non-linear solvers are specified. These control options may include solution method, maximum number of iterations, tolerance, residual precision and preconditioner information.
