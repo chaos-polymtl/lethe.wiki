@@ -12,8 +12,7 @@ In the parameter file format, the parameters are established one by one using th
 ## Simulation Control ##
 This subsection contains the general information of the simulation, including the time integratin method and the general output names. It is the most commonly modified section for a simulation.
 
-<pre><code>
-subsection simulation control
+<pre><code>subsection simulation control
   # Maximal number of vtu output files. 
   set group files          = 1
 
@@ -66,25 +65,38 @@ end
 
 
 ## Physical Properties ##
-In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the "mms2d_gls.prm" file, the only physical property defined is the kinematic viscosity.
+In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the CFD solver, the only physical property defined is the kinematic viscosity.
 
-[[/images/2.png|width=400px]]
+<pre><code>subsection physical properties
+  # Kinematic viscosity
+  set kinematic viscosity = 1
+end
+</code></pre>
+
 
 ## Mesh ##
 This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = gmsh.
 
-[[/images/3.png|width=400px]]
+<pre><code>subsection mesh
+  # GMSH file name
+  set file name          = none
+  set grid arguments     = -1 : 1 : false
+  set grid type          = hyper_cube
 
-The following choices for the mesh type are available:
-* gmsh
-* dealii 
-* primitive
-If the primitive type was chosen, the following grid types can be used:
-* hyper_cube
-* hyper_shell
-* cylinder
-However, if dealii option was chosen, then all triangulation options available within dealii can be implemented.
-The initial refinement number determines the number of refinement that the grid will undergo in the simulation.
+  # Initial refinement of the mesh
+  set initial refinement = 0
+
+  # Type of mesh Choices are <gmsh|dealii>.
+  set type               = dealii
+end
+</code></pre>
+
+* The following choices for the mesh type are available:
+    * gmsh. If the gmsh type is chosen, a `.msh` file generated from GMSH can be used. In this case, the grid file name must be specified in the `file name` variable.
+
+   * dealii. If the dealii type is chosen, dealii grid generator files can be used. For additional documentation on these grids, you can consult the [deal.II documentation](https://www.dealii.org/current/doxygen/deal.II/namespaceGridGenerator.html). In this case, the arguments for the grid generation are put in the `grid arguments` parameter. 
+
+* The initial refinement number determines the number of refinement that the grid will undergo in the simulation before the simulation is ran. This allows one to automatically refine a coarse grid.
 
 ## FEM ##
 In this subsection, the general information of the finite element method utilized in the simulation are specified. The interpolation orders of velocity and pressure, as well as other options for using high order mapping all over the simulation domain, are defined in this section.
