@@ -219,20 +219,40 @@ end
 ## Mesh Adaptation Control ##
 This subsection controls the mesh adaptation method.
 
-<pre><code>subsection analytical solution
-  set enable                 = true
-    subsection uvw
-            set Function constants = eta=0.25, ri=0.25
-            set Function expression = eta*x; ri*y ; 0
-    end
+<pre><code>subsection mesh adaptation
+  # Fraction of coarsened elements
+  set fraction coarsening  = 0.05
+
+  # Fraction of refined elements
+  set fraction refinement  = 0.1
+
+  # How the fraction of refinement/coarsening are interepretedChoices are
+  # <number|fraction>.
+  set fraction type        = number
+
+  # Frequency of the mesh refinement
+  set frequency            = 1
+
+  # Maximum number of elements
+  set max number elements  = 100000000
+
+  # Maximum refinement level
+  set max refinement level = 10
+
+  # Minimum refinement level
+  set min refinement level = 0
+
+  # Type of mesh adaptation. Choices are <none|uniform|kelly>.
+  set type                 = none
+
+  # Variable for kelly estimation. Choices are <velocity|pressure>.
+  set variable             = velocity
 end
 </code></pre>
 
-The different options available for the type of mesh adaptation are:
-* none
-* uniform
-* kelly
-If the option kelly is chosen, variables for kelly estimation should be specified:
+* Two `type` of mesh adaptation are available. The `uniform` mesh adaptation refines the mesh at every cell, whereas the `kelly` uses a kelly error estimator to decides which cell are refined. The fraction of cell that are refined and coarsened are controlled with the `fraction refinement` and `fraction coarsening` parameters. Note that a cell cannot be coarsened more than it's initial level. Consequently, adaptatively refined simulations should start with a mesh as coarse as possible. The maximal and minimal refinement level reachable for a cell are controlled with the `max refinement` and `min refinement` parameters.
+
+If the option kelly is chosen, variables for use for the kelly estimation should be specified:
 * velocity
 * pressure
 
@@ -260,6 +280,33 @@ end
 * The frequency controls the checkpointing frequency. Checkpointing is very intensive from an I/O point of view, consequently it should not be done at every iteration.
 * The `checkpoint` option enables (true) or disables (false) checkpointing.
 
+## Non-Linear Solver Control ##
+The Navier-Stokes equations (and other) are non-linear equation. This section controls the non-linear solver used within lethe.
+
+<pre><code>subsection non-linear solver
+  # Maximum number of Newton Iterations
+  set max iterations     = 10
+
+  # Number of digits displayed when showing residuals
+  set residual precision = 4
+
+  # Time steps to skip before rebuilding the matrix
+  set skip iterations    = 1
+
+  # Non-linear solver that will be used Choices are <newton|skip_newton>.
+  set solver             = newton
+
+  # Newton solver tolerance
+  set tolerance          = 1e-6
+
+  # State whether from the non-linear solver should be printed Choices are
+  # <quiet|verbose>.
+  set verbosity          = verbose
+end
+</code></pre>
+
+* Lethe currently has two `solver` for non-linear equations. The `newton` solver is a Newton-Raphson solver which recalculates the jacobian matrix at every iteration. the `skip_newton` solver recalculates the jacobian matrix at a `skip iterations` frequency. The newton solver should be used for linear problems wheras the `skip_newton` solver is indicated for transient problems, especially if the time step is small.
+* The `verbosity` options enables the display of the residual at each non-linear iteration. This allow ones to monitor how the non-linear iterations are progressing.
 
 ## Linear Solver Control and Non-Linear Solver Control ##
 In these subsections, the control options of linear and non-linear solvers are specified. These control options may include solution method, maximum number of iterations, tolerance, residual precision and preconditioner information.
