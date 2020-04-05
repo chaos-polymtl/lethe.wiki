@@ -386,7 +386,34 @@ end
 
 
 ## Post-Processing ##
-This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy or kinetic energy in the post-processing.
+This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy or kinetic energy in the post-processing. When this post-processing is enabled, text files are written for the various variables (e.g. enstrophy, kinetic energy, etc.) at a frequency controlled by `output frequency`. The post-processing variables are not expensive to calculate and are thus calculated at every iteration.
+
+<pre><code>subsection post-processing
+  # Enable calculation of total enstrophy
+  set calculate enstrophy      = false
+
+  # Enable calculation of total kinetic energy
+  set calculate kinetic energy = false
+
+  # Calculation frequency
+  set calculation frequency    = 1
+
+  # File output enstrophy
+  set enstrophy name           = enstrophy
+
+  # File output kinetic energy
+  set kinetic energy name      = kinetic_energy
+
+  # Output frequency
+  set output frequency         = 1
+
+  # State whether from the post-processing values should be printed Choices
+  # are <quiet|verbose>.
+  set verbosity                = quiet
+end
+</code></pre>
+
+
 
 # **Visualization** # 
 Once the solver executable and parameter file are provided, the simulation can be started. After finishing the simulation, user can open the output files (with extension .vtu in the test folder) using visualization software, such as ParaView.
