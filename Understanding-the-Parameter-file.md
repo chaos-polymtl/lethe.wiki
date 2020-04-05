@@ -308,23 +308,82 @@ end
 * Lethe currently has two `solver` for non-linear equations. The `newton` solver is a Newton-Raphson solver which recalculates the jacobian matrix at every iteration. the `skip_newton` solver recalculates the jacobian matrix at a `skip iterations` frequency. The newton solver should be used for linear problems wheras the `skip_newton` solver is indicated for transient problems, especially if the time step is small.
 * The `verbosity` options enables the display of the residual at each non-linear iteration. This allow ones to monitor how the non-linear iterations are progressing.
 
-## Linear Solver Control and Non-Linear Solver Control ##
-In these subsections, the control options of linear and non-linear solvers are specified. These control options may include solution method, maximum number of iterations, tolerance, residual precision and preconditioner information.
+## Linear Solver Control ##
+In these subsections, the control options of linear solvers are specified. These control options may include solution method, maximum number of iterations, tolerance, residual precision and preconditioner information.
 
-[[/images/6.png|width=400px]]
+Lethe currently supports three core solution strategy or `method` : 
+* GMRES solver + ILU preconditioning. This is set by `method = gmres`
+* GMRES solver + AMG preconditioning. This is set by `method = amg`
+* BiCGStab solver + ILU preconditioning. This is set by `method = bicgstab`
 
-The options for iterative linear solver are:
-* gmres
-* bicgstab
-* amg
+For all methods, a number of parameters to control the preconditioner can be set.
+
 On coarse meshes, the gmres/bicgstab solver with ILU preconditioning is more efficient. As the number of mesh elements increase, the amg solver is the most efficient. Generally, at 1M elements,
 the amg solver always outperforms the gmres or bicgstab.
-The options for the non-linear solver are: 
-* newton
-* skip_newton
-State whether from the non-linear solver should be printed Choices are:
-* quiet
-* verbose
+
+<pre><code>subsection linear solver
+  # amg aggregation threshold
+  set amg aggregation threshold                 = 1e-14
+
+  # amg number of cycles
+  set amg n cycles                              = 1
+
+  # amg preconditioner ilu smoother/coarsener absolute tolerance
+  set amg preconditioner ilu absolute tolerance = 1e-12
+
+  # amg preconditioner ilu smoother/coarsener fill
+  set amg preconditioner ilu fill               = 1
+
+  # amg preconditioner ilu smoother/coarsener relative tolerance
+  set amg preconditioner ilu relative tolerance = 1.00
+
+  # amg smoother overlap
+  set amg smoother overlap                      = 1
+
+  # amg smoother sweeps
+  set amg smoother sweeps                       = 2
+
+  # amg w cycling. If this is set to true, W cycling is used. Otherwise, V
+  # cycling is used.
+  set amg w cycles                              = false
+
+  # Ilu preconditioner tolerance
+  set ilu preconditioner absolute tolerance     = 1e-6
+
+  # Ilu preconditioner fill
+  set ilu preconditioner fill                   = 1
+
+  # Ilu relative tolerance
+  set ilu preconditioner relative tolerance     = 1.00
+
+  # Maximum solver iterations
+  set max iters                                 = 1000
+
+  # The iterative solver for the linear system of equations. Choices are
+  # <gmres|bicgstab|amg|direct>. gmres is a GMRES iterative solver with ILU
+  # preconditioning. bicgstab is a BICGSTAB iterative solver with ILU
+  # preconditioning. amg is GMRES + AMG preconditioning with an ILU coarsener
+  # and smoother. On coarse meshes, the gmres/bicgstab solver with ILU
+  # preconditioning is more efficient. As the number of mesh elements
+  # increase, the amg solver is the most efficient. Generally, at 1M elements,
+  # the amg solver always outperforms the gmres or bicgstab
+  set method                                    = gmres
+
+  # Linear solver minimum residual
+  set minimum residual                          = 1e-8
+
+  # Linear solver residual
+  set relative residual                         = 1e-3
+
+  # Number of digits used when outputing the residual in the terminal
+  set residual precision                        = 6
+
+  # State whether output from solver runs should be printed. Choices are
+  # <quiet|verbose>.
+  set verbosity                                 = verbose
+end
+</code></pre>
+
 
 ## Post-Processing ##
 This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy or kinetic energy in the post-processing.
