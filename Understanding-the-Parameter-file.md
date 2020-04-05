@@ -206,6 +206,16 @@ end
 </code></pre>
 
 
+## Timer ##
+
+The timer section controls the frequency at which the timing of the simulation is output. Setting its value to `iteration` outputs the timing of all elements of the simulation at the end of each iteration. Setting its value to `end` outputs the timing all elements only at the end of the simulation. The timing can be disabled completly, which is necessary for the unit and functional tests.
+
+<pre><code>subsection timer
+  # Clock monitoring methods Choices are <none|iteration|end>.
+  set type = none
+end
+</code></pre>
+
 ## Mesh Adaptation Control ##
 This subsection controls the mesh adaptation method.
 
