@@ -14,14 +14,8 @@ This subsection contains the general information of the simulation, including th
 
 <pre><code>
 subsection simulation control
-  # Adaptative time-stepping <true|false>  
-  set adapt                = false
-
-  # Maximal number of vtu output files  
+  # Maximal number of vtu output files. 
   set group files          = 1
-
-  # Maximum CFL value  
-  set max cfl              = 1
 
   # The time-stepping method.
   # Choices are steady|bdf1|bdf2|bdf3|sdirk2|sdirk3.
@@ -33,7 +27,7 @@ subsection simulation control
   # Output frequency
   set output frequency     = 1
 
-  # File output prefix
+  # File output name
   set output name          = out
 
   # File output prefix
@@ -50,16 +44,26 @@ subsection simulation control
 end
 </code></pre>
 
+* The `group files` parameter controls the number of vtu files generated in a parallel simulation. This parameters allows to reduce the number of files generated when the simulation is ran with a large number of processors. Setting group files to 1 ensures that there is a single vtu file generated. In this case, the file is written using MPI IO functionnalities. The value for this parameter should always be a compromise between keeping  a low number of file but preventing excessive MPI communications.
 
-The available options for the set method are: 
-* steady
-* bdf1 (1st order backward differentiation)
-* bdf2 (2nd order backward differentiation)
-* bdf3 (3rd order backward differentiation)
-* sdirk2 (2nd order singly diagonally implicit Runge Kutta)
-* sdirk3 (3rd order singly diagonally implicit Runge Kutta)
+* The `method` parameter controls the time-stepping method use. The available options are: 
+    * steady (steady-state simulation)
+    * bdf1 (1st order backward differentiation)
+    * bdf2 (2nd order backward differentiation)
+    * bdf3 (3rd order backward differentiation)
+    * sdirk2 (2nd order singly diagonally implicit Runge Kutta)
+    * sdirk3 (3rd order singly diagonally implicit Runge Kutta)
 
-The set output name option allows the determination of the name of the output file of the simulation.
+* The `output frequency` controls after which number of iteration the results are written
+
+* The `output name` and `output path` control the name of the output files and the
+
+* The `subdivision` parameter enables sub-division of the mesh cells to enable visualization of high-order results with paraview
+
+* The `time end` parameter indicates at which value of the time to end the simulations if they are transient
+
+* The `time step` parameter controls the value of the time step. At the current moment, only constant time-stepping is supported by Lethe, but dynamic time-stepping controlled by the CFL is planned in the short term.
+
 
 ## Physical Properties ##
 In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the "mms2d_gls.prm" file, the only physical property defined is the kinematic viscosity.
