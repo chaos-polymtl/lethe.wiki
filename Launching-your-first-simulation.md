@@ -91,3 +91,6 @@ subsection boundary conditions
     end
 end
 </code></pre>
+In the boundary conditions section, "no slip" boundary condition was chosen for the first three boundaries, while the motion of the top wall is defined using function boundary condition. In the function boundary condition, the velocity in x direction is set equal to 1.
+The velocity distribution in the steady state is illustrated in the following:
+(Fig2)
