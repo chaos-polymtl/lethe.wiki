@@ -59,4 +59,35 @@ subsection mesh
     set initial refinement   = 6
 end
 </code></pre>
-
+As can be observed, the geometry is defined using a hyper_cube, starting from -1 to 1 in each direction and the initial number of refinements is set equal to 6.
+The boundary conditions of this simulation are also determined as:
+<pre><code>
+# --------------------------------------------------
+# Boundary Conditions
+#---------------------------------------------------
+subsection boundary conditions
+  set number                  = 4
+    subsection bc 0
+        set id                = 0
+        set type              = noslip
+    end
+    subsection bc 1
+        set id                = 1
+        set type              = noslip
+    end
+    subsection bc 2
+        set id                = 2
+        set type              = noslip
+    end
+    subsection bc 3
+        set id                = 3
+        set type              = function
+        subsection u
+            set Function expression = 1
+        end
+        subsection v
+            set Function expression = 0
+        end
+    end
+end
+</code></pre>
