@@ -45,7 +45,9 @@ Once the application has ran, the simulation results can be looked at by opening
 Lethe comes pre-packaged with some examples which are documented on the present wiki. We greatly encourage you to look at these examples to understand how Lethe can be used to solve CFD problems. For a more in-depth understanding of the parameter file, the reader can take a look at [this section of the wiki](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-file).
 # Example 1 : Cavity Flow
 In this example, flow of fluid in a two-dimensional square-shaped cavity is simulated using Lethe. The geometry and boundary conditions of the simulated system is illustrated in the following.
+
 (Fig1)
+
 In this case, only the upper wall boundary (ID = 3) moves in x direction with a constant velocity (u = 1 m/s) while the other boundaries are fixed (no slip boundary condition). Note the numbering method of the boundaries in Lethe format on this figure.
 We will use "gls_navier_stokes_2d" solver for this simulation. In the parameter handler file the geometry and mesh is determined as:
 <pre><code>
@@ -93,4 +95,5 @@ end
 </code></pre>
 In the boundary conditions section, "no slip" boundary condition was chosen for the first three boundaries, while the motion of the top wall is defined using function boundary condition. In the function boundary condition, the velocity in x direction is set equal to 1.
 The velocity distribution in the steady state is illustrated in the following:
+
 (Fig2)
