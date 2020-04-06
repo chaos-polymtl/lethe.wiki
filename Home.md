@@ -31,6 +31,7 @@ Contributors:
 - Antoine Avrit
 - Ghazaleh Mirakhori
 - Shahab Golshan
+- Toni El Geitani
 - Lucka Barbeau
 - Valérie Bibeau
 - Simon Gauvin
