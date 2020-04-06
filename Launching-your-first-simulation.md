@@ -43,5 +43,5 @@ Once the application has ran, the simulation results can be looked at by opening
 # Understanding the examples
 
 Lethe comes pre-packaged with some examples which are documented on the present wiki. We greatly encourage you to look at these examples to understand how Lethe can be used to solve CFD problems. For a more in-depth understanding of the parameter file, the reader can take a look at [this section of the wiki](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-file).
-# Example one : Cavity Flow
+# Example 1 : Cavity Flow
 In this example, flow of fluid in a two-dimensional square-shaped cavity is simulated using Lethe. The geometry and boundary conditions of the simulated system is illustrated in the following.
