@@ -101,7 +101,7 @@ The velocity distribution in the steady state is illustrated in the following:
 # Example 2 : Taylor-Couette Flow
 In fluid mechanics, Taylor-Couette flow is the name of a fluid flow in the gap between two long concentric cylinders with different rotational velocities. One or both of these cylinders may rotate along the axis, however generally it is assumed that outer cylinder is fixed, and the inner cylinder rotates with a constant velocity. For Taylor-Couette flow, an analytical solution of the Navier-Stokes equations can be found, although this solution is not stable for all ranges of operating conditions.
 
-We assumed that the inner cylinder rotates at a constant velocity, while the outer cylinder is fixed. The following figure shows the geometry of this problem and the corresponding boundary conditions.
+We assumed that the inner cylinder rotates at a constant velocity \Omega=1, while the outer cylinder is fixed. The following figure shows the geometry of this problem and the corresponding boundary conditions.
 
 [[images/9.png]]
 
