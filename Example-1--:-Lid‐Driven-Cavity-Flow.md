@@ -1,5 +1,3 @@
-# Example 1 : Cavity Flow
-
 In this example, flow of fluid in a two-dimensional square-shaped cavity is simulated using Lethe. The geometry and boundary conditions of the simulated system is illustrated in the following.
 
 [[images/7.png]]
