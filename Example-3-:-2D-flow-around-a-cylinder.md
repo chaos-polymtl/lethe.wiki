@@ -1,4 +1,4 @@
-In this example, a flow is passing across a fixed cylinder. The velocity profile of the flow is simulated. The parameter folder used is `cylinder_gls.prm`.
+In this example, a flow is passing across a fixed cylinder. The velocity profile of the flow is simulated. The parameter file used is `cylinder.prm`.
 
 The following schematic describes the simulation.
 
