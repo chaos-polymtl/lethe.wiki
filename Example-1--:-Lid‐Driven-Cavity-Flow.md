@@ -2,7 +2,7 @@ In this example, flow of fluid in a two-dimensional square-shaped cavity is simu
 
 [[images/7.png]]
 
-In this case, only the upper wall boundary (ID = 3) moves in x direction with a constant velocity (u = 1 m/s) while the other boundaries are fixed (no slip boundary condition). Note the numbering method of the boundaries in Lethe format on this figure.
+In this case, only the upper wall boundary (ID = 3) moves in x direction with a constant velocity (u = 1 m/s) while the other boundaries are fixed (no slip boundary condition). Note the numbering method of the boundaries in the native deal.II format on this figure.
 We will use "gls_navier_stokes_2d" solver for this simulation. In the parameter handler file the geometry and mesh is determined as:
 <pre><code>
 #---------------------------------------------------
@@ -48,6 +48,20 @@ subsection boundary conditions
 end
 </code></pre>
 In the boundary conditions section, "no slip" boundary condition was chosen for the first three boundaries, while the motion of the top wall is defined using function boundary condition. In the function boundary condition, the velocity in x direction is set equal to 1.
+
+First order elements are used for the velocity and the pressure:
+<pre><code>
+#---------------------------------------------------
+# FEM
+#---------------------------------------------------
+subsection FEM
+    set velocity order            = 1
+    set pressure order            = 1
+end
+</code></pre>
+
+Consequently, only the gls_navier_stokes_2d solver can be used for this test case. To use the gd_navier_stokes_2d solver, the velocity order should be set to two.
+
 The velocity distribution in the steady state is illustrated in the following:
 
 [[images/8.png]]
