@@ -1,4 +1,4 @@
-In fluid mechanics, Taylor-Couette flow is the name of a fluid flow in the gap between two long concentric cylinders with different rotational velocities. One or both of these cylinders may rotate along the axis, however generally it is assumed that outer cylinder is fixed, and the inner cylinder rotates with a constant velocity. For Taylor-Couette flow, an analytical solution of the Navier-Stokes equations can be found, although this solution is not stable for all ranges of operating conditions.
+In fluid mechanics, Taylor-Couette flow is the name of a fluid flow in the gap between two long concentric cylinders with different rotational velocities. One or both of these cylinders may rotate along the axis, however generally it is assumed that outer cylinder is fixed, and the inner cylinder rotates with a constant velocity. For Taylor-Couette flow, an analytical solution of the Navier-Stokes equations can be found, although this solution is not stable for all ranges of operating conditions and becomes instable at high Reynolds number.
 
 We assumed that the inner cylinder rotates at a constant velocity 
 '''Omega''', while the outer cylinder is fixed. The following figure shows the geometry of this problem and the corresponding boundary conditions.
@@ -6,7 +6,7 @@ We assumed that the inner cylinder rotates at a constant velocity
 [[images/9.png]]
 
 Note that the outer cylinder does not rotate, while the inner cylinder rotates anti-clockwise.
-Since the analytical solution of this problem is available, we add an analytical solution section to the parameter handler file which contains the solution. This analytical solution can be used to find the numerical simulation error.
+Since the analytical solution of this problem is available, we add an analytical solution section to the parameter handler file which contains the solution. This analytical solution can be used to find the numerical simulation error for the velocity and the pressure. 
 <pre><code>
 # --------------------------------------------------
 # Analytical Solution
@@ -14,13 +14,13 @@ Since the analytical solution of this problem is available, we add an analytical
 subsection analytical solution
   set enable                 = true
     subsection uvw
-            # A= -(eta_ * eta_) / (1. - eta_ * eta_);
-            # B= ri_ * ri_ / (1. - eta_ * eta_);
-            set Function constants = eta=0.25, ri=0.25
-            set Function expression = -sin(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)); cos(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)) ; 0
+            set Function constants = eta=0.25, ri=0.25, A=-0.06666666666666667, B=0.06666666666666666667
+            set Function expression = -sin(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)); cos(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)) ; A*A*(x^2+y^2)/2 + 2 *A*B *ln(sqrt(x^2+y^2)) - 0.5*B*B/(x^2+y^2)
     end
 end
 </pre></code>
+Note that three analytical solutions are set and are separated using semi-colon (";"). The analytical solutions are always set in the following order : `u ; v ; p`.
+
 If the user is interested in finding the torque on the outer cylinder, it can be specified in the subsection force of the parameter file:
 <pre><code>
 #---------------------------------------------------
