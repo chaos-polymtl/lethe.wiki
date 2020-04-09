@@ -21,6 +21,19 @@ end
 </pre></code>
 Note that three analytical solutions are set and are separated using semi-colon (";"). The analytical solutions are always set in the following order : `u ; v ; p`.
 
+In this problem, we use second order elements for velocity and first order elements for pressure (Q2-Q1).
+<pre><code>
+#---------------------------------------------------
+# FEM
+#---------------------------------------------------
+subsection FEM
+    set velocity order            = 2
+    set pressure order            = 1
+    set qmapping all              = true
+end
+</pre></code>
+Note that since the hyper-shell mesh is generated using deal.II, the entire mesh is isoparametric. Consequently, the `qmapping all` option is set to true.
+
 If the user is interested in finding the torque on the outer cylinder, it can be specified in the subsection force of the parameter file:
 <pre><code>
 #---------------------------------------------------
