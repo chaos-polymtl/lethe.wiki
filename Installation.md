@@ -77,7 +77,7 @@ Depending on how you have installed p4est and Trilinos, you may need to specify 
 
 # 3. Installation of lethe
 
-* Clone lethe from the official repository (https://github.com/dealii/dealii)
+* Clone lethe from the official repository (https://github.com/lethe-cfd/lethe)
 
 * Create a build folder at the same level as the lethe folder
 
