@@ -88,4 +88,4 @@ end
 </code></pre>
 
 This example should be solved using dem_3d solver.
-The particle are packed inside the defined circle:
+The particle are packed inside the defined sphere:
