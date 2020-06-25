@@ -89,3 +89,5 @@ end
 
 This example should be solved using dem_3d solver.
 The particle are packed inside the defined sphere:
+
+[[images/15.jpeg]]
