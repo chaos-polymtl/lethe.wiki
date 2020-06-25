@@ -86,3 +86,4 @@ end
 
 This example should be solved using dem_2d solver.
 The particle are packed inside the defined circle:
+[[images/14.png]]
