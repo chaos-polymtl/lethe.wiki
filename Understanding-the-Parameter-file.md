@@ -73,6 +73,23 @@ In this subsection, the physical properties of the materials present in the simu
 end
 </code></pre>
 
+## Initial Condition ##
+It is often necessary to set-up complex initial condition when simulating transient problems. Furthermore, setting a coherent initial condition can greatly help the convergence of steady-state problem. Lethe offers three different strategies to set initial conditions : Nodal (through a function), L2 projection (through a function) and viscous. The viscous strategy solves the same CFD problem but with a user-defined viscosity. This can allow the user to initialize the velocity field with a Stokes-like flow for which convergence can be obtained more easily.
+
+<pre><code>subsection initial condition
+ # Type of initial conditionChoices are <L2projection|viscous|nodal>.
+  set type      = nodal
+
+  # viscosity for viscous initial conditions
+  set viscosity = 1
+
+  subsection uvwp
+    set Function expression = 0; 0; 0; 0 # default: 0; 0; 0
+  end
+
+end
+</code></pre>
+
 
 ## Mesh ##
 This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = gmsh.
