@@ -76,8 +76,8 @@ end
 ## Initial Condition ##
 It is often necessary to set-up complex initial condition when simulating transient problems. Furthermore, setting a coherent initial condition can greatly help the convergence of steady-state problem. Lethe offers three different strategies to set initial conditions : Nodal (through a function), L2 projection (through a function) and viscous. The viscous strategy solves the same CFD problem but with a user-defined viscosity. This can allow the user to initialize the velocity field with a Stokes-like flow for which convergence can be obtained more easily.
 
-<pre><code>subsection initial condition
- # Type of initial conditionChoices are <L2projection|viscous|nodal>.
+<pre><code>subsection initial conditions
+ # Type of initial conditions. Choices are <L2projection|viscous|nodal>.
   set type      = nodal
 
   # viscosity for viscous initial conditions
@@ -86,9 +86,15 @@ It is often necessary to set-up complex initial condition when simulating transi
   subsection uvwp
     set Function expression = 0; 0; 0; 0 # default: 0; 0; 0
   end
-
 end
 </code></pre>
+
+* The `type` parameter indicates which strategy is used to impose the initial conditions. The choices are : `<L2projection|viscous|nodal>`
+
+* The `viscosity` parameter controls the viscosity that is  used to solver the Navier-Stokes equations when the viscous initial condition is chosen.
+
+* The `uvwp`section allows the use to select a function to set a nodal or L2 projection initial condition.
+
 
 
 ## Mesh ##
