@@ -93,9 +93,7 @@ end
 
 * The `viscosity` parameter controls the viscosity that is  used to solver the Navier-Stokes equations when the viscous initial condition is chosen.
 
-* The `uvwp`section allows the use to select a function to set a nodal or L2 projection initial condition.
-
-
+* The `uvwp` section allows the use to select a function to set a nodal or L2 projection initial condition.
 
 ## Mesh ##
 This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = gmsh.
