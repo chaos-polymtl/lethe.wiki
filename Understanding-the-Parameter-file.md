@@ -119,6 +119,34 @@ end
 
 * The initial refinement number determines the number of refinement that the grid will undergo in the simulation before the simulation is ran. This allows one to automatically refine a coarse grid.
 
+## Nitsche ##
+Using Lethe, you can also run a simulation using the Nitsche immersed boundary method. This subsection will hold the immersed mesh, called solid mesh (in the mesh subsection, see Mesh for more details). Beta is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, it normally has a value between 10 and 1000. This solid mesh can have a velocity, and this factor will also be considered when applying the conditions. If its movement is static, for example if you rotate a cylinder, the shape does not have to move within the fluid, therefore you could disable the particles motion. If the shape moves, you would need to enable it. If calculate forces on solid is set to true, it will calculate it and write it in the file of name solid force name. verbosity sets if the results will show in your terminal.
+
+<pre><code>subsection mesh
+  # Dealii mesh
+  subsection mesh
+	set type 			= dealii
+	set grid type 			= hyper_rectangle
+	set grid arguments 		= 0, 0, 0 : 1, 1, 1 : true
+	set initial refinement 		= 2
+  end
+
+  # Penalty parameter
+  set beta = 100
+	
+  # Immersed mesh's relative velocity 
+  subsection solid velocity
+	set Function expression 	= -y ; x ; 0
+  end
+  set enable particles motion		= false
+
+  #Calculate force on immersed mesh
+  set verbosity 			= verbose
+  set calculate forces on solid 	= true
+  set solid force name 			= force
+end
+</code></pre>
+
 ## FEM ##
 In this subsection, the general information of the finite element method utilized in the simulation are specified. The interpolation orders of velocity and pressure, as well as other options for using high order mapping all over the simulation domain, are defined in this section.
 
