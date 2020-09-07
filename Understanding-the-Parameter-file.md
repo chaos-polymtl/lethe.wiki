@@ -368,7 +368,7 @@ Lethe currently supports three core solution strategy or `method` :
 For all methods, a number of parameters to control the preconditioner can be set.
 
 On coarse meshes, the gmres/bicgstab solver with ILU preconditioning is more efficient. As the number of mesh elements increase, the amg solver is the most efficient. Generally, at 1M elements,
-the amg solver always outperforms the gmres or bicgstab.
+the amg solver always outperforms the gmres or bicgstab for 2D steady-state problems.
 
 <pre><code>subsection linear solver
   # amg aggregation threshold
@@ -407,6 +407,9 @@ the amg solver always outperforms the gmres or bicgstab.
 
   # Maximum solver iterations
   set max iters                                 = 1000
+
+  # Maximum number of krylov vectors for GMRES solver
+  set max krylov vectors                        = 30
 
   # The iterative solver for the linear system of equations. Choices are
   # <gmres|bicgstab|amg|direct>. gmres is a GMRES iterative solver with ILU
