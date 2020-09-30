@@ -51,7 +51,7 @@ subsection forces
     set output frequency      = 1         # Frequency of file update
 end
 </pre></code>
-For creating the geometry, hyper_shell function is used. It should be mentioned that in 3-dimensions, hyper_shell is used to create a shell between two concentric spheres. In this problem, since we are working in 2-dimensions, hyper_shell can be used utilized to create the geometry.
+For creating the geometry, hyper_shell function is used. It should be mentioned that in 3-dimensions, hyper_shell is used to create a shell between two concentric spheres. In this problem, since we are working in 2-dimensions, hyper_shell can be used to create the geometry.
 <pre><code>
 #---------------------------------------------------
 # Mesh
