@@ -17,7 +17,7 @@ This subsection contains the general information of the simulation, including th
   set group files          = 1
 
   # The time-stepping method.
-  # Choices are steady|bdf1|bdf2|bdf3|sdirk2|sdirk3.
+  # Choices are steady|steady_bdf|bdf1|bdf2|bdf3|sdirk2|sdirk3.
   set method               = steady
 
   # Number of mesh adaptation (for steady simulations)
@@ -47,6 +47,7 @@ end
 
 * The `method` parameter controls the time-stepping method use. The available options are: 
     * steady (steady-state simulation)
+    * steady-state simulation using adjoint time stepping with a bdf 1 scheme
     * bdf1 (1st order backward differentiation)
     * bdf2 (2nd order backward differentiation)
     * bdf3 (3rd order backward differentiation)
