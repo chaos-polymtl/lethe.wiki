@@ -47,7 +47,7 @@ end
 
 * The `method` parameter controls the time-stepping method use. The available options are: 
     * steady (steady-state simulation)
-    * steady-state simulation using adjoint time stepping with a bdf 1 scheme
+    * steady-state simulation using adjoint time stepping with a bdf1 scheme
     * bdf1 (1st order backward differentiation)
     * bdf2 (2nd order backward differentiation)
     * bdf3 (3rd order backward differentiation)
