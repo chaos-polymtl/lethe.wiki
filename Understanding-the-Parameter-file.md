@@ -38,8 +38,17 @@ This subsection contains the general information of the simulation, including th
   # Time step value
   set time end             = 1
 
-  # Time step value
-  set time step            = 1.
+  # Adaptative time-stepping
+  set adapt           = yes
+
+  # Maximal CFL constraint
+  set max cfl         = 1
+
+  # Adaptative time step scaling
+  set adaptative time step scaling   = 1.1
+
+  # Stop tolerance
+  set stop tolerance  = 1e-6
 end
 </code></pre>
 
@@ -63,6 +72,15 @@ end
 * The `time end` parameter indicates at which value of the time to end the simulations if they are transient
 
 * The `time step` parameter controls the value of the time step. At the current moment, only constant time-stepping is supported by Lethe, but dynamic time-stepping controlled by the CFL is planned in the short term.
+
+* The `adapt` parameter controls if adaptative time-stepping is enabled. If adaptative time-stepping is enabled, the time-step will evolve to ensure that the 'max cfl' value is reached.
+
+* The `max cfl` parameter controls the maximal value of the CFL condition that can be reached during the simulation. This parameter is only used when `adapt` is set to true.
+
+* The `adaptative time step scaling` parameter controls the rate of increase of the time step value. The new time step value is fixed by ` adaptative time step scaling` * `previous value of the time step`
+
+* The `stop tolerance` parameter controls the tolerance at which the adjoint time stepping steady state simulations (steady_bdf) stops. The adjoint time stepping will stop when the L2 norm of the initial residual is lower than `stop tolerance`.
+
 
 
 ## Physical Properties ##
