@@ -65,13 +65,13 @@ end
 
 * The `output frequency` controls after which number of iteration the results are written
 
-* The `output name` and `output path` control the name of the output files and the
+* The `output name` and `output path` control the name of the output files and their directory
 
 * The `subdivision` parameter enables sub-division of the mesh cells to enable visualization of high-order results with paraview
 
 * The `time end` parameter indicates at which value of the time to end the simulations if they are transient
 
-* The `time step` parameter controls the value of the time step. At the current moment, only constant time-stepping is supported by Lethe, but dynamic time-stepping controlled by the CFL is planned in the short term.
+* The `time step` parameter controls the value of the time step
 
 * The `adapt` parameter controls if adaptative time-stepping is enabled. If adaptative time-stepping is enabled, the time-step will evolve to ensure that the 'max cfl' value is reached.
 
