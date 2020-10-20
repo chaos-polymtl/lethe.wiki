@@ -10,7 +10,7 @@ Two parameter files are obtained for 2D and 3D respectively. These files contain
 In the parameter file format, the parameters are established one by one using the following syntax: 'set time end = 10' would fixe the end time to 10. The arguments can be either doubles, integers, strings or a choice between a pre-defined number of variable. In the parameter files, comments are preceded by the sharp symbol (e.g. '#comment').
 
 ## Simulation Control ##
-This subsection contains the general information of the simulation, including the time integratin method and the general output names. It is the most commonly modified section for a simulation.
+This subsection contains the general information of the simulation, including the time integration method and the general output names. It is the most commonly modified section for a simulation.
 
 <pre><code>subsection simulation control
   # Maximal number of vtu output files. 
