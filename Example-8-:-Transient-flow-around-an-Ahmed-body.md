@@ -5,7 +5,7 @@ The following schematic describes the simulation.
 [[images/ahmed_bc.png]]
 ![ahmed_bc](ahmed_bc.png)
 
-# Provided geometry and meshes
+## Geometry and meshes
 
 The basic geometry for the Ahmed body is given below. The step parameter `phi` can be changed in the given `.geo` file.
 
@@ -22,7 +22,7 @@ Two meshes are provided, with `phi = 20°` :
 
 In this example, a **coarse** mesh is considered, with `phi = 20°` on the Ahmed body. The mesh is dynamically adapted by the code throughout the simulation.
 
-# Parameter file
+## Parameter file
 
 
 # Results
