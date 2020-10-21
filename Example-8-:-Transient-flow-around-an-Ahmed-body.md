@@ -3,6 +3,7 @@ In this example, a flow is passing across a fixed Ahmed body (simplified version
 The following schematic describes the simulation.
 
 [[images/ahmed_bc.png]]
+![ahmed_bc](ahmed_bc.png)
 
 # Provided geometry and meshes
 
