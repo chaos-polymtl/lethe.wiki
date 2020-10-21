@@ -1,3 +1,10 @@
+
+***
+
+**under construction**
+
+***
+
 In this example, a flow is passing across a fixed Ahmed body (simplified version of a car, classical benchmark for aerodynamic simulation tools). The velocity profile of the flow is simulated. The parameter file used is `ahmed.prm`.
 
 The following schematic describes the simulation.
@@ -32,3 +39,7 @@ In this example, a **coarse** mesh is considered, with `phi = 20°` on the Ahmed
 |-----------|:-----------:|-----------:|  
 | Cell A1 | Cell A2 | Cell A3 |  
 | Cell B1 | Cell B2 | Cell B3<br/>second line of text |
+
+$$
+Re = \frac{uL}{\nu}
+$$
