@@ -304,8 +304,8 @@ This subsection controls the mesh adaptation method.
   # Fraction of refined elements
   set fraction refinement  = 0.1
 
-  # How the fraction of refinement/coarsening are interepretedChoices are
-  # <number|fraction>.
+  # How the fraction of refinement/coarsening are interpreted
+  # Choices are number or fraction 
   set fraction type        = number
 
   # Frequency of the mesh refinement
@@ -320,10 +320,10 @@ This subsection controls the mesh adaptation method.
   # Minimum refinement level
   set min refinement level = 0
 
-  # Type of mesh adaptation. Choices are <none|uniform|kelly>.
+  # Type of mesh adaptation. Choices are  none, uniform or kelly.
   set type                 = none
 
-  # Variable for kelly estimation. Choices are <velocity|pressure>.
+  # Variable for kelly estimation. Choices are velocity or pressure.
   set variable             = velocity
 end
 </code></pre>
