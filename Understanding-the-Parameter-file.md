@@ -49,6 +49,12 @@ This subsection contains the general information of the simulation, including th
 
   # Stop tolerance
   set stop tolerance  = 1e-6
+
+  # Log frequency
+  set log frequency  = 1
+
+  # Log precision
+  set log precision  = 6
 end
 </code></pre>
 
@@ -80,6 +86,10 @@ end
 * The `adaptative time step scaling` parameter controls the rate of increase of the time step value. The new time step value is fixed by ` adaptative time step scaling` * `previous value of the time step`
 
 * The `stop tolerance` parameter controls the tolerance at which the adjoint time stepping steady state simulations (steady_bdf) stops. The adjoint time stepping will stop when the L2 norm of the initial residual is lower than `stop tolerance`.
+
+* The `log frequency` parameter controls the frequency at which information is written to the log (the terminal).
+
+* The `log precision` parameter controls the number of significant digit used when writing to the log (the terminal).
 
 
 
