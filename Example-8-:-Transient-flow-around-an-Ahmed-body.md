@@ -11,7 +11,7 @@ The following schematic describes the simulation.
 
 [[images/example_8_Ahmed/ahmed_bc.png =500x400]]
 
-![alt text]($/images/example_8_Ahmed/ahmed_bc.png =500)
+![alt text](/images/example_8_Ahmed/ahmed_bc.png)
 
 * bc = 0 (No slip boundary condition)
 * bc = 1 (u = 1; flow in the x-direction)
