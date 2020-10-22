@@ -365,9 +365,6 @@ The Navier-Stokes equations (and other) are non-linear equation. This section co
   # Maximum number of Newton Iterations
   set max iterations     = 10
 
-  # Number of digits displayed when showing residuals
-  set residual precision = 4
-
   # Time steps to skip before rebuilding the matrix
   set skip iterations    = 1
 
@@ -459,9 +456,6 @@ the amg solver always outperforms the gmres or bicgstab for 2D steady-state prob
 
   # Linear solver residual
   set relative residual                         = 1e-3
-
-  # Number of digits used when outputing the residual in the terminal
-  set residual precision                        = 6
 
   # State whether output from solver runs should be printed. Choices are
   # <quiet|verbose>.
