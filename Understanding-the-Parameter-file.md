@@ -527,7 +527,7 @@ end
 </code></pre>
 
 ## Dynamic flow control ##
-This subsection's purpose is to enable a dynamic flow control. When a periodic boundary condition is set, the flow must be controlled at inlet. It calculates a Beta coefficient each time step and may be added to a source term. If the chosen wall boundary to force the flow is at inlet, the volumetric flow rate targeted must be negative since outward normal vector is used. Therefore, if the chosen wall boundary is at outlet, volumetric flow rate must be positive.
+This subsection's purpose is to enable a dynamic flow control. When a periodic boundary condition is set, the flow must be controlled at inlet. It calculates a Beta coefficient at each time step and may be added to a source term. If the chosen wall boundary to force the flow is at inlet, the volumetric flow rate targeted must be negative since outward normal vector is used. Therefore, if the chosen wall boundary is at outlet, volumetric flow rate must be positive.
 
 <pre><code>subsection flow control
  # Enable the dynamic flow control
@@ -543,7 +543,7 @@ This subsection's purpose is to enable a dynamic flow control. When a periodic b
  set flow direction = 0
 
  # Initial Beta coefficient
- et initial beta = 100
+ set initial beta = 100
  
 end
 </code></pre>
@@ -551,7 +551,7 @@ end
 * The `volumetric flow rate` parameter set a flow rate where the algorithm will target at each time step. Important : when there is a periodic boundary, the wall boundary should be at inlet only and if the chosen wall boundary is at inlet, flow rate must be negative and vice versa.
 * The `boundary id` parameter is the wall boundary where the flow rate intended is controlled. (inlet or outlet).
 * The `flow direction` parameter set the absolute direction. 0 = x, 1 = y and 2 = z.
-* The `initial beta` parameter set a initial beta coefficient that may speed up the convergence of the flow rate targeted. Some tests should be do to find a good initial beta coefficient.
+* The `initial beta` parameter set a initial beta coefficient that may speed up the convergence of the flow rate targeted. Some tests should be done to find a good initial beta coefficient.
 
 # **Visualization** # 
 Once the solver executable and parameter file are provided, the simulation can be started. After finishing the simulation, user can open the output files (with extension .vtu in the test folder) using visualization software, such as ParaView.
