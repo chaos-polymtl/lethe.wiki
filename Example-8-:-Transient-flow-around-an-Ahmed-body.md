@@ -21,7 +21,7 @@ The basic geometry for the Ahmed body is given below, as defined in [Ahmed and a
 
 [[images/ahmed_geometry.png]]
 
-Geometry parameters can be adapted in the "Parameters" section of the `.geo` file, shown below. Namely the step parameter `phi` can be easily adapted.
+Geometry parameters can be adapted in the "Parameters" section of the `.geo` file, as shown below. Namely the step parameter `phi` can be easily adapted.
 
 <pre><code>
 //===========================================================================
@@ -30,10 +30,6 @@ Geometry parameters can be adapted in the "Parameters" section of the `.geo` fil
 unit = 1000; //length unit : 1 -> mm ; 1000 -> m
 phi = 20; //angle at rear, variable
 esf = 2.0e-1; //element size factor, used in the free quad mesh
-
-Cphi = Cos(phi*Pi/180);
-Sphi = Sin(phi*Pi/180);
-Tphi = Tan(phi*Pi/180);
 
 //Ahmed body basic geometry
 L = 1044/unit;
