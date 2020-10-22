@@ -11,7 +11,7 @@ The following schematic describes the simulation.
 
 [[images/example_8_Ahmed/ahmed_bc.png =500x400]]
 
-<img src="https://github.com/favicon.ico" width="48">
+<img src="./images/example_8_Ahmed/ahmed_bc.png" width="50">
 
 ![](./images/example_8_Ahmed/ahmed_bc.png)
 
