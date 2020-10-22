@@ -19,7 +19,7 @@ The following schematic describes the simulation.
 
 The basic geometry for the Ahmed body is given below, as defined in [Ahmed and al., 1984](https://flowvision.ru/images/articles/2020/Add_files/Ahmed_1984.pdf).
 
-<img src="./images/example_8_Ahmed/ahmed_geometry.png" width="700">
+<img src="./images/example_8_Ahmed/ahmed_geometry.png" width="500">
 
 Geometry parameters can be adapted in the "Parameters" section of the `.geo` file, as shown below. Namely the step parameter `phi` can be easily adapted.
 
@@ -47,7 +47,7 @@ ymax = 1000/unit;
 
 The initial mesh is built with [Gmsh](https://gmsh.info/#Download). It is defined as transfinite at the body boundary layer and between the body and the road, and free for the rest of the domain. The mesh is dynamically refined throughout the simulation.
 
-[[images/example_8_Ahmed/ahmed_mesh.png]]
+<img src="./images/example_8_Ahmed/ahmed_mesh.png" width="800">
 
 ## Parameter file
 The initial condition and boundary conditions are defined as in [Example 3](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder).
