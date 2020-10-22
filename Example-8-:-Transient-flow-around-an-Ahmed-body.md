@@ -9,7 +9,7 @@ In this example, a flow is passing across a fixed Ahmed body (simplified version
 
 The following schematic describes the simulation.
 
-[[images/ahmed_bc.png]]
+{{[[images/ahmed_bc.png]]|width=500}}
 
 * bc = 0 (No slip boundary condition)
 * bc = 1 (u = 1; flow in the x-direction)
