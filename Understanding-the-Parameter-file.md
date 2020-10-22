@@ -505,9 +505,6 @@ This subsection controls the post-processing of the forces and the torque on the
   # Calculation frequency
   set calculation frequency = 1
 
-  # Output frequency
-  set display precision     = 6
-
   # File output force prefix
   set force name            = force
 
