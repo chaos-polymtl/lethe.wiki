@@ -19,7 +19,7 @@ The following schematic describes the simulation.
 
 The basic geometry for the Ahmed body is given below, as defined in [Ahmed and al., 1984](https://flowvision.ru/images/articles/2020/Add_files/Ahmed_1984.pdf).
 
-[[images/example_8_Ahmed/ahmed_geometry.png]]
+<img src="./images/example_8_Ahmed/ahmed_geometry.png" width="700">
 
 Geometry parameters can be adapted in the "Parameters" section of the `.geo` file, as shown below. Namely the step parameter `phi` can be easily adapted.
 
