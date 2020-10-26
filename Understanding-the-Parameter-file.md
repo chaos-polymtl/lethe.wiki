@@ -32,6 +32,9 @@ This subsection contains the general information of the simulation, including th
   # File output prefix
   set output path          = ./
 
+  # Enable output of boundaries
+  set output boundaries    = no
+
   # Subdivision of mesh cell in postprocessing
   set subdivision          = 1
 
@@ -69,15 +72,17 @@ end
     * sdirk2 (2nd order singly diagonally implicit Runge Kutta)
     * sdirk3 (3rd order singly diagonally implicit Runge Kutta)
 
-* The `output frequency` controls after which number of iteration the results are written
+* The `output frequency` controls after which number of iteration the results are written.
 
-* The `output name` and `output path` control the name of the output files and their directory
+* The `output name` and `output path` control the name of the output files and their directory.
 
-* The `subdivision` parameter enables sub-division of the mesh cells to enable visualization of high-order results with paraview
+* The `output boundaries` control if the boundaries of the domain are written to a file.
 
-* The `time end` parameter indicates at which value of the time to end the simulations if they are transient
+* The `subdivision` parameter enables sub-division of the mesh cells to enable visualization of high-order results with paraview.
 
-* The `time step` parameter controls the value of the time step
+* The `time end` parameter indicates at which value of the time to end the simulations if they are transient.
+
+* The `time step` parameter controls the value of the time step.
 
 * The `adapt` parameter controls if adaptative time-stepping is enabled. If adaptative time-stepping is enabled, the time-step will evolve to ensure that the 'max cfl' value is reached.
 
