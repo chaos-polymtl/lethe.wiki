@@ -5,7 +5,8 @@
 ***
 
 
-This example show the Periodic Hills benchmark using Lethe. 
+This example show the Periodic Hills using Lethe. This example is a benchmark case for computing separated flow. 
+More details : https://kbwiki.ercoftac.org/w/index.php?title=UFR_3-30_Description
 
 ![bc_periodichills](https://user-images.githubusercontent.com/71884806/97205535-fd27be80-178d-11eb-8102-4637fdb7fd8f.png)
 
@@ -14,3 +15,24 @@ This example show the Periodic Hills benchmark using Lethe.
 * bc = 2 : No slip
 * bc = 3 : No slip
 * bc = 4 : Periodic boundary with bc = 5
+
+The boundary conditions for this benchmark are periodic for x and z directions and no slip for y direction is this case. Boundary conditions in y may be function if a wall law function is used instead of no slip. The solver used is "gls_navier_stokes_3d". 
+
+The standard geometry is included in the Lethe code with 6 polynomials designing the curve of the hill. We have to set the `type` parameter to periodic_hills and input the 5 following parameters in the `grid argument` parameter of the subsection. 
+* Spacing y lines :
+ The periodic hills grid maybe is generated with equally spaced horizontal lines or this spaced line with more lines near upper and lower walls. This parameter may be set in the range from 0 to 1, with 0 meaning equally spaced lines and 1 the maximum of shifting lines.
+* alpha :
+  While the geometry of the benchmark is fixed, it can be elongated to compare the behavior of the flow with the slope. Actually, this parameter elongates the slopes of the geometry and the flat region has the same length. This parameter should be set in the range from 0.5 to 3, with 1 has no effect on the geometry.
+* repetitions x : 
+
+
+<pre><code>
+#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+subsection mesh
+    set type                       = periodic_hills
+    set initial refinement         = 3
+    set grid arguments 		   = 1;1;3;3;1
+end
+</code><pre>
