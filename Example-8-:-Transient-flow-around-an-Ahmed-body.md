@@ -17,7 +17,7 @@ The following schematic describes the simulation.
 
 ## Geometry and mesh
 
-The basic geometry for the Ahmed body is given below, as defined in [Ahmed and al., 1984](https://flowvision.ru/images/articles/2020/Add_files/Ahmed_1984.pdf).
+The basic geometry for the Ahmed body is given below, as defined in [Ahmed and al., 1984](https://flowvision.ru/images/articles/2020/Add_files/Ahmed_1984.pdf), with all measures in mm.
 
 <img src="./images/example_8_Ahmed/ahmed_geometry.png" width="300">
 
@@ -52,7 +52,7 @@ The initial mesh is built with [Gmsh](https://gmsh.info/#Download). It is define
 ## Parameter file
 The initial condition and boundary conditions are defined as in [Example 3](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder).
 
-Time integration is defined by a 1st order backward differentiation (`bdf1`), for a 4 seconds simulation (`time end`) with a 0.01 second `time step`. The `output path` is defined to save obtained results in a sub-directory, as stated in the Simulation Control:
+Time integration is defined by a 1st order backward differentiation (`bdf1`), for a 4 seconds simulation (`time end`) with a 0.01 second `time step`. The `output path` is defined to save obtained results in a sub-directory, as stated in Simulation Control:
 
 <pre><code>
 # --------------------------------------------------
@@ -62,13 +62,13 @@ subsection simulation control
   set method                  = bdf1
   set output frequency        = 1
   set output name             = ahmed-output
-  set output path             = ./Re2500/
+  set output path             = ./Re100/
   set time end                = 4
   set time step		      = 0.01
 end
 </pre></code>
 
-Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 and the Reynolds number `Re` for the simulation is defined through the kinematic viscosity:
+Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 (`u = 1`) so that the Reynolds number for the simulation (`Re = uL/ν`, with `L` the height of the Ahmed body) is modified through the kinematic viscosity `ν`:
 
 <pre><code>
 #---------------------------------------------------
@@ -79,7 +79,7 @@ subsection physical properties
 end
 </pre></code>
 
-The input mesh `Ahmed_Body_20_2D.msh` is in the same folder as the `.prm` file and is called in the `.prm` file:
+The input mesh `Ahmed_Body_20_2D.msh` is in the same folder as the `.prm` file and is called with:
 
 <pre><code>
 #---------------------------------------------------
@@ -99,13 +99,12 @@ where here 6 is the number of cpu used.
 
 ## Results
 
-Results are shown for three `Re` values:
+Transient results are shown for three `Re` values in the videos below:
 
-| kinematic viscosity | corresponding Re | time step |  
-|-----------|:-----------:|-----------:|  
-| 1e-2 | 100 | 0.01 |  
-| 1e-3 | 1000 | 0.01 |
-| 4e-4 | 2500 | 0.01 |
+<a href="http://www.youtube.com/watch?feature=player_embedded&v=5iqMJ7O_AcU" target="_blank"><img src="http://img.youtube.com/vi/5iqMJ7O_AcU/0.jpg" alt="Ahmed Body, Re = 100" width="240" height="180" border="10" /></a>
 
+https://www.youtube.com/watch?v=5iqMJ7O_AcU&feature=youtu.be
 
-$Re = \frac{uL}{\nu}$
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| <a href="http://www.youtube.com/watch?feature=player_embedded&v=5iqMJ7O_AcU" target="_blank"><img src="http://img.youtube.com/vi/5iqMJ7O_AcU/0.jpg" alt="Ahmed Body, Re = 100" width="240" height="180" border="10" /></a>      | right-aligned | $1600 |
