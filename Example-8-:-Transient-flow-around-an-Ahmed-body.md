@@ -103,14 +103,13 @@ Transient results are shown for three `Re` values:
 
 | **Re** | **Video**        | **t = 0.5 s**           | **t = 4 s**  |
 | ------------- |:-------------:|:-------------:|-------------:|
-| 28.8 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=5iqMJ7O_AcU" target="_blank"><img src="http://img.youtube.com/vi/5iqMJ7O_AcU/0.jpg" alt="Ahmed Body, Re = 28.8" width="240" height="180" border="10" /></a> | <img src="./images/example_8_Ahmed/Re28t05.png" width="500"> | <img src="./images/example_8_Ahmed/Re28t4.png" width="500"> |
-| 288 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=22salV0Q8_0" target="_blank"><img src="http://img.youtube.com/vi/22salV0Q8_0/0.jpg" alt="Ahmed Body, Re = 288" width="240" height="180" border="10" /></a> |  |  |
-| 720 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=SVReNMeDNiE" target="_blank"><img src="http://img.youtube.com/vi/SVReNMeDNiE/0.jpg" alt="Ahmed Body, Re = 720" width="240" height="180" border="10" /></a> |  |  |
+| 28.8 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=5iqMJ7O_AcU" target="_blank"><img src="http://img.youtube.com/vi/5iqMJ7O_AcU/0.jpg" alt="Ahmed Body, Re = 28.8" width="240" height="180" border="10" /></a> | <img src="./images/example_8_Ahmed/Re28_speed_t05.png" width="500"> | <img src="./images/example_8_Ahmed/Re28_speed_t4.png" width="500"> |
+| 288 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=22salV0Q8_0" target="_blank"><img src="http://img.youtube.com/vi/22salV0Q8_0/0.jpg" alt="Ahmed Body, Re = 288" width="240" height="180" border="10" /></a> | <img src="./images/example_8_Ahmed/Re288_speed_t05.png" width="500"> | <img src="./images/example_8_Ahmed/Re288_speed_t4.png" width="500"> |
+| 720 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=SVReNMeDNiE" target="_blank"><img src="http://img.youtube.com/vi/SVReNMeDNiE/0.jpg" alt="Ahmed Body, Re = 720" width="240" height="180" border="10" /></a> | <img src="./images/example_8_Ahmed/Re720_speed_t05.png" width="500">  | <img src="./images/example_8_Ahmed/Re720_speed_t4.png" width="500">  |
 
-The mesh and processors' load is adapted dynamically throughout the simulation. For instance, for `Re = 288`:
-| t [s] | `t = 0 s`  | `t = 0.5 s`           | `t = 4 s`  |
+The mesh and processors load is adapted dynamically throughout the simulation, as shown below for `Re = 288`.
+
+| t = 0 s  | t = 0.05 s           | t = 4 s  |
 | ------------- |:-------------:|:-------------:|-------------:|
-| 0
-| 0.02
-| 1
-<img src="./images/example_8_Ahmed/ahmed_mesh.png" width="800">
+| <img src="./images/example_8_Ahmed/R720_mesh_t0.png" width="500"> | <img src="./images/example_8_Ahmed/R720_mesh_t005.png" width="800"> | <img src="./images/example_8_Ahmed/R720_mesh_t4.png" width="800"> |
+
