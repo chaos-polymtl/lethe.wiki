@@ -68,7 +68,7 @@ subsection simulation control
 end
 </pre></code>
 
-Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 and the Reynolds number for the simulation is defined through the kinematic viscosity:
+Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 and the Reynolds number `Re` for the simulation is defined through the kinematic viscosity (with `Re` equals its inverse):
 
 <pre><code>
 #---------------------------------------------------
@@ -98,6 +98,8 @@ The simulation is launched in the same folder as the `.prm` and `.msh` file, usi
 where here 6 is the number of cpu used.
 
 ## Results
+
+
 [[images/test.gif]]
 
 | Re =  | Heading 2 | Heading 3 |  
