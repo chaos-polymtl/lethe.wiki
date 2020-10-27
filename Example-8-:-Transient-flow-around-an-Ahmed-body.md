@@ -110,6 +110,6 @@ Transient results are shown for three `Re` values:
 The mesh and processors load is adapted dynamically throughout the simulation, as shown below for `Re = 288`.
 
 | t = 0 s  | t = 0.05 s           | t = 4 s  |
-| ------------- |:-------------:|:-------------:|-------------:|
-| <img src="./images/example_8_Ahmed/R720_mesh_t0.png" width="500"> | <img src="./images/example_8_Ahmed/R720_mesh_t005.png" width="800"> | <img src="./images/example_8_Ahmed/R720_mesh_t4.png" width="800"> |
+| ------------- |:-------------:|-------------:|
+| <img src="./images/example_8_Ahmed/R720_mesh_t0.png" width="500"> | <img src="./images/example_8_Ahmed/R720_mesh_t005.png" width="500"> | <img src="./images/example_8_Ahmed/R720_mesh_t4.png" width="500"> |
 
