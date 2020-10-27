@@ -68,7 +68,7 @@ subsection simulation control
 end
 </pre></code>
 
-Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 (`u = 1`) so that the Reynolds number for the simulation (`Re = uL/ν`, with `L` the height of the Ahmed body) is modified through the kinematic viscosity `ν`:
+Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 (`u = 1`) so that the Reynolds number for the simulation (`Re = uL/ν`, with `L` the height of the Ahmed body) is varied through the kinematic viscosity `ν`:
 
 <pre><code>
 #---------------------------------------------------
@@ -99,12 +99,18 @@ where here 6 is the number of cpu used.
 
 ## Results
 
-Transient results are shown for three `Re` values in the videos below:
+Transient results are shown for three `Re` values:
 
-<a href="http://www.youtube.com/watch?feature=player_embedded&v=5iqMJ7O_AcU" target="_blank"><img src="http://img.youtube.com/vi/5iqMJ7O_AcU/0.jpg" alt="Ahmed Body, Re = 100" width="240" height="180" border="10" /></a>
+| **Re** | **Video**        | **t = 0.5 s**           | **t = 4 s**  |
+| ------------- |:-------------:|:-------------:|-------------:|
+| 28.8 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=5iqMJ7O_AcU" target="_blank"><img src="http://img.youtube.com/vi/5iqMJ7O_AcU/0.jpg" alt="Ahmed Body, Re = 28.8" width="240" height="180" border="10" /></a> | <img src="./images/example_8_Ahmed/Re28t05.png" width="500"> | <img src="./images/example_8_Ahmed/Re28t4.png" width="500"> |
+| 288 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=22salV0Q8_0" target="_blank"><img src="http://img.youtube.com/vi/22salV0Q8_0/0.jpg" alt="Ahmed Body, Re = 288" width="240" height="180" border="10" /></a> |  |  |
+| 720 | <a href="http://www.youtube.com/watch?feature=player_embedded&v=SVReNMeDNiE" target="_blank"><img src="http://img.youtube.com/vi/SVReNMeDNiE/0.jpg" alt="Ahmed Body, Re = 720" width="240" height="180" border="10" /></a> |  |  |
 
-https://www.youtube.com/watch?v=5iqMJ7O_AcU&feature=youtu.be
-
-| Tables        | Are           | Cool  |
-| ------------- |:-------------:| -----:|
-| <a href="http://www.youtube.com/watch?feature=player_embedded&v=5iqMJ7O_AcU" target="_blank"><img src="http://img.youtube.com/vi/5iqMJ7O_AcU/0.jpg" alt="Ahmed Body, Re = 100" width="240" height="180" border="10" /></a>      | right-aligned | $1600 |
+The mesh and processors' load is adapted dynamically throughout the simulation. For instance, for `Re = 288`:
+| t [s] | `t = 0 s`  | `t = 0.5 s`           | `t = 4 s`  |
+| ------------- |:-------------:|:-------------:|-------------:|
+| 0
+| 0.02
+| 1
+<img src="./images/example_8_Ahmed/ahmed_mesh.png" width="800">
