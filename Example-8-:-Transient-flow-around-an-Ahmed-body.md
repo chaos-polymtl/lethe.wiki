@@ -52,7 +52,7 @@ The initial mesh is built with [Gmsh](https://gmsh.info/#Download). It is define
 ## Parameter file
 The initial condition and boundary conditions are defined as in [Example 3](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder).
 
-Time integration is defined by a 1st order backward differentiation (`bdf1`), for a 4 seconds simulation (`time end`) with a 0.01 second `time step`. The output path is defined to save obtained results in a sub-directory, as stated in the Simulation Control:
+Time integration is defined by a 1st order backward differentiation (`bdf1`), for a 4 seconds simulation (`time end`) with a 0.01 second `time step`. The `output path` is defined to save obtained results in a sub-directory, as stated in the Simulation Control:
 
 <pre><code>
 # --------------------------------------------------
@@ -68,7 +68,7 @@ subsection simulation control
 end
 </pre></code>
 
-Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 and the Reynolds number `Re` for the simulation is defined through the kinematic viscosity (with `Re` equals its inverse):
+Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 and the Reynolds number `Re` for the simulation is defined through the kinematic viscosity:
 
 <pre><code>
 #---------------------------------------------------
@@ -99,12 +99,13 @@ where here 6 is the number of cpu used.
 
 ## Results
 
+Results are shown for three `Re` values:
 
-[[images/test.gif]]
-
-| Re =  | Heading 2 | Heading 3 |  
+| kinematic viscosity | corresponding Re | time step |  
 |-----------|:-----------:|-----------:|  
-| Cell A1 | Cell A2 | Cell A3 |  
-| Cell B1 | Cell B2 | Cell B3<br/>second line of text |
+| 1e-2 | 100 | 0.01 |  
+| 1e-3 | 1000 | 0.01 |
+| 4e-4 | 2500 | 0.01 |
+
 
 $Re = \frac{uL}{\nu}$
