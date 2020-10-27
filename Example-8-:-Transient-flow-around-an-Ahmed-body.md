@@ -52,9 +52,7 @@ The initial mesh is built with [Gmsh](https://gmsh.info/#Download). It is define
 ## Parameter file
 The initial condition and boundary conditions are defined as in [Example 3](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder).
 
-Reynolds
-
-Time integration
+Time integration is defined by a 1st order backward differentiation (`bdf1`), for a 4 seconds simulation (`time end`) with a 0.01 second `time step`. The output path is defined to save obtained results in a sub-directory, as stated in the Simulation Control:
 
 <pre><code>
 # --------------------------------------------------
@@ -64,11 +62,40 @@ subsection simulation control
   set method                  = bdf1
   set output frequency        = 1
   set output name             = ahmed-output
-  set output path             = ./Re5000/
-  set time end                = 2
-  set time step		      = 0.005
+  set output path             = ./Re2500/
+  set time end                = 4
+  set time step		      = 0.01
 end
 </pre></code>
+
+Ahmed body are typically studied considering a 60 m/s flow of air. Here, the flow speed is set to 1 and the Reynolds number for the simulation is defined through the kinematic viscosity:
+
+<pre><code>
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+subsection physical properties
+    set kinematic viscosity         = 4e-4
+end
+</pre></code>
+
+The input mesh `Ahmed_Body_20_2D.msh` is in the same folder as the `.prm` file and is called in the `.prm` file:
+
+<pre><code>
+#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+subsection mesh
+    set type                 = gmsh
+    set file name            = Ahmed_Body_20_2D.msh
+end
+</pre></code>
+
+The simulation is launched in the same folder as the `.prm` and `.msh` file, using the `gls_navier_stokes_2d` solver. To decrease simulation time, it is advised to run on multiple cpu, using `mpirun`:
+
+      mpirun -nd 6 ../../exe/bin/gls_navier_stokes_2d ahmed.prm
+
+where here 6 is the number of cpu used.
 
 ## Results
 [[images/test.gif]]
