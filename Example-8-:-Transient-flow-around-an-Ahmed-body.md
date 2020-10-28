@@ -107,11 +107,16 @@ Transient results are shown for three `Re` values:
 | 288 | 1e-3|<a href="http://www.youtube.com/watch?feature=player_embedded&v=22salV0Q8_0" target="_blank"><img src="http://img.youtube.com/vi/22salV0Q8_0/0.jpg" alt="Ahmed Body, Re = 288" width="240" height="180" border="10" /></a> | <img src="./images/example_8_Ahmed/Re288_speed_t05.png" width="500"> | <img src="./images/example_8_Ahmed/Re288_speed_t4.png" width="500"> |
 | 720 | 4e-4|<a href="http://www.youtube.com/watch?feature=player_embedded&v=SVReNMeDNiE" target="_blank"><img src="http://img.youtube.com/vi/SVReNMeDNiE/0.jpg" alt="Ahmed Body, Re = 720" width="240" height="180" border="10" /></a> | <img src="./images/example_8_Ahmed/Re720_speed_t05.png" width="500">  | <img src="./images/example_8_Ahmed/Re720_speed_t4.png" width="500">  |
 
-<img src="./images/example_8_Ahmed/Re720_speed_t4.png" width="800">
+| **Re** | 28.8 | 288  | 720  |
+|:-------------:|:-------------:|:-------------:|:-------------:|
+| **ν** | 1e-2 |  |  |
+| **Video** | <a href="http://www.youtube.com/watch?feature=player_embedded&v=5iqMJ7O_AcU" target="_blank"><img src="http://img.youtube.com/vi/5iqMJ7O_AcU/0.jpg" alt="Ahmed Body, Re = 28.8" width="240" height="180" border="10" /></a> |  |  |
+| **t = 0.5 s** | <img src="./images/example_8_Ahmed/Re28_speed_t05.png" width="500"> |  |  |
+| **t = 4 s** | <img src="./images/example_8_Ahmed/Re28_speed_t4.png" width="500"> |  |  |
 
-The mesh and processors load is adapted dynamically throughout the simulation, as shown below for `Re = 288`.
+The mesh and processors load is adapted dynamically throughout the simulation, as shown below for `Re = 720`.
 
 | t = 0 s  | t = 0.05 s           | t = 4 s  |
 | ------------- |:-------------:|:-------------:|
-| <img src="./images/example_8_Ahmed/R720_mesh_t0.png" width="500"> | <img src="./images/example_8_Ahmed/R720_mesh_t005.png" width="500"> | <img src="./images/example_8_Ahmed/R720_mesh_t4.png" width="500"> |
+| <img src="./images/example_8_Ahmed/Re720_mesh_t0.png" width="500"> | <img src="./images/example_8_Ahmed/Re720_mesh_t005.png" width="500"> | <img src="./images/example_8_Ahmed/Re720_mesh_t4.png" width="500"> |
 
