@@ -14,13 +14,13 @@ Add in the `git` project:
      * NB: if previously cloned, go to `lethe.wiki` folder and pull:
      `git pull`
 1. Navigate to `lethe.wiki/images` and create a sub-folder to organize the images (ex/ `myPage`)
-1. Copy/paste the images in the new subfolder 
+1. Copy/paste the images in the new subfolder (ex/ `myFolder`)
 1. Add it to the `git` project: 
 
-           git add *
+           git add images/myFolder/*
            git commit -m "added images for page myPage"
            git push
 
 Use the image in a wiki page with the html code (allow to define the width in pixel):
 
-       <img src="./images/myPage/image.png" width="800">
+       <img src="./images/myFolder/image.png" width="800">
