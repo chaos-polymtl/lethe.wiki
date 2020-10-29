@@ -1,10 +1,4 @@
 
-***
-
-**under construction**
-
-***
-
 In this example, a flow is passing across a fixed Ahmed body (simplified version of a car, classical benchmark for aerodynamic simulation tools). The velocity profile of the flow is simulated. The parameter file used is `ahmed.prm`.
 
 The following schematic describes the simulation.
