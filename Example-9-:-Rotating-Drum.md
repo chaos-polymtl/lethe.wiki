@@ -107,4 +107,4 @@ end
 This example should be solved using dem_3d solver.
 The particles are packed inside the defined cylinder and rotate with rotation of boundary:
 
-[[images/16.jpeg]]
+[[images/16.png]]
