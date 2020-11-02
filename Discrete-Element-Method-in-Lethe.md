@@ -144,7 +144,7 @@ Particle insertion information are defined in this section. These information in
   # Insertion frequency
   set insertion frequency            		 	= 20000
 
-  # Insertion box dimensions (_x_min, _x_max, _y_min, _y_max, _z_min, _z_max)
+  # Insertion box dimensions (xmin, xmax, ymin, ymax, zmin, zmax)
   set insertion box minimum x            	 	= -0.05
   set insertion box minimum y            	        = -0.05
   set insertion box minimum z            	        = -0.03
