@@ -7,7 +7,7 @@ The parameter file is composed of different subsections that have meaningful tit
 * Run the navier_stokes_parameter_template using the command ./navier_stokes_parameter_template.
 Two parameter files are obtained for 2D and 3D respectively. These files contain all options and information regarding the parameters that can be used to run a simulation.
 
-In the parameter file format, the parameters are established one by one using the following syntax: 'set time end = 10' would fixe the end time to 10. The arguments can be either doubles, integers, strings or a choice between a pre-defined number of variable. In the parameter files, comments are preceded by the sharp symbol (e.g. '#comment').
+In the parameter file format, the parameters are established one by one using the following syntax: 'set time end = 10' would fix the end time to 10. The arguments can be either doubles, integers, strings or a choice between a predefined number of variable. In the parameter files, comments are preceded by the sharp symbol (e.g. '#comment').
 
 ## Simulation Control ##
 This subsection contains the general information of the simulation, including the time integration method and the general output names. It is the most commonly modified section for a simulation.
@@ -61,7 +61,7 @@ This subsection contains the general information of the simulation, including th
 end
 </code></pre>
 
-* The `group files` parameter controls the number of vtu files generated in a parallel simulation. This parameters allows to reduce the number of files generated when the simulation is ran with a large number of processors. Setting group files to 1 ensures that there is a single vtu file generated. In this case, the file is written using MPI IO functionnalities. The value for this parameter should always be a compromise between keeping  a low number of file but preventing excessive MPI communications.
+* The `group files` parameter controls the number of vtu files generated in a parallel simulation. This parameters allows to reduce the number of files generated when the simulation is ran with a large number of processors. Setting group files to 1 ensures that there is a single vtu file generated. In this case, the file is written using MPI IO functionalities. The value for this parameter should always be a compromise between keeping  a low number of file but preventing excessive MPI communications.
 
 * The `method` parameter controls the time-stepping method use. The available options are: 
     * steady (steady-state simulation)
@@ -84,7 +84,7 @@ end
 
 * The `time step` parameter controls the value of the time step.
 
-* The `adapt` parameter controls if adaptative time-stepping is enabled. If adaptative time-stepping is enabled, the time-step will evolve to ensure that the 'max cfl' value is reached.
+* The `adapt` parameter controls if adaptive time-stepping is enabled. If adaptive time-stepping is enabled, the time-step will evolve to ensure that the 'max cfl' value is reached.
 
 * The `max cfl` parameter controls the maximal value of the CFL condition that can be reached during the simulation. This parameter is only used when `adapt` is set to true.
 
@@ -291,7 +291,7 @@ end
 
 ## Timer ##
 
-The timer section controls the frequency at which the timing of the simulation is output. Setting its value to `iteration` outputs the timing of all elements of the simulation at the end of each iteration. Setting its value to `end` outputs the timing all elements only at the end of the simulation. The timing can be disabled completly, which is necessary for the unit and functional tests.
+The timer section controls the frequency at which the timing of the simulation is output. Setting its value to `iteration` outputs the timing of all elements of the simulation at the end of each iteration. Setting its value to `end` outputs the timing all elements only at the end of the simulation. The timing can be disabled completely, which is necessary for the unit and functional tests.
 
 <pre><code>subsection timer
   # Clock monitoring methods Choices are <none|iteration|end>.
@@ -333,7 +333,7 @@ This subsection controls the mesh adaptation method.
 end
 </code></pre>
 
-* Two `type` of mesh adaptation are available. The `uniform` mesh adaptation refines the mesh at every cell, whereas the `kelly` uses a kelly error estimator to decides which cell are refined. The fraction of cell that are refined and coarsened are controlled with the `fraction refinement` and `fraction coarsening` parameters. Note that a cell cannot be coarsened more than it's initial level. Consequently, adaptatively refined simulations should start with a mesh as coarse as possible. The maximal and minimal refinement level reachable for a cell are controlled with the `max refinement` and `min refinement` parameters.
+* Two `type` of mesh adaptation are available. The `uniform` mesh adaptation refines the mesh at every cell, whereas the `kelly` uses a kelly error estimator to decides which cell are refined. The fraction of cell that are refined and coarsened are controlled with the `fraction refinement` and `fraction coarsening` parameters. Note that a cell cannot be coarsened more than it's initial level. Consequently, adaptively refined simulations should start with a mesh as coarse as possible. The maximal and minimal refinement level reachable for a cell are controlled with the `max refinement` and `min refinement` parameters.
 
 If the option kelly is chosen, variables for use for the kelly estimation should be specified:
 * velocity
@@ -388,7 +388,7 @@ The Navier-Stokes equations (and other) are non-linear equation. This section co
 end
 </code></pre>
 
-* Lethe currently has two `solver` for non-linear equations. The `newton` solver is a Newton-Raphson solver which recalculates the jacobian matrix at every iteration. the `skip_newton` solver recalculates the jacobian matrix at a `skip iterations` frequency. The newton solver should be used for steady-state problems wheras the `skip_newton` solver is indicated for transient problems, especially if the time step is small.
+* Lethe currently has two `solver` for non-linear equations. The `newton` solver is a Newton-Raphson solver which recalculates the jacobian matrix at every iteration. the `skip_newton` solver recalculates the jacobian matrix at a `skip iterations` frequency. The newton solver should be used for steady-state problems whereas the `skip_newton` solver is indicated for transient problems, especially if the time step is small.
 * The `verbosity` options enables the display of the residual at each non-linear iteration. This allow ones to monitor how the non-linear iterations are progressing.
 * The `step tolerance` option controls how much the L2 norm of the residual must decrease for a non-linear step to be accepted. If the new_residual < old_residual * step tolerance, than a newton iteration is accepted. If this condition is not reached, then a theta weighting of the step is applied until this condition is reached.
 
