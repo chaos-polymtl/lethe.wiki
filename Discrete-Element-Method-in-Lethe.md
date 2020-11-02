@@ -160,3 +160,66 @@ Particle insertion information are defined in this section. These information in
   set insertion random number seed			= 19
 end
 </code></pre>
+
+## Mesh
+This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = mesh
+
+<pre><code>subsection mesh
+  # Mesh type
+  # Choices are dealii|gmsh
+  set type                  				= dealii
+
+  # Grid type in dealii
+  set grid type      	     				= hyper_ball
+
+  # Dealii grid arguments
+  set grid arguments       				= 0.0, 0.0, 0.0 : 0.1 : true
+
+  # Grid initial refinement
+  set initial refinement   				= 3
+end
+</code></pre>
+
+## Boundary Motion
+In this subsection, motion of boundaries are defined. First of all, number of boundary motion is specified. Then for each boundary motion, information of motion are defined. There are two boundary motion types: rotational (around the center) and translational. For rotational motion, rotational speed and rotational vector are required, while for translational motion, the speed should be defined in each direction.
+
+<pre><code>subsection mesh
+  # Total number of boundary motion
+  set number of boundary motion         		= 1
+
+  # For each motion, we need a separate subsection
+    subsection moving boundary 0
+
+  # ID of moving boundary
+	set boundary id					= 4
+
+  # Motion type
+  # Choices are rotational|translational
+        set type              				= rotational
+
+  # Rotational speed magnitude
+	set rotational speed				= 2.5
+
+  # Rotational vector
+	set rotational vector x				= 1
+	set rotational vector y				= 0
+	set rotational vector z				= 0
+    end
+
+  # **OR** for translational motion
+
+    subsection moving boundary 0
+  # ID of moving boundary
+	set boundary id	 				= 4
+
+  # Motion type
+  # Choices are rotational|translational
+        set type               				= translational
+
+  # Speed in each direction
+	set speed x					= 0.15
+	set speed y					= 0
+	set speed z					= 0
+    end
+end
+</code></pre>
