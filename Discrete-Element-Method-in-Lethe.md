@@ -194,7 +194,7 @@ end
 </code></pre>
 
 ## Mesh
-This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = mesh
+This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = gmsh
 
 <pre><code>subsection mesh
   # Mesh type
