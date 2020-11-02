@@ -35,7 +35,7 @@ end
 </code></pre>
 
 ## Test
-This subsection deals with simulation testing. If it is set to _true_, the information of all particles will be printed in _xyz_ format at the end of simulation in order (with particle id). Then these information can be compared with predefined values to ensure reproducibility of the simulations.
+This subsection deals with simulation testing. If it is set to _true_, the sorted (using particle id) information of all particles will be printed in _xyz_ format at the end of simulation. Then these information can be compared with predefined values to ensure reproducibility of the simulations.
 
 <pre><code>subsection test
   # DEM test
