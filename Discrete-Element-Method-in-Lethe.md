@@ -161,6 +161,38 @@ Particle insertion information are defined in this section. These information in
 end
 </code></pre>
 
+## Floating Walls
+In this subsection, the information of floating walls are defined. First of all, total number of floating walls is specified. Then for each floating wall, we should specify its normal vector, a point on the wall, start and end times.
+
+<pre><code>subsection floating walls
+  # Total number of floating walls
+    set number of floating walls	                = 1
+    	subsection wall 0
+
+
+  # Defining a point on the floating wall
+		subsection point on wall
+			set x				= 0
+			set y				= 0
+			set z				= -0.06
+		end
+
+  # Defining normal vector of the floating wall
+		subsection normal vector
+			set nx				= 0	
+			set ny				= 0.5
+			set nz				= 1
+		end
+
+  # Starting time of the floating wall
+		set start time				= 0
+
+  # Ending time of the floating wall
+		set end time				= 0.2
+    	end
+end
+</code></pre>
+
 ## Mesh
 This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = mesh
 
@@ -206,7 +238,7 @@ In this subsection, motion of boundaries are defined. First of all, number of bo
 	set rotational vector z				= 0
     end
 
-  # **OR** for translational motion
+  # OR for translational motion
 
     subsection moving boundary 0
   # ID of moving boundary
@@ -223,3 +255,5 @@ In this subsection, motion of boundaries are defined. First of all, number of bo
     end
 end
 </code></pre>
+
+
