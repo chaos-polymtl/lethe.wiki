@@ -128,7 +128,7 @@ end
 </code></pre>
 
 ## Insertion Info
-Particle insertion information are defined in this section. These information include _insertion method_, total number of inserted particles, _inserted number of particles at each insertion step_, _insertion frequency_, dimensions of the insertion box, approximate initial distance between particles at insertion steps and information about randomness of initial positions of particles. If insertion method is _uniform_, the particles are uniformly (without randomness in initial location) are inserted. On the other hand, in _non_uniform_ insertion, initial locations of particles in _x_ and _y_ directions are chosen randomly. Using _non_uniform_ insertion, insertion _random number range_ and _insertion random number seed_ are also required in the parameter handler file.
+Particle insertion information are defined in this section. These information include _insertion method_, total number of inserted particles, _inserted number of particles at each insertion step_, _insertion frequency_, dimensions of the insertion box, approximate initial distance between particles at insertion steps and information about randomness of initial positions of particles. If insertion method is _uniform_, the particles are uniformly (without randomness in initial location) inserted. On the other hand, in _non_uniform_ insertion, initial locations of particles in _x_ and _y_ directions are chosen randomly. Using _non_uniform_ insertion, insertion _random number range_ and _insertion random number seed_ are also required in the parameter handler file.
 
 <pre><code>subsection insertion info
   # Insertion method
