@@ -80,13 +80,13 @@ end
 In this subsection, physical properties of the simulation are defined. These properties include gravitational acceleration (_gx_, _gy_ and _gz_), particle _diameter_, particle _density_, _Young's modulus_ of particle and wall, _Poisson ratio_ of particle and wall, _restitution coefficient_ of particle and wall, _friction coefficient_ of particle and wall and _rolling friction coefficient_ of particle and wall.
 
 <pre><code>subsection model parameters
-  # Gravitational acceleration in _x_ direction
+  # Gravitational acceleration in x direction
   set gx            		 			 = 0.0
 
-  # Gravitational acceleration in _y_ direction
+  # Gravitational acceleration in y direction
   set gy            		 			 = 0.0
 
-  # Gravitational acceleration in _z_ direction
+  # Gravitational acceleration in z direction
   set gz            		 			 = -9.81
 
   # Particle diameter
