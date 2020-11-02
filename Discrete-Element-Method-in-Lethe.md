@@ -152,10 +152,10 @@ Particle insertion information are defined in this section. These information in
   set insertion box maximum y           	 	= 0.05
   set insertion box maximum z            	        = 0.07
 
-  # This value controls the distance between center of inserted particles (the distance is: [distance threshold] * [diameter of particles]). The distance is modified by a random number if _non_uniform_ insertion is chosen
+  # This value controls the distance between center of inserted particles (the distance is: [distance threshold] * [diameter of particles]). The distance is modified by a random number if non_uniform insertion is chosen
   set insertion distance threshold			= 2
 
-  # Random number range and seed for _non_uniform_ insertion
+  # Random number range and seed for non_uniform insertion
   set insertion random number range			= 0.75
   set insertion random number seed			= 19
 end
