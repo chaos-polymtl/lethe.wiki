@@ -239,7 +239,6 @@ In this subsection, motion of boundaries are defined. First of all, number of bo
     end
 
   # OR for translational motion
-
     subsection moving boundary 0
 
   # ID of moving boundary
