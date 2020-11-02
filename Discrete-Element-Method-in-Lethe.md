@@ -169,7 +169,6 @@ In this subsection, the information of floating walls are defined. First of all,
     set number of floating walls	                = 1
     	subsection wall 0
 
-
   # Defining a point on the floating wall
 		subsection point on wall
 			set x				= 0
