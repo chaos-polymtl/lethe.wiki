@@ -17,7 +17,7 @@ This subsection contains the general information of the simulation, including th
   set group files          = 1
 
   # The time-stepping method.
-  # Choices are steady|steady_bdf|bdf1|bdf2|bdf3|sdirk2|sdirk3.
+  # Choices are steady steady_bdf bdf1 bdf2 bdf3 sdirk2 sdirk3.
   set method               = steady
 
   # Number of mesh adaptation (for steady simulations)
@@ -111,7 +111,7 @@ end
 It is often necessary to set-up complex initial condition when simulating transient problems. Furthermore, setting a coherent initial condition can greatly help the convergence of steady-state problem. Lethe offers three different strategies to set initial conditions : Nodal (through a function), L2 projection (through a function) and viscous. The viscous strategy solves the same CFD problem but with a user-defined viscosity. This can allow the user to initialize the velocity field with a Stokes-like flow for which convergence can be obtained more easily.
 
 <pre><code>subsection initial conditions
- # Type of initial conditions. Choices are <L2projection|viscous|nodal>.
+ # Type of initial conditions. Choices are L2projection, viscous or nodal
   set type      = nodal
 
   # viscosity for viscous initial conditions
@@ -123,7 +123,7 @@ It is often necessary to set-up complex initial condition when simulating transi
 end
 </code></pre>
 
-* The `type` parameter indicates which strategy is used to impose the initial conditions. The choices are : `<L2projection|viscous|nodal>`
+* The `type` parameter indicates which strategy is used to impose the initial conditions. The choices are : `L2projection`, `viscous` or `nodal`
 
 * The `viscosity` parameter controls the viscosity that is  used to solver the Navier-Stokes equations when the viscous initial condition is chosen.
 
@@ -141,15 +141,15 @@ This subsection provides information of the simulation geometry and meshing. The
   # Initial refinement of the mesh
   set initial refinement = 0
 
-  # Type of mesh Choices are <gmsh|dealii>.
+  # Type of mesh Choices are gmsh or dealii
   set type               = dealii
 end
 </code></pre>
 
 * The following choices for the mesh type are available:
-    * gmsh. If the gmsh type is chosen, a `.msh` file generated from GMSH can be used. In this case, the grid file name must be specified in the `file name` variable.
+    * `gmsh`. If the gmsh type is chosen, a `.msh` file generated from GMSH can be used. In this case, the grid file name must be specified in the `file name` variable.
 
-   * dealii. If the dealii type is chosen, dealii grid generator files can be used. For additional documentation on these grids, you can consult the [deal.II documentation](https://www.dealii.org/current/doxygen/deal.II/namespaceGridGenerator.html). In this case, the arguments for the grid generation are put in the `grid arguments` parameter. 
+   * `dealii`. If the dealii type is chosen, dealii grid generator files can be used. For additional documentation on these grids, you can consult the [deal.II documentation](https://www.dealii.org/current/doxygen/deal.II/namespaceGridGenerator.html). In this case, the arguments for the grid generation are put in the `grid arguments` parameter. 
 
 * The initial refinement number determines the number of refinement that the grid will undergo in the simulation before the simulation is ran. This allows one to automatically refine a coarse grid.
 
@@ -294,7 +294,7 @@ end
 The timer section controls the frequency at which the timing of the simulation is output. Setting its value to `iteration` outputs the timing of all elements of the simulation at the end of each iteration. Setting its value to `end` outputs the timing all elements only at the end of the simulation. The timing can be disabled completely, which is necessary for the unit and functional tests.
 
 <pre><code>subsection timer
-  # Clock monitoring methods Choices are <none|iteration|end>.
+  # Clock monitoring methods Choices are none, iteration or end
   set type = none
 end
 </code></pre>
