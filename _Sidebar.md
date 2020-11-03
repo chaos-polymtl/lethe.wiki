@@ -1,3 +1,8 @@
+# Introduction
+[Installation](https://github.com/lethe-cfd/lethe/wiki/Installation)
+
+[Launching your first simulation](https://github.com/lethe-cfd/lethe/wiki/Launching-your-first-simulation)
+
 # Parameter files
 [General parameters](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files)
 
