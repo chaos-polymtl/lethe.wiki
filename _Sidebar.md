@@ -3,6 +3,11 @@
 
 [Launching your first simulation](https://github.com/lethe-cfd/lethe/wiki/Launching-your-first-simulation)
 
+[Explanation of the folder structure] (https://github.com/lethe-cfd/lethe/wiki/Explanation-of-the-folder-structure-of-Lethe)
+
+[Contributing](https://github.com/lethe-cfd/lethe/wiki/Contributing)
+
+
 # Parameter files
 [General/CFD parameters](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files)
 
