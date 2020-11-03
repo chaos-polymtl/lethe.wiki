@@ -13,4 +13,12 @@
 
 [Example 5 : Particle Packing in Circle (2D DEM)](https://github.com/lethe-cfd/lethe/wiki/Example-5-:-Particle-Packing-in-Circle-(Two-dimensional))      
 
-[Example 1 - Lid-driven cavity](https://github.com/lethe-cfd/lethe/wiki/Example-1--:-Lid%E2%80%90Driven-Cavity-Flow)      
+[Example 6 : Particle Packing in Ball (3D DEM)](https://github.com/lethe-cfd/lethe/wiki/Example-6-:-Particle-Packing-in-Ball-(Three-dimensional))      
+
+[Example 7 : Periodic Hills](https://github.com/lethe-cfd/lethe/wiki/Example-7-:-Periodic-Hills)      
+
+[Example 8 : Transient flow around an Ahmed body](https://github.com/lethe-cfd/lethe/wiki/Example-8-:-Transient-flow-around-an-Ahmed-body)      
+
+[Example 9 : Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-9-:-Rotating-Drum)      
+
+[Exemple 10 : 2D flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)      
