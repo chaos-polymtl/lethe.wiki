@@ -64,13 +64,13 @@ end
 * The `group files` parameter controls the number of vtu files generated in a parallel simulation. This parameters allows to reduce the number of files generated when the simulation is ran with a large number of processors. Setting group files to 1 ensures that there is a single vtu file generated. In this case, the file is written using MPI IO functionalities. The value for this parameter should always be a compromise between keeping  a low number of file but preventing excessive MPI communications.
 
 * The `method` parameter controls the time-stepping method use. The available options are: 
-    * steady (steady-state simulation)
-    * steady-state simulation using adjoint time stepping with a bdf1 scheme
-    * bdf1 (1st order backward differentiation)
-    * bdf2 (2nd order backward differentiation)
-    * bdf3 (3rd order backward differentiation)
-    * sdirk2 (2nd order singly diagonally implicit Runge Kutta)
-    * sdirk3 (3rd order singly diagonally implicit Runge Kutta)
+    * `steady` (steady-state simulation)
+    * `steady-bdf` (steady-state simulation using adjoint time stepping with a bdf1 scheme)
+    * `bdf1` (1st order backward differentiation)
+    * `bdf2` (2nd order backward differentiation)
+    * `bdf3` (3rd order backward differentiation)
+    * `sdirk2` (2nd order singly diagonally implicit Runge Kutta)
+    * `sdirk3` (3rd order singly diagonally implicit Runge Kutta)
 
 * The `output frequency` controls after which number of iteration the results are written.
 
