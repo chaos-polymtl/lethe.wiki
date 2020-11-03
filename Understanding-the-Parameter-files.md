@@ -17,7 +17,7 @@ This subsection contains the general information of the simulation, including th
   set group files          = 1
 
   # The time-stepping method.
-  # Choices are steady steady_bdf bdf1 bdf2 bdf3 sdirk2 sdirk3.
+  # Choices are steady steady_bdf, bdf1, bdf2, bdf3, sdirk2 or sdirk3.
   set method               = steady
 
   # Number of mesh adaptation (for steady simulations)
