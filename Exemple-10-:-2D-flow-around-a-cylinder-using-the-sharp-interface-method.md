@@ -98,4 +98,11 @@ set refine mesh outside radius factor=1.5
 
     end
 end
+
+
+This lead to the following solution for the velocity and pressure field.
+Velocity:
+[[images/exemple10_velocite.png]]
+et pour la pression
+[[images/exemple10_pression.png]]
 </pre></code>
