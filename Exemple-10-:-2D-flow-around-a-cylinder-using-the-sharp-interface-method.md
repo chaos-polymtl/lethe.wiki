@@ -103,5 +103,5 @@ end
 This lead to the following solution for the velocity and pressure field.
 Velocity:
 [[images/exemple10_velocite.png]]
-et pour la pression
+Pressure:
 [[images/exemple10_pression.png]]
