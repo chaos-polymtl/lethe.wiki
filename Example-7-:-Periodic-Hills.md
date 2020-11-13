@@ -18,8 +18,8 @@ More details : https://kbwiki.ercoftac.org/w/index.php?title=UFR_3-30_Descriptio
 
 The boundary conditions for this benchmark are periodics for x and z directions and no slip for y direction. Boundary conditions for y direction may be a function if a wall law is used instead of no slip. The solver used is "gls_navier_stokes_3d". 
 
-<pre><code>
-# --------------------------------------------------
+
+<pre><code># --------------------------------------------------
 # Boundary Conditions
 #---------------------------------------------------
 subsection boundary conditions
@@ -55,8 +55,7 @@ The standard geometry is included in the Lethe code with 6 polynomials designing
 * repetitions x, repetitions y and repetitions z : To get cells with an aspect ratio different from that of the domain, use different numbers of subdivisions, given by repetition in different coordinate directions. The minimum number of subdivisions in each direction is 1.
 `grid argument` = spacing y lines; alpha; repetitions x; repetitions y; repetitions z  
   
-<pre><code>
-#---------------------------------------------------
+<pre><code>#---------------------------------------------------
 # Mesh
 #---------------------------------------------------
 subsection mesh
@@ -69,8 +68,7 @@ end
 Since the flow is periodic and a specific Reynolds number is targeted for the simulation, the flow has to be controlled at each time step. To allows flow control, the subsection `flow control` has to be enabled. The volumetric flow rate has to be negative if the flow goes in x positive direction. See the section "Understanding the Parameter file" of this wiki to have more details on the parameters. 
 * Tip for the initial beta : it's a good method to test 2 or 3 different initial beta parameters, write down the first flow rate at the first time step in the simulation and do a regression. The correlation is pretty linear and having a proper beta speed up the convergence. 
 
-<pre><code>
-#---------------------------------------------------
+<pre><code>#---------------------------------------------------
 # Flow control
 #---------------------------------------------------
 subsection flow control
@@ -85,8 +83,7 @@ end
 
 This example is run using Q2-Q2 elements to demonstrate the underlying high-order mesh for the periodic hills. Therefore, in the FEM subsection, `Qmapping all` has to be set to true, `velocity order` to 2 and `pressure order` to 2 as well.
 
-<pre></code>
-#---------------------------------------------------
+<pre><code>#---------------------------------------------------
 # FEM
 #---------------------------------------------------
 subsection FEM
@@ -96,12 +93,13 @@ subsection FEM
 end
 </code></pre>
 
-Prior to have time-averaged velocities and pressure, `calculate average velocities` is enable and the outcome is display in the visualization software.
+Prior to have time-averaged velocities and pressure, `calculate average velocities` is enable and the outcome is display in the visualization software. `initial time` must be a time where the flow in stable. In this example, this time is random because of the short total time of the simulation.
 
-#---------------------------------------------------
+<pre><code>#---------------------------------------------------
 # Post-Processing
 #---------------------------------------------------
 subsection post-processing
     set calculate average velocities    = true
     set initial time 		        = 10
 end
+</code></pre>
