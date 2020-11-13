@@ -66,7 +66,8 @@ subsection mesh
 end
 </code></pre>
 
-Since the flow is periodic and a specific Reynolds number is targeted for the simulation, the flow have to be controlled at each time step. To allows flow control, the subsection `flow control` has to be enabled. The volumetric flow rate has to be negative if the flow goes in x positive direction. See the section "Understanding the Parameter file" of this wiki to have more details on the parameters.
+Since the flow is periodic and a specific Reynolds number is targeted for the simulation, the flow has to be controlled at each time step. To allows flow control, the subsection `flow control` has to be enabled. The volumetric flow rate has to be negative if the flow goes in x positive direction. See the section "Understanding the Parameter file" of this wiki to have more details on the parameters. 
+* Tip for the initial beta : it's a good method to test 2 or 3 different initial beta parameters, write down the first flow rate at the first time step in the simulation and do a regression. The correlation is pretty linear and having a proper beta speed up the convergence. 
 
 <pre><code>
 #---------------------------------------------------
@@ -74,14 +75,15 @@ Since the flow is periodic and a specific Reynolds number is targeted for the si
 #---------------------------------------------------
 subsection flow control
     set enable                     = true
-    set volumetric flow rate       = -0.641025
     set boundary id    		   = 0
     set flow direction 		   = 0
-    set initial beta		   = 0.5
+    set volumetric flow rate       = -6.41025
+    set initial beta		   = 5.3764
+    set verbosity                  = verbose
 end
 </code></pre>
 
-This example is run using Q2-Q2 elements to demonstrate the underlying high-order mesh for the periodic hills. Therefore, in the FEM subsection, `Qmapping all` has to be set to true, `velocity order` to 2 and `pression order` to 2 as well.
+This example is run using Q2-Q2 elements to demonstrate the underlying high-order mesh for the periodic hills. Therefore, in the FEM subsection, `Qmapping all` has to be set to true, `velocity order` to 2 and `pressure order` to 2 as well.
 
 <pre></code>
 #---------------------------------------------------
@@ -93,3 +95,13 @@ subsection FEM
     set qmapping all              = true
 end
 </code></pre>
+
+Prior to have time-averaged velocities and pressure, `calculate average velocities` is enable and the outcome is display in the visualization software.
+
+#---------------------------------------------------
+# Post-Processing
+#---------------------------------------------------
+subsection post-processing
+    set calculate average velocities    = true
+    set initial time 		        = 10
+end
