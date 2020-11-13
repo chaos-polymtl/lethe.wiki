@@ -470,30 +470,37 @@ end
 
 
 ## Post-Processing ##
-This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy or kinetic energy in the post-processing. When this post-processing is enabled, text files are written for the various variables (e.g. enstrophy, kinetic energy, etc.) at a frequency controlled by `output frequency`. The post-processing variables are not expensive to calculate and are thus calculated at every iteration.
+This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy or kinetic energy in the post-processing. When `calculate enstrophy` and/or `calculate kinetic energy` is enabled, text files that are written for the various variables (e.g. enstrophy, kinetic energy, etc.) at a frequency controlled by `output frequency`. Those post-processing variables are not expensive to calculate and are thus calculated at every iteration.
+It is also possible to obtain time-averaged velocities and pressure when `calculate average velocities` is enable. However, the averaged solutions are not written in text files but are displayable using visualization software as other solutions. `initial time` has to be a time where the simulation is stable, this is the time calculating time-averaged solutions begins.
 
 <pre><code>subsection post-processing
   # Enable calculation of total enstrophy
-  set calculate enstrophy      = false
+  set calculate enstrophy         = false
 
   # Enable calculation of total kinetic energy
-  set calculate kinetic energy = false
+  set calculate kinetic energy    = false
 
   # Calculation frequency
-  set calculation frequency    = 1
+  set calculation frequency       = 1
 
   # File output enstrophy
-  set enstrophy name           = enstrophy
+  set enstrophy name              = enstrophy
 
   # File output kinetic energy
-  set kinetic energy name      = kinetic_energy
+  set kinetic energy name         = kinetic_energy
 
   # Output frequency
-  set output frequency         = 1
+  set output frequency            = 1
 
   # State whether from the post-processing values should be printed Choices
   # are <quiet|verbose>.
-  set verbosity                = quiet
+  set verbosity                   = quiet
+
+  # Enable time-averaged velocities and pressure
+  set calculate average velocities = true
+
+  # Initial time of the averaging
+  set initial time                 = 10
 end
 </code></pre>
 
