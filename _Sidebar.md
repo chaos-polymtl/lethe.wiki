@@ -1,11 +1,14 @@
 # Introduction
 [Installation](https://github.com/lethe-cfd/lethe/wiki/Installation)
 
+[Overview of the solvers](https://github.com/lethe-cfd/lethe/wiki/Overview-of-the-solvers)
+
 [Launching your first simulation](https://github.com/lethe-cfd/lethe/wiki/Launching-your-first-simulation)
 
 [Explanation of the folder structure](https://github.com/lethe-cfd/lethe/wiki/Explanation-of-the-folder-structure-of-Lethe)
 
 [Contributing](https://github.com/lethe-cfd/lethe/wiki/Contributing)
+
 
 
 # Parameter files
