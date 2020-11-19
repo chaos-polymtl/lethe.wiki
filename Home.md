@@ -36,4 +36,5 @@ Contributors:
 - Valérie Bibeau
 - Simon Gauvin
 - Rajeshwari Kamble
+- Audrey Collard-Daigneault
 
