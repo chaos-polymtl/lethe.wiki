@@ -5,8 +5,8 @@
 ***
 
 
-This example show the Periodic Hills using Lethe. This example is a benchmark case for computing separated flow. 
-More details : https://kbwiki.ercoftac.org/w/index.php?title=UFR_3-30_Description
+This example shows the 3D Periodic Hills using Lethe. This example is a benchmark case for computing separated flow. 
+More details about the 2D case : https://kbwiki.ercoftac.org/w/index.php?title=UFR_3-30_Description
 
 ![bc_periodichills](https://user-images.githubusercontent.com/71884806/97205535-fd27be80-178d-11eb-8102-4637fdb7fd8f.png)
 
@@ -16,7 +16,7 @@ More details : https://kbwiki.ercoftac.org/w/index.php?title=UFR_3-30_Descriptio
 * bc = 3 : No slip
 * bc = 4 : Periodic boundary with bc = 5
 
-The boundary conditions for this benchmark are periodics for x and z directions and no slip for y direction. Boundary conditions for y direction may be a function if a wall law is used instead of no slip. The solver used is "gls_navier_stokes_3d". 
+The boundary conditions for this benchmark are periodic for x and z directions and no slip for y direction. Boundary conditions for y direction may be a function if a wall law is used instead of no slip. The solver used is "gls_navier_stokes_3d". 
 
 
 <pre><code># --------------------------------------------------
@@ -75,8 +75,8 @@ subsection flow control
     set enable                     = true
     set boundary id    		   = 0
     set flow direction 		   = 0
-    set volumetric flow rate       = -6.41025
-    set initial beta		   = 5.3764
+    set volumetric flow rate       = -1
+    set initial beta		   = 0.833
     set verbosity                  = verbose
 end
 
@@ -100,13 +100,13 @@ subsection FEM
 end
 </code></pre>
 
-Prior to have time-averaged velocities and pressure, `calculate average velocities` is enable and the outcome is display in the visualization software. `initial time` must be a time where the flow in stable. In this example, this time is random because of the short total time of the simulation.
+Prior to have time-averaged velocities and pressure and reynolds stresses, `calculate average velocities` is enable and the outcome is display in the visualization software. `initial time` must be a time when the flow is stable. In this example, the time is random because of the short total time of the simulation.
 
 <pre><code>#---------------------------------------------------
 # Post-Processing
 #---------------------------------------------------
 subsection post-processing
     set calculate average velocities    = true
-    set initial time 		        = 10
+    set initial time 		        = 4
 end
 </code></pre>
