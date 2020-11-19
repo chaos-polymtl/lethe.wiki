@@ -79,6 +79,13 @@ subsection flow control
     set initial beta		   = 5.3764
     set verbosity                  = verbose
 end
+
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+subsection physical properties
+    set kinematic viscosity        = 1.95E-05 # Re = 5600
+end
 </code></pre>
 
 This example is run using Q2-Q2 elements to demonstrate the underlying high-order mesh for the periodic hills. Therefore, in the FEM subsection, `Qmapping all` has to be set to true, `velocity order` to 2 and `pressure order` to 2 as well.
