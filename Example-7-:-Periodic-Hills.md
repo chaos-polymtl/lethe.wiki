@@ -49,10 +49,10 @@ end
 
 The standard geometry is included in the Lethe code with 6 polynomials designing the curve of the hill. The `type` parameter has to be set to `periodic_hills` and the 5 following parameters in the `grid argument` parameter of the subsection have to be adjusted. 
 * Spacing y lines :
- The periodic hills grid is generated with equally spaced horizontal lines or with gradually spaced line which means more lines near upper and lower walls. This parameter may be set in the range from 0 to 1, with 0 meaning equally spaced lines and 1 the maximum of shifting lines.
+ The periodic hill grid is generated with equally spaced horizontal lines or with gradually spaced line which means more lines near upper and lower walls. This parameter may be set in the range from 0 to 1, with 0 meaning equally spaced lines and 1 the maximum of shifting lines.
 * alpha :
-  While the geometry of the benchmark is fixed, it can be elongated to compare the behaviour of the flow with the slope. Actually, this parameter elongates the slopes of the geometry and the flat region has the same length. This parameter should be set in the range from 0.5 to 3, with 1 has no effect on the geometry.
-* repetitions x, repetitions y and repetitions z : To get cells with an aspect ratio different from that of the domain, use different numbers of subdivisions, given by repetition in different coordinate directions. The minimum number of subdivisions in each direction is 1.
+  While the geometry of the benchmark is fixed, it can be elongated to compare the behaviour of the flow with the slope. Actually, this parameter elongates the slopes of the geometry and the flat region has the same length. This parameter should be set in the range from 0.5 to 3, meaning 1 has no effect on the geometry.
+* repetitions x, repetitions y and repetitions z : To get cells with an aspect ratio different on the domain, different number of subdivisions are set, given by repetition in different coordinate directions. The minimum number of subdivisions in each direction is 1.
 `grid argument` = spacing y lines; alpha; repetitions x; repetitions y; repetitions z  
   
 <pre><code>#---------------------------------------------------
@@ -65,8 +65,9 @@ subsection mesh
 end
 </code></pre>
 
-Since the flow is periodic and a specific Reynolds number is targeted for the simulation, the flow has to be controlled at each time step. To allows flow control, the subsection `flow control` has to be enabled. The volumetric flow rate has to be negative if the flow goes in x positive direction. See the section "Understanding the Parameter file" of this wiki to have more details on the parameters. 
-* Tip for the initial beta : it's a good method to test 2 or 3 different initial beta parameters, write down the first flow rate at the first time step in the simulation and do a regression. The correlation is pretty linear and having a proper beta speed up the convergence. 
+Since the flow is periodic and a specific Reynolds number is targeted for the simulation, the flow has to be controlled at each time step. To allow flow control, the subsection `flow control` has to be enabled. The volumetric flow rate has to be negative if the flow goes in x positive direction. See the section "Understanding the Parameter file" of this wiki to have more details on the parameters. 
+* Tip for the initial beta : it's a good method to test 2 or 3 different initial beta parameters, write down the given flow rate at the first time step in the simulation and do a regression. The correlation is pretty linear and having a proper beta speed up the convergence. 
+In this case, the Reynolds number is 5600 with the height of the hill and the bulkv
 
 <pre><code>#---------------------------------------------------
 # Flow control
