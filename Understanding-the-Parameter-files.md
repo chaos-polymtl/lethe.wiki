@@ -471,7 +471,7 @@ end
 
 ## Post-Processing ##
 This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy or kinetic energy in the post-processing. When `calculate enstrophy` and/or `calculate kinetic energy` is enabled, text files that are written for the various variables (e.g. enstrophy, kinetic energy, etc.) at a frequency controlled by `output frequency`. Those post-processing variables are not expensive to calculate and are thus calculated at every iteration.
-It is also possible to obtain time-averaged velocities and pressure when `calculate average velocities` is enable. However, the averaged solutions are not written in text files but are displayable using visualization software as other solutions. `initial time` has to be a time where the simulation is stable, this is the time calculating time-averaged solutions begins.
+It is also possible to obtain time-averaged velocities and pressure and the Reynolds stresses when `calculate average velocities` is enable. However, the averaged solutions and Reynolds stresses are not written in text files but are displayable using visualization software as other solutions. `initial time` has to be a time where the simulation is stable, this is the time calculating time-averaged solutions begins.
 
 <pre><code>subsection post-processing
   # Enable calculation of total enstrophy
@@ -545,7 +545,7 @@ This subsection's purpose is to enable a dynamic flow control. When a periodic b
  # Volumetric flow rate targeted (negative if at inlet)
  set volumetric flow rate = -91.75
  
- # Wall boundary where the flow is adjusted (inlet or outlet)
+ # Wall boundary where the flow is adjusted
  set boundary id = 0
 
  # Flow direction
