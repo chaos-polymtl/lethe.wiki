@@ -8,7 +8,7 @@
 This example shows the 3D Periodic Hills using Lethe. This example is a benchmark case for computing separated flow. 
 More details about the 2D case : https://kbwiki.ercoftac.org/w/index.php?title=UFR_3-30_Description
 
-![bc_periodichills](https://user-images.githubusercontent.com/71884806/97205535-fd27be80-178d-11eb-8102-4637fdb7fd8f.png)
+![bc_periodichills](https://user-images.githubusercontent.com/71884806/101668345-6e5dc100-3a1e-11eb-95c7-b8a62d1fd062.png)
 
 
 * bc = 0 : Periodic boundary with bc = 1
