@@ -128,4 +128,4 @@ Results for Reynolds stresses from t = 4 to t = 5 (normal &lt;u'u'&gt; and shear
 ![rns_uu](https://user-images.githubusercontent.com/71884806/101693232-52b6e280-3a3f-11eb-8983-5389bdd358eb.png)
 ![rss_uv](https://user-images.githubusercontent.com/71884806/101693234-534f7900-3a3f-11eb-8423-76e1f43f70f9.png)
 
-Because of the short simulation time, it is not possible to see the specific aspects of this flow which is the recirculation at the crest, however, after 5 seconds some Reynolds stresses are visible on the slope. 
+Because of the short simulation time, it is not possible to observe the specific aspects of this flow which is the recirculation at the crest, however, after 5 seconds some Reynolds stresses are noticeable on the left slope. 
