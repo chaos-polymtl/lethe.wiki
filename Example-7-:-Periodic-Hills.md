@@ -112,11 +112,17 @@ subsection post-processing
 end
 </code></pre>
 
+Grid of this example :
+
+![grid](https://user-images.githubusercontent.com/71884806/101690660-960f5200-3a3b-11eb-9dc7-cd3b9ef1a03d.png)
+
+As seen, horizontal lines are shifted with the associated parameter to get more lines near walls.
+Here, repetitions for x, y, z allow to get more cells in x and y directions since ratio is 3:3:1. 
 
 Results for average velocities from t = 4 to t = 5 (&lt;u> and &lt;v&gt;) :
-![avg_u](https://user-images.githubusercontent.com/71884806/101672667-2c377e00-3a24-11eb-8e82-2cdf08ba93ee.png)
-![avg_v](https://user-images.githubusercontent.com/71884806/101672668-2c377e00-3a24-11eb-8442-d83997f13137.png)
+![avg_u](https://user-images.githubusercontent.com/71884806/101690652-94de2500-3a3b-11eb-9319-339bd4c8fc72.png)
+![avg_v](https://user-images.githubusercontent.com/71884806/101690641-90b20780-3a3b-11eb-98e5-9dff79e69215.png)
 
 Results for Reynolds stresses from t = 4 to t = 5 (normal &lt;u'u'&gt; and shear &lt;u'v'&gt;) :
-![rns_uu](https://user-images.githubusercontent.com/71884806/101672669-2c377e00-3a24-11eb-813c-7cde2c8fa38e.png)
-![rss_uv](https://user-images.githubusercontent.com/71884806/101672670-2c377e00-3a24-11eb-94b9-603b392b8c2f.png)
+![rns_uu](https://user-images.githubusercontent.com/71884806/101690647-927bcb00-3a3b-11eb-91d9-0e97c6addee8.png)
+![rss_uv](https://user-images.githubusercontent.com/71884806/101690650-93146180-3a3b-11eb-87de-41776c47486d.png)
