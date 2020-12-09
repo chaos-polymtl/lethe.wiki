@@ -111,3 +111,12 @@ subsection post-processing
     set initial time 		        = 4
 end
 </code></pre>
+
+
+Results for average velocities from t = 4 to t = 5 (&lt;u> and &lt;v&gt;) :
+![avg_u](https://user-images.githubusercontent.com/71884806/101672667-2c377e00-3a24-11eb-8e82-2cdf08ba93ee.png)
+![avg_v](https://user-images.githubusercontent.com/71884806/101672668-2c377e00-3a24-11eb-8442-d83997f13137.png)
+
+Results for Reynolds stresses from t = 4 to t = 5 (normal &lt;u'u'&gt; and shear &lt;u'v'&gt;) :
+![rns_uu](https://user-images.githubusercontent.com/71884806/101672669-2c377e00-3a24-11eb-813c-7cde2c8fa38e.png)
+![rss_uv](https://user-images.githubusercontent.com/71884806/101672670-2c377e00-3a24-11eb-94b9-603b392b8c2f.png)
