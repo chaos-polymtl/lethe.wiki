@@ -114,15 +114,18 @@ end
 
 Grid of this example :
 
-![grid](https://user-images.githubusercontent.com/71884806/101690660-960f5200-3a3b-11eb-9dc7-cd3b9ef1a03d.png)
+![grid](https://user-images.githubusercontent.com/71884806/101693214-4df22e80-3a3f-11eb-82e2-4c39722c3a29.png)
 
 As seen, horizontal lines are shifted with the associated parameter to get more lines near walls.
 Here, repetitions for x, y, z allow to get more cells in x and y directions since ratio is 3:3:1. 
 
 Results for average velocities from t = 4 to t = 5 (&lt;u> and &lt;v&gt;) :
-![avg_u](https://user-images.githubusercontent.com/71884806/101690652-94de2500-3a3b-11eb-9319-339bd4c8fc72.png)
-![avg_v](https://user-images.githubusercontent.com/71884806/101690641-90b20780-3a3b-11eb-98e5-9dff79e69215.png)
+![avg_u](https://user-images.githubusercontent.com/71884806/101693224-4fbbf200-3a3f-11eb-901e-f41f6b664250.png)
+![avg_v](https://user-images.githubusercontent.com/71884806/101693226-50ed1f00-3a3f-11eb-81cb-058cfe208b54.png)
+
 
 Results for Reynolds stresses from t = 4 to t = 5 (normal &lt;u'u'&gt; and shear &lt;u'v'&gt;) :
-![rns_uu](https://user-images.githubusercontent.com/71884806/101690647-927bcb00-3a3b-11eb-91d9-0e97c6addee8.png)
-![rss_uv](https://user-images.githubusercontent.com/71884806/101690650-93146180-3a3b-11eb-87de-41776c47486d.png)
+![rns_uu](https://user-images.githubusercontent.com/71884806/101693232-52b6e280-3a3f-11eb-8983-5389bdd358eb.png)
+![rss_uv](https://user-images.githubusercontent.com/71884806/101693234-534f7900-3a3f-11eb-8423-76e1f43f70f9.png)
+
+Because of the short simulation time, it is not possible to see the specific aspects of this flow which is the recirculation at the crest, however, after 5 seconds some Reynolds stresses are visible on the slope. 
