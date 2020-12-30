@@ -9,6 +9,9 @@
 
 [Contributing](https://github.com/lethe-cfd/lethe/wiki/Contributing)
 
+[Compiling Lethe on Compute Canada](https://github.com/lethe-cfd/lethe/wiki/Compiling-on-Compute-Canada-clusters)
+
+
 
 
 # Parameter files
