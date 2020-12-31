@@ -1,5 +1,5 @@
-## Beluga or Graham
-Compiling Lethe on Beluga or Graham is relatively straightforward. To compile Lethe, the `Trilinos` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes. `Trilinos12.12.1` can be loaded using:
+## Beluga, Graham pr Cedar
+Compiling Lethe on Beluga, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes. `Trilinos12.12.1` can be loaded using:
 
            module load trilinos/12.12.1
 
@@ -19,8 +19,10 @@ Then, we can clone and compile `dealii`. To clone the master branch from `dealii
 
 We can compile `dealii` in the build folder, by defining path to installation folders of `Trilinos` and `P4est`:
 
-           cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=/cvmfs/soft.computecanada.ca/easybuild/software/2017/avx512/MPI/gcc7.3/openmpi3.1/trilinos/12.12.1/ -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=/cvmfs/soft.computecanada.ca/easybuild/software/2017/avx512/MPI/gcc7.3/openmpi3.1/p4est/2.0 -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
+           cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -TRILINOS_DIR=$EBROOTTRILINOSDIR -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
            make -j<nprocessor> install
+
+Where <nprocessor> is the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
 
 Finally, we can download `Lethe` and compile it in Release mode using the `dealii` library:
 
