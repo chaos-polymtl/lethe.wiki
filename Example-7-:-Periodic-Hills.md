@@ -1,9 +1,3 @@
-***
-
-**under construction**
-
-***
-
 
 This example shows the 3D Periodic Hills using Lethe. This example is a benchmark case for computing separated flow. 
 More details about the 2D case : https://kbwiki.ercoftac.org/w/index.php?title=UFR_3-30_Description
