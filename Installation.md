@@ -91,6 +91,10 @@ or
 
 `cmake ../lethe -DCMAKE_BUILD_TYPE=Release`
 
+Compiling
+
+`make -j<numprocs>`
+
 # 4. Testing your installation
 
 The validity of your installation can be tested by running Lethe test suite. Within the build folder, the test suite can be launched with the following command:
