@@ -23,6 +23,7 @@
 ## FEM
 
 **CFD**
+
 [Example 1 : Lid-driven Cavity](https://github.com/lethe-cfd/lethe/wiki/Example-1--:-Lid%E2%80%90Driven-Cavity-Flow)      
 
 [Example 2 : Taylor‐Couette Flow](https://github.com/lethe-cfd/lethe/wiki/Example-2-:-Taylor%E2%80%90Couette-flow)      
@@ -34,6 +35,7 @@
 [Example 7 : Periodic Hills](https://github.com/lethe-cfd/lethe/wiki/Example-7-:-Periodic-Hills)   
 
 **Multiphysics**
+
 [Exemple 11 : Heat transfer on Lid driven Cavity](https://github.com/lethe-cfd/lethe/wiki/Exemple-11-:-Heat-transfer-on-Lid-driven-Cavity)   
 
 ## DEM
@@ -44,10 +46,14 @@
 
 # Engineering Applications
 
-## FEM - CFD
+## FEM
+
+**CFD**
+
 [Example 8 : Transient flow around an Ahmed body](https://github.com/lethe-cfd/lethe/wiki/Example-8-:-Transient-flow-around-an-Ahmed-body)      
 
-## FEM - Multiphysics
+**Multiphysics**
+
 [Exemple 12 : Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))  
 
 ## DEM
