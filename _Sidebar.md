@@ -37,4 +37,8 @@
 
 [Example 9 : Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-9-:-Rotating-Drum)      
 
-[Exemple 10 : 2D flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)      
+[Exemple 10 : 2D flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)     
+
+[Exemple 11 : Heat transfer on Lid driven Cavity](https://github.com/lethe-cfd/lethe/wiki/Exemple-11-:-Heat-transfer-on-Lid-driven-Cavity)   
+
+[Exemple 12 : Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))  
