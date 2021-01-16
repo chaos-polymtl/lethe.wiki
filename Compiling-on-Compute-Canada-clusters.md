@@ -1,13 +1,15 @@
 ## Beluga, Graham or Cedar
-Compiling Lethe on Beluga, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes. `Trilinos12.12.1` can be loaded using:
+Compiling Lethe on Beluga, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes.
 
-           module load trilinos/12.12.1
-
-Before loading `P4est`, we need to load the prerequisite modules:
+Before loading `Trilinos` and `P4est`, we need to load the prerequisite modules:
 
            module load nixpkgs/16.09
            module load gcc/7.3.0
            module load openmpi/3.1.2
+
+`Trilinos12.12.1` can be loaded using:
+
+           module load trilinos/12.12.1
 
 Loading `P4est2.0`:
 
