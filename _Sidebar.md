@@ -14,7 +14,7 @@
 
 # Parameter files
 
-[General/CFD parameters](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files)
+[General/FEM parameters](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files)
 
 [DEM parameters](https://github.com/lethe-cfd/lethe/wiki/Discrete-Element-Method-in-Lethe)
 
