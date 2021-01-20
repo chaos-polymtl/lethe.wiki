@@ -37,4 +37,4 @@ Contributors:
 - Simon Gauvin
 - Rajeshwari Kamble
 - Audrey Collard-Daigneault
-
+- Jeanne Joachim
