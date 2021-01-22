@@ -505,7 +505,7 @@ end
 </code></pre>
 
 ## Force and Torques calculation ##
-This subsection controls the post-processing of the forces and the torque on the boundary conditions. For instance, the user can obtain the force acting on a wall or the torque acting on an object­. This is enabled by setting the parameters `calculate forces` and `calculate torques` to true. The frequency at which this is written to a text file is controlled by the `output frequency` parameter. The force and the torque on all boundary condition is calculated and written to it`s own text file. This text file will bear the name of the parameter `force name` with a suffix ".boundary_id" where boundary id is the number associated with the boundary condition.
+This subsection controls the post-processing of the forces and the torque on the boundary conditions. For instance, the user can obtain the force acting on a wall or the torque acting on an object­. This is enabled by setting the parameters `calculate forces` and `calculate torques` to true. The frequency at which this is written to a text file is controlled by the `output frequency` parameter. The force and the torque on all boundary condition is calculated and written to it's own text file. This text file will bear the name of the parameter `force name` with a suffix ".boundary_id" where boundary id is the number associated with the boundary condition.
 
 <pre><code>subsection forces
   # Enable calculation of forces
