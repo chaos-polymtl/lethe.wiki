@@ -509,10 +509,10 @@ This subsection controls the post-processing of the forces and the torque on the
 
 <pre><code>subsection forces
   # Enable calculation of forces
-  set calculate forces      = false
+  set calculate forces      = true
 
   # Enable calculation of torques
-  set calculate torques     = false
+  set calculate torques     = true
 
   # Calculation frequency
   set calculation frequency = 1
@@ -526,11 +526,10 @@ This subsection controls the post-processing of the forces and the torque on the
   # Calculation frequency
   set output precision      = 10
 
-  # File output force prefix
+  # File output torque prefix
   set torque name           = torque
 
-  # State whether from the non-linear solver should be printed Choices are
-  # <quiet|verbose>.
+  # State whether from the non-linear solver should be printed (quiet or verbose).
   set verbosity             = quiet
 end
 </code></pre>
