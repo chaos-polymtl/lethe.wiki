@@ -353,7 +353,7 @@ This subsection controls the restart and checkpointing of the simulation.
   # Frequency for checkpointing
   set frequency  = 1
 
-  # Frequency for checkpointing
+  # Restart from previous checkpoint
   set restart    = false
 end
 </code></pre>
