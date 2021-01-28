@@ -192,10 +192,14 @@ Lethe can also run a simulation using the Nitsche immersed boundary method. This
   end
   set enable particles motion		= false
 
-  #Calculate force on immersed mesh
+  # Calculate force on immersed mesh
   set verbosity 			= verbose
   set calculate forces on solid 	= true
   set solid force name 			= force
+end
+
+subsection test
+  set enable            = true
 end
 </code></pre>
 
@@ -204,6 +208,7 @@ end
 * `enable particles motion` must be set to `true` if the shape moves. If the mesh movement is static, for example a rotating cylinder, the shape does not have to move within the fluid and this option can be set to `false`.
 * `calculate forces on solid` enables forces calculation, written in the file of name `solid force name`. 
 * `verbosity` enables results showing in the terminal.
+* `subsection test` enables particle position printing in the terminal.
 
 ## FEM ##
 In this subsection, the general information of the finite element method utilized in the simulation are specified. The interpolation orders of velocity and pressure, as well as other options for using high order mapping all over the simulation domain, are defined in this section.
