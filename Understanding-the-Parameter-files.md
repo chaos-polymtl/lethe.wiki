@@ -200,7 +200,7 @@ end
 </code></pre>
 
 * `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 10 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. 
-* `subsection solid velocity` enables to define the solid mesh velocity with a Function expression. 
+* `subsection solid velocity` defines the solid mesh velocity with a Function expression. 
 * `enable particles motion` must be set to `true` if the shape moves. If the mesh movement is static, for example a rotating cylinder, the shape does not have to move within the fluid and this option can be set to `false`.
 * `calculate forces on solid` enables forces calculation, written in the file of name `solid force name`. 
 * `verbosity` enables results showing in the terminal.
