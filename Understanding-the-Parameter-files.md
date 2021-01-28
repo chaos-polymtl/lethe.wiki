@@ -9,6 +9,24 @@ Two parameter files are obtained for 2D and 3D respectively. These files contain
 
 In the parameter file format, the parameters are established one by one using the following syntax: 'set time end = 10' would fix the end time to 10. The arguments can be either doubles, integers, strings or a choice between a predefined number of variable. In the parameter files, comments are preceded by the sharp symbol (e.g. '#comment').
 
+ 1. [Simulation Control](#simulation-control)
+ 1. [Physical Properties](#physical-properties)
+ 1. [Initial Condition](#initial-condition)
+ 1. [Mesh](#mesh)
+ 1. [Nitsche](#nitsche)
+ 1. [FEM](#fem)
+ 1. [Boundary conditions](#boundary-conditions)
+ 1. [Source term](#source-term)
+ 1. [Analytical Solution](#analytical-solution)
+ 1. [Timer](#timer)
+ 1. [Mesh Adaptation Control](#mesh-adaptation-control)
+ 1. [Restart](#restart)
+ 1. [Non-Linear Solver Control](#non-linear-solver-control)
+ 1. [Linear Solver Control](#linear-solver-control)
+ 1. [Post-Processing](#post-processing)
+ 1. [Force and Torques calculation](#force-and-torques-calculation)
+ 1. [Dynamic flow control](#dynamic-flow-control)
+
 ## Simulation Control ##
 This subsection contains the general information of the simulation, including the time integration method and the general output names. It is the most commonly modified section for a simulation.
 
@@ -347,7 +365,7 @@ This subsection controls the restart and checkpointing of the simulation.
   # Enable checkpointing
   set checkpoint = true
 
-  # Restart from previous checkpoint
+  # Enable restart from previous checkpoint
   set restart    = false
 
   # Prefix for the filename of checkpoints
