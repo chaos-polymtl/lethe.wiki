@@ -345,7 +345,10 @@ This subsection controls the restart and checkpointing of the simulation.
 
 <pre><code>subsection restart
   # Enable checkpointing
-  set checkpoint = false
+  set checkpoint = true
+
+  # Restart from previous checkpoint
+  set restart    = false
 
   # Prefix for the filename of checkpoints
   set filename   = restart
@@ -353,15 +356,14 @@ This subsection controls the restart and checkpointing of the simulation.
   # Frequency for checkpointing
   set frequency  = 1
 
-  # Restart from previous checkpoint
-  set restart    = false
 end
 </code></pre>
 
-* The `restart` option controls if the simulation will be restarted from a previous checkpoint
+* The `checkpoint` option enables (true) or disables (false) checkpointing.
+* The `restart` option controls if the simulation will be restarted from a previous checkpoint. Turn to `false` for the first checkpoint creation. The simulation will start from the last checkpoint and will finish at the provided `time end` (see [Simulation Control](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files#simulation-control)).
 * The `filename` option fixes the prefix of all the checkpointing files
 * The frequency controls the checkpointing frequency. Checkpointing is very intensive from an I/O point of view, consequently it should not be done at every iteration.
-* The `checkpoint` option enables (true) or disables (false) checkpointing.
+
 
 ## Non-Linear Solver Control ##
 The Navier-Stokes equations (and other) are non-linear equation. This section controls the non-linear solver used within lethe.
