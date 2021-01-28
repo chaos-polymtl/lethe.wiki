@@ -172,7 +172,7 @@ end
 * The initial refinement number determines the number of refinement that the grid will undergo in the simulation before the simulation is ran. This allows one to automatically refine a coarse grid.
 
 ## Nitsche ##
-Using Lethe, you can also run a simulation using the Nitsche immersed boundary method. This subsection will hold the immersed mesh, called solid mesh (in the mesh subsection, see Mesh for more details). Beta is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, it normally has a value between 10 and 1000. This solid mesh can have a velocity, and this factor will also be considered when applying the conditions. If its movement is static, for example if you rotate a cylinder, the shape does not have to move within the fluid, therefore you could disable the particles motion. If the shape moves, you would need to enable it. If calculate forces on solid is set to true, it will calculate it and write it in the file of name solid force name. verbosity sets if the results will show in your terminal.
+Lethe can also run a simulation using the Nitsche immersed boundary method. This subsection will hold the immersed mesh, called solid mesh (in the mesh subsection, see [Mesh](#mesh) for more details). 
 
 <pre><code>subsection mesh
   # Dealii mesh
@@ -198,6 +198,12 @@ Using Lethe, you can also run a simulation using the Nitsche immersed boundary m
   set solid force name 			= force
 end
 </code></pre>
+
+* `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 10 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. 
+* `subsection solid velocity` enables to define the solid mesh velocity with a Function expression. 
+* `enable particles motion` must be set to `true` if the shape moves. If the mesh movement is static, for example a rotating cylinder, the shape does not have to move within the fluid and this option can be set to `false`.
+* `calculate forces on solid` enables forces calculation, written in the file of name `solid force name`. 
+* `verbosity` enables results showing in the terminal.
 
 ## FEM ##
 In this subsection, the general information of the finite element method utilized in the simulation are specified. The interpolation orders of velocity and pressure, as well as other options for using high order mapping all over the simulation domain, are defined in this section.
