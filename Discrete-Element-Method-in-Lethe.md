@@ -45,7 +45,7 @@ end
 </code></pre>
 
 ## Model Parameters
-In this subsection, DEM simulation parameters are defined. These parameters include _contact detection method_ and its subsequent information (_dynamic contact search size coefficient_ **or** _contact detection frequency_ for _dynamic_ **or** _constant_ contact detection method), _repartition frequency_ for load balancing frequency (in parallel mode), _neighborhood threshold_ (which defines the contact neighbor list size: _neighborhood threshold_ * particle diameter), _particle particle contact force method_, _particle wall contact force method_ and _integration method_.
+In this subsection, DEM simulation parameters are defined. These parameters include _contact detection method_ and its subsequent information (_dynamic contact search size coefficient_ **or** _contact detection frequency_ for _dynamic_ **or** _constant_ contact detection method), _repartition method_ (once, frequent and dynamic) for load balancing (in parallel mode), _neighborhood threshold_ (which defines the contact neighbor list size: _neighborhood threshold_ * particle diameter), _particle particle contact force method_, _particle wall contact force method_ and _integration method_.
 
 <pre><code>subsection model parameters
   # Contact detection method
@@ -56,8 +56,9 @@ In this subsection, DEM simulation parameters are defined. These parameters incl
   set dynamic contact search size coefficient	 	 = 0.9
   set contact detection frequency                 	 = 20
 
-  # Load balancing repartition frequency
-  set repartition frequency                              = 1050000
+  # Load balancing method and its subsequent information
+  set load balance method				 = frequent
+  set load balance frequency				 = 200000
 
   # Particle-particle contact neighborhood size
   set neighborhood threshold				 = 1.6
@@ -77,7 +78,7 @@ end
 </code></pre>
 
 ## Physical Properties
-In this subsection, physical properties of the simulation are defined. These properties include gravitational acceleration (_gx_, _gy_ and _gz_), particle _diameter_, particle _density_, _Young's modulus_ of particle and wall, _Poisson ratio_ of particle and wall, _restitution coefficient_ of particle and wall, _friction coefficient_ of particle and wall and _rolling friction coefficient_ of particle and wall.
+In this subsection, physical properties of the simulation are defined. These properties include gravitational acceleration (_gx_, _gy_ and _gz_), number of particle types, and for each type, particle _diameter_, particle _density_, _Young's modulus_ of particle and wall, _Poisson ratio_ of particle and wall, _restitution coefficient_ of particle and wall, _friction coefficient_ of particle and wall and _rolling friction coefficient_ of particle and wall.
 
 <pre><code>subsection model parameters
   # Gravitational acceleration in x direction
@@ -89,38 +90,50 @@ In this subsection, physical properties of the simulation are defined. These pro
   # Gravitational acceleration in z direction
   set gz            		 			 = -9.81
 
+  # Number of particle types
+  set number of particle types	                         = 1
+
+  # Entering particle type 0
+    	subsection particle type 0
+
+  # Size distribution of particle type 0
+		set size distribution type		= uniform
+
   # Particle diameter
-  set diameter            	 			 = 0.005
+                set diameter            	 	= 0.005
+
+  # Number of particles in type 0
+		set number				= 132300
 
   # Particle density
-  set density            	 			 = 2000
+                set density            	 		= 2000
 
   # Young's modulus of particle
-  set young modulus particle         			 = 1000000
+                set young modulus particle         	= 1000000
+
+  # Poisson ratio of particle
+                set poisson ratio particle            	= 0.3
+
+  # Coefficient of restitution of particle
+                set restitution coefficient particle    = 0.95
+
+  # Coefficient of friction of particle
+                set friction coefficient particle       = 0.05
+
+  # Coefficient of rolling friction of particle
+                set rolling friction particle           = 0.1
 
   # Young's modulus of wall
   set young modulus wall            			 = 1000000
 
-  # Poisson ratio of particle
-  set poisson ratio particle            		 = 0.3
-
   # Poisson ratio of wall
   set poisson ratio wall            			 = 0.3
-
-  # Coefficient of restitution of particle
-  set restitution coefficient particle		         = 0.95
 
   # Coefficient of restitution of wall
   set restitution coefficient wall           		 = 0.95
 
-  # Coefficient of friction of particle
-  set friction coefficient particle         		 = 0.05
-
   # Coefficient of friction of wall
   set friction coefficient wall         		 = 0.05
-
-  # Coefficient of rolling friction of particle
-  set rolling friction particle         		 = 0.1
 
   # Coefficient of rolling friction of wall
   set rolling friction wall         	      	  	 = 0.1
@@ -128,15 +141,12 @@ end
 </code></pre>
 
 ## Insertion Info
-Particle insertion information are defined in this section. These information include _insertion method_, total number of inserted particles, _inserted number of particles at each insertion step_, _insertion frequency_, dimensions of the insertion box, approximate initial distance between particles at insertion steps and information about randomness of initial positions of particles. If insertion method is _uniform_, the particles are uniformly (without randomness in initial location) inserted. On the other hand, in _non_uniform_ insertion, initial locations of particles in _x_ and _y_ directions are chosen randomly. Using _non_uniform_ insertion, insertion _random number range_ and _insertion random number seed_ are also required in the parameter handler file.
+Particle insertion information are defined in this section. These information include _insertion method_, _inserted number of particles at each insertion step_, _insertion frequency_, dimensions of the insertion box, approximate initial distance between particles at insertion steps and information about randomness of initial positions of particles. If insertion method is _uniform_, the particles are uniformly (without randomness in initial location) inserted. On the other hand, in _non_uniform_ insertion, initial locations of particles in _x_ and _y_ directions are chosen randomly. Using _non_uniform_ insertion, insertion _random number range_ and _insertion random number seed_ are also required in the parameter handler file.
 
 <pre><code>subsection insertion info
   # Insertion method
   # Choices are uniform|non_uniform
   set insertion method				        = non_uniform
-
-  # Total number of inserted particles
-  set n total              				= 100
 
   # Number of inserted particles at each insertion step. This value may change automatically if the insertion box is not adequately large to handle all the inserted particles
   set inserted number of particles at each time step    = 100
