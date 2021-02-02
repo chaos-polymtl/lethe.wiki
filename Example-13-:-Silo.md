@@ -24,7 +24,7 @@ subsection restart
 end
 </code></pre>
 
-In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. We also define the particle contact search size (neighborhood_threshold), contact forces and integration methods. The contact detection method is dynamic, and it needs dynamic contact search size coefficient (a safety factor for dynamic contact search)
+In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. We also define the particle contact search size (neighborhood_threshold), contact forces and integration methods. The contact detection method is dynamic, and it needs dynamic contact search size coefficient (a safety factor for dynamic contact search). Load-balancing redistributes the computational load on the processors every 2 s, in case of parallel simulations to decrease simulation time.
 <pre><code>
 # --------------------------------------------------
 # Model parameters
@@ -32,6 +32,8 @@ In the model parameters section, particle-particle and particle-wall broad and f
 subsection model parameters
   set contact detection method 		   		 = dynamic
   set dynamic contact search size coefficient	 	 = 0.8
+  set load balance method				 = frequent
+  set load balance frequency				 = 200000
   set neighborhood threshold				 = 1.3
   set particle particle contact force method             = pp_nonlinear
   set particle wall contact force method                 = pw_nonlinear
