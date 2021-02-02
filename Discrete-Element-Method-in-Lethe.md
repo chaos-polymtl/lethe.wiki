@@ -122,6 +122,7 @@ In this subsection, physical properties of the simulation are defined. These pro
 
   # Coefficient of rolling friction of particle
                 set rolling friction particle           = 0.1
+	end
 
   # Young's modulus of wall
   set young modulus wall            			 = 1000000
