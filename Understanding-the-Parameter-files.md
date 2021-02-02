@@ -191,6 +191,7 @@ Lethe can also run a simulation using the Nitsche immersed boundary method. This
 	set Function expression 	= -y ; x ; 0
   end
   set enable particles motion		= false
+  set particles sub iterations          = 1
 
   # Calculate force on immersed mesh
   set verbosity 			= verbose
@@ -203,11 +204,12 @@ subsection test
 end
 </code></pre>
 
-* `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 10 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. 
+* `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 1 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. 
 * `subsection solid velocity` defines the solid mesh velocity with a Function expression. 
 * `enable particles motion` must be set to `true` if the shape moves. If the mesh movement is static, for example a rotating cylinder, the shape does not have to move within the fluid and this option can be set to `false`.
 * `calculate forces on solid` enables forces calculation, written in the file of name `solid force name`. 
-* `verbosity` enables results showing in the terminal.
+* `particles sub iterations` splits the particle time-stepping into n sub time steps. This enables the particles to displace less per iteration and ensures optimal working of the sort_particles_into_cells_and_subdomain() which is used to locate the cells in which the particles reside.
+* `verbosity` enables printing Nitsche intermediary results to the terminal
 * `subsection test` enables particle position printing in the terminal.
 
 ## FEM ##
