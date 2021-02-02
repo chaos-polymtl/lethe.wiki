@@ -45,7 +45,7 @@ end
 </code></pre>
 
 ## Model Parameters
-In this subsection, DEM simulation parameters are defined. These parameters include _contact detection method_ and its subsequent information (_dynamic contact search size coefficient_ **or** _contact detection frequency_ for _dynamic_ **or** _constant_ contact detection method), _repartition method_ (once, frequent and dynamic) for load balancing (in parallel mode), _neighborhood threshold_ (which defines the contact neighbor list size: _neighborhood threshold_ * particle diameter), _particle particle contact force method_, _particle wall contact force method_ and _integration method_.
+In this subsection, DEM simulation parameters are defined. These parameters include _contact detection method_ and its subsequent information (_dynamic contact search size coefficient_ **or** _contact detection frequency_ for _dynamic_ **or** _constant_ contact detection method), _repartition method_ (once, frequent or dynamic) for load balancing (in parallel mode), _neighborhood threshold_ (which defines the contact neighbor list size: _neighborhood threshold_ * particle diameter), _particle particle contact force method_, _particle wall contact force method_ and _integration method_.
 
 <pre><code>subsection model parameters
   # Contact detection method
