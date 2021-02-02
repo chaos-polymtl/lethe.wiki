@@ -19,15 +19,15 @@ In the model parameters section, particle-particle and particle-wall broad and f
 #---------------------------------------------------
 subsection model parameters
   set contact detection method 		   		 = dynamic
-  set dynamic contact search size coefficient	 	 = 0.8
-  set neighborhood threshold				 = 2
+  set dynamic contact search size coefficient	 	 = 0.75
+  set neighborhood threshold				 = 1.5
   set particle particle contact force method             = pp_nonlinear
   set particle wall contact force method                 = pw_nonlinear
   set integration method				 = velocity_verlet
 end
 </code></pre>
 
-In the physical properties section, the physical properties of particles and walls, including diameter and density of particles, Young's modulus, Poisson's ratios, restitution coefficients, friction and rolling frictions of particle and wall are chosen. The gravitational acceleration is also set in this section. Diameter of particles in this example is 3 mm.
+In the physical properties section, the physical properties of particles and walls, including diameter and density of particles, Young's modulus, Poisson's ratios, restitution coefficients, friction and rolling frictions of particle and wall are chosen. The gravitational acceleration is also set in this section. Diameter of particles in this example is 3 mm. Total number of particles in this example is 10000.
 <pre><code>
 #---------------------------------------------------
 # Physical Properties
@@ -36,39 +36,43 @@ subsection physical properties
     set gx            		 			= 0.0
     set gy            		 			= 0.0
     set gz            		 			= -9.81
-    set diameter            	 			= 0.003
-    set density            	 			= 2000
-    set young modulus particle         			= 1000000
+    set number of particle types	                = 1
+    	subsection particle type 0
+		set size distribution type		= uniform
+    		set diameter            	 	= 0.003
+		set number				= 10000
+    		set density            	 		= 2000
+    		set young modulus particle         	= 1000000
+    		set poisson ratio particle          	= 0.3
+    		set restitution coefficient particle	= 0.7
+    		set friction coefficient particle       = 0.2
+    		set rolling friction particle         	= 0.002
+	end
     set young modulus wall            			= 1000000
-    set poisson ratio particle          		= 0.3
     set poisson ratio wall            			= 0.3
-    set restitution coefficient particle		= 0.95
-    set restitution coefficient wall           		= 0.95
-    set friction coefficient particle         		= 0.05
-    set friction coefficient wall         		= 0.05
-    set rolling friction particle         		= 0.1
-    set rolling friction wall         	      	  	= 0.1
+    set restitution coefficient wall           		= 0.7
+    set friction coefficient wall         		= 0.2
+    set rolling friction wall         	      	  	= 0.002
 end
 </code></pre>
 
-Next, we define the insertion properties, which are insertion method, total number of particles, inserted number of particles at each insertion step, insertion frequency, insertion domain and other information regarding the initial positions of particles inside the insertion domain. Total number of particles in this example is 10000.
+Next, we define the insertion properties, which are insertion method, inserted number of particles at each insertion step, insertion frequency, insertion domain and other information regarding the initial positions of particles inside the insertion domain.
 <pre><code>
 #---------------------------------------------------
 # Insertion Info
 #---------------------------------------------------
 subsection insertion info
     set insertion method				= non_uniform
-    set n total              				= 10000
     set inserted number of particles at each time step  = 10000
     set insertion frequency            		 	= 20000
     set insertion box minimum x            	 	= -0.01
     set insertion box minimum y            	        = -0.05
-    set insertion box minimum z            	        = -0.03
+    set insertion box minimum z            	        = -0.04
     set insertion box maximum x            	        = 0.05
     set insertion box maximum y           	 	= 0.05
     set insertion box maximum z            	        = 0.07
-    set insertion distance threshold			= 1.4
-    set insertion random number range			= 0.75
+    set insertion distance threshold			= 1.6
+    set insertion random number range			= 0.2
     set insertion random number seed			= 19
 end
 </code></pre>
@@ -96,7 +100,7 @@ subsection boundary motion
     subsection moving boundary 0
         set boundary id					= 4
         set type              				= rotational
-        set rotational speed				= 5
+        set rotational speed				= 10
         set rotational vector x				= 1
         set rotational vector y				= 0
         set rotational vector z				= 0
