@@ -4,6 +4,17 @@ The parameter file is composed of different subsections. In the following, the p
 
 In the parameter file format, the parameters are established one by one using the following syntax example: 'set time end = 10' would fix the _end time_ to 10. The arguments can be either doubles, integers, strings or a choice between a predefined number of variable. In the parameter files, comments are preceded by the sharp symbol (e.g. '#comment').
 
+ 1. [Simulation Control](#simulation-control)
+ 1. [Timer](#timer)
+ 1. [Test](#test)
+ 1. [Model Parameters](#model-parameters)
+ 1. [Physical Properties](#physical-properties)
+ 1. [Insertion Info](#insertion-info)
+ 1. [Floating walls](#floating-walls)
+ 1. [Mesh](#mesh)
+ 1. [Boundary Motion](#boundary-motion)
+
+
 ## Simulation Control
 
 This subsection contains the general information of the simulation, including _time-step_, _end time_, _output path_, _log_ and _output frequency_. It is the most commonly modified section for a simulation. It should be mentioned that if the _output path_ is specified in the parameter handler file, a folder with the specified name should be created before starting simulation in the working directory.
