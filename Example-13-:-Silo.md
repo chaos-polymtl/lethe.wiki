@@ -127,7 +127,7 @@ end
 dem_3d solver simulates this example.
 A snapshot of the silo during evacuation of particles:
 
-[[images/16.png]]
+[[images/17.png]]
 
 ## References
 [1] Golshan, S., Esgandari, B., Zarghami, R., Blais, B. and Saleh, K., 2020. Experimental and DEM studies of velocity profiles and residence time distribution of non-spherical particles in silos. Powder Technology, 373, pp.510-521.
