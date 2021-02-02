@@ -1,26 +1,26 @@
 A three-dimensional discrete element method simulation of particle packing in a ball (sphere) geometry is performed in this example.
-Total simulation time is equal to 1 s, while time-step, log frequency and output frequency are set equal to 0.00001, 1000 and 1000, respectively:
+Total simulation time is equal to 1 s, while time-step, log frequency and output frequency are set equal to 0.000001, 1000 and 1000, respectively:
 <pre><code>
 # --------------------------------------------------
 # Simulation and IO Control
 #---------------------------------------------------
 subsection simulation control
-  set time step                 			 = 1e-5
+  set time step                 			 = 1e-6
   set time end       					 = 1
-  set log frequency				         = 1000
-  set output frequency            			 = 1000
+  set log frequency				         = 10000
+  set output frequency            			 = 10000
 end
 </code></pre>
 
-In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. The contact detection method is constant. We also define the particle contact search size (neighborhood_threshold), contact forces and integration methods:
+In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. The contact detection method is dynamic. We also define the particle contact search size (neighborhood_threshold), contact forces and integration methods:
 <pre><code>
 # --------------------------------------------------
 # Model parameters
 #---------------------------------------------------
 subsection model parameters
-  set contact detection method 		   		 = constant
-  set contact detection frequency                 	 = 10
-  set neighborhood threshold				 = 1.3
+  set contact detection method   			 = dynamic
+  set dynamic contact search size coefficient            = 0.5
+  set neighborhood threshold				 = 1.4
   set particle particle contact force method             = pp_nonlinear
   set particle wall contact force method                 = pw_nonlinear
   set integration method				 = velocity_verlet
@@ -36,31 +36,35 @@ subsection physical properties
     set gx            		 			= 0.0
     set gy            		 			= 0.0
     set gz            		 			= -9.81
-    set diameter            	 			= 0.005
-    set density            	 			= 2000
-    set young modulus particle         			= 1000000
-    set young modulus wall            			= 1000000
-    set poisson ratio particle          		= 0.3
+    set number of particle types	                = 1
+    	subsection particle type 0
+		set size distribution type		= uniform
+    		set diameter            	 	= 0.005
+		set number				= 5000
+    		set density            	 		= 2000
+    		set young modulus particle         	= 10000000
+    		set poisson ratio particle          	= 0.3
+    		set restitution coefficient particle	= 0.75
+    		set friction coefficient particle       = 0.2
+    		set rolling friction particle         	= 0.1
+	end
+    set young modulus wall            			= 10000000
     set poisson ratio wall            			= 0.3
-    set restitution coefficient particle		= 0.95
-    set restitution coefficient wall           		= 0.95
-    set friction coefficient particle         		= 0.05
-    set friction coefficient wall         		= 0.05
-    set rolling friction particle         		= 0.1
+    set restitution coefficient wall           		= 0.75
+    set friction coefficient wall         		= 0.2
     set rolling friction wall         	      	  	= 0.1
 end
 </code></pre>
 
-Next, we define the insertion properties, which are insertion method, total number of particles, inserted number of particles at each insertion step, insertion frequency, insertion domain and other information regarding the initial positions of particles inside the insertion domain:
+Next, we define the insertion properties, which are insertion method, inserted number of particles at each insertion step, insertion frequency, insertion domain and other information regarding the initial positions of particles inside the insertion domain:
 <pre><code>
 #---------------------------------------------------
 # Insertion Info
 #---------------------------------------------------
 subsection insertion info
     set insertion method				= non_uniform
-    set n total              				= 5000
     set inserted number of particles at each time step  = 1000
-    set insertion frequency            		 	= 15000
+    set insertion frequency            		 	= 150000
     set insertion box minimum x            	 	= -0.05
     set insertion box minimum y            	        = -0.05
     set insertion box minimum z            	        = -0.03
