@@ -117,11 +117,20 @@ end
 
 
 ## Physical Properties ##
-In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the CFD solver, the only physical property defined is the kinematic viscosity.
+In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the CFD solver, the only physical property defined is the kinematic viscosity [(ref)](https://www.engineeringtoolbox.com/dynamic-absolute-kinematic-viscosity-d_412.html).
 
 <pre><code>subsection physical properties
   # Kinematic viscosity
   set kinematic viscosity = 1
+
+  # Thermal conductivity
+  set thermal conductivity = 1
+
+  # Specific Heat
+  set specific heat = 1
+
+  # Density
+  set density = 1
 end
 </code></pre>
 
