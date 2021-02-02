@@ -131,4 +131,5 @@ A snapshot of the silo during evacuation of particles:
 
 ## References
 [1] Golshan, S., Esgandari, B., Zarghami, R., Blais, B. and Saleh, K., 2020. Experimental and DEM studies of velocity profiles and residence time distribution of non-spherical particles in silos. Powder Technology, 373, pp.510-521.
+
 [2] Geuzaine, C. and Remacle, J.F., 2009. Gmsh: A 3‐D finite element mesh generator with built‐in pre‐and post‐processing facilities. International journal for numerical methods in engineering, 79(11), pp.1309-1331.
