@@ -11,9 +11,9 @@ Note: Lethe-DEM would not exist without the thorough dedicated work of the deal.
 
 Installation:
 ------------
-Lethe-DEM solvers are automatically installed by installing Lethe
-Lethe-DEM can be installed on Linux either on a dedicated machine or on a virtual machine
-Lethe-DEM has been tested on numerous distributions, including Ubuntu 18.04 LTS and Centos 7
+* Lethe-DEM solvers are automatically installed by installing Lethe
+* Lethe-DEM can be installed on Linux either on a dedicated machine or on a virtual machine
+* Lethe-DEM has been tested on numerous distributions, including Ubuntu 18.04 LTS and Centos 7
 
 Authors:
 --------
