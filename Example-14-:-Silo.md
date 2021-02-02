@@ -13,6 +13,7 @@ end
 </code></pre>
 
 We use checkpoints to write the simulation information every second. If the simulation breaks or we need to pause it, we could use the checkpoint to resume the simulation instead of restarting it.
+<pre><code>
 #---------------------------------------------------
 # Restart
 #---------------------------------------------------
@@ -21,6 +22,7 @@ subsection restart
 	set filename      				 = sliding_restart
 	set frequency					 = 100000
 end
+</code></pre>
 
 In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. We also define the particle contact search size (neighborhood_threshold), contact forces and integration methods. The contact detection method is dynamic, and it needs dynamic contact search size coefficient (a safety factor for dynamic contact search)
 <pre><code>
@@ -93,33 +95,13 @@ We use a mesh file for this simulation. Gmsh [2] generates this mesh file.
 # Mesh
 #---------------------------------------------------
 subsection mesh
-    set type                 				= dealii
-    set grid type      	     				= cylinder
-    set grid arguments       				= 0.08:0.02
-    set initial refinement   				= 3
+	set type = gmsh
+	set file name = ./silo.msh
 end
 </code></pre>
 
-The rotational motion of the drum is defined here. The id of rotating boundary is 4, and its rotational speed is 5 rad/s. The vector of rotation (1,0,0) should be specified separately.
-<pre><code>
-#---------------------------------------------------
-# Boundary Motion
-#---------------------------------------------------
-subsection boundary motion
-  set number of boundary motion         		= 1
-    subsection moving boundary 0
-        set boundary id					= 4
-        set type              				= rotational
-        set rotational speed				= 5
-        set rotational vector x				= 1
-        set rotational vector y				= 0
-        set rotational vector z				= 0
-    end
-end
-</code></pre>
-
-This example should be solved using dem_3d solver.
-The particles are packed inside the defined cylinder and rotate with rotation of boundary:
+dem_3d solver simulates this example.
+A snapshot of the silo during evacuation of particles:
 
 [[images/16.png]]
 
