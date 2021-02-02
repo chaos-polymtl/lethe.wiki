@@ -100,6 +100,30 @@ subsection mesh
 end
 </code></pre>
 
+We define a stopper to pack the particles during filling. The stopper locates at z=0 m. We remove the stopper at t=4 s to start silo evacuation.
+<pre><code>
+#---------------------------------------------------
+# Floating Walls
+#---------------------------------------------------
+subsection floating walls
+    set number of floating walls	                = 1
+    	subsection wall 0
+		subsection point on wall
+			set x				= 0
+			set y				= 0
+			set z				= 0
+		end
+		subsection normal vector
+			set nx				= 0	
+			set ny				= 0
+			set nz				= 1
+		end
+		set start time				= 0
+		set end time				= 4
+    	end
+end
+</code></pre>
+
 dem_3d solver simulates this example.
 A snapshot of the silo during evacuation of particles:
 
