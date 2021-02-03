@@ -87,7 +87,7 @@ end
 
 The simulation is launched in the same folder as the `.prm` and `.msh` file, using the `gls_navier_stokes_2d` solver. To decrease simulation time, it is advised to run on multiple cpu, using `mpirun`:
 
-      mpirun -nd 6 ../../exe/bin/gls_navier_stokes_2d ahmed.prm
+      mpirun -np 6 ../../exe/bin/gls_navier_stokes_2d ahmed.prm
 
 where here 6 is the number of cpu used.
 
