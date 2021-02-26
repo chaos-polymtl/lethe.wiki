@@ -183,37 +183,30 @@ end
 ## Nitsche ##
 Lethe can also run a simulation using the Nitsche immersed boundary method. This subsection will hold the immersed mesh, called solid mesh (in the mesh subsection, see [Mesh](#mesh) for more details). 
 
-<pre><code>subsection mesh
-  # Dealii mesh
-  subsection mesh
-	set type 			= dealii
-	set grid type 			= hyper_rectangle
-	set grid arguments 		= 0, 0, 0 : 1, 1, 1 : true
-	set initial refinement 		= 2
-  end
+<pre><code>
+subsection nitsche
+    set beta = 10
+    set verbosity = verbose
+    set calculate torques on solid = true
+    set number of solids = 1
 
-  # Penalty parameter
-  set beta = 100
-	
-  # Immersed mesh's relative velocity 
-  subsection solid velocity
-	set Function expression 	= -y ; x ; 0
-  end
-  set enable particles motion		= false
-  set particles sub iterations          = 1
-
-  # Calculate force on immersed mesh
-  set verbosity 			= verbose
-  set calculate forces on solid 	= true
-  set solid force name 			= force
-end
-
-subsection test
-  set enable            = true
+    subsection nitsche solid 0
+	subsection mesh
+		set type = dealii
+		set grid type = hyper_ball
+		set grid arguments = 0, 0 : 0.25 : true
+		set initial refinement = 5
+	end
+	subsection solid velocity
+		set Function expression = -y ; x
+	end
+    end
 end
 </code></pre>
 
 * `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 1 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. 
+* `subsection nitsche solid ` define the solid objects on which Nitsche immersed boundary is applied
+* `subsection mesh` defines the solid mesh used to apply Nitsche immersed boundary.
 * `subsection solid velocity` defines the solid mesh velocity with a Function expression. 
 * `enable particles motion` must be set to `true` if the shape moves. If the mesh movement is static, for example a rotating cylinder, the shape does not have to move within the fluid and this option can be set to `false`.
 * `calculate forces on solid` enables forces calculation, written in the file of name `solid force name`. 
@@ -236,6 +229,9 @@ In this subsection, the general information of the finite element method utilize
 
   # interpolation order velocity
   set velocity order    = 1
+
+  # interpolation order temperature
+  set temperature order    = 1
 end
 </code></pre>
 
@@ -258,6 +254,13 @@ This subsection's purpose is defining the boundary conditions associated to the 
         end
         subsection w
             set Function expression = 0
+        end
+
+        # Center of rotation used for torque calculation
+        subsection center of rotation
+           set x = 0
+           set y = 0
+           set z = 0
         end
   end
   subsection bc 1
