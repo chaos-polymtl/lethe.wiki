@@ -60,7 +60,7 @@ This subsection contains the general information of the simulation, including th
   set time end             = 1
 
   # Enable adaptative time-stepping
-  set adapt           = yes
+  set adapt           = true
 
   # Maximal CFL constraint
   set max cfl         = 1
