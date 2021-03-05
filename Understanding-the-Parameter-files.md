@@ -17,6 +17,7 @@ In the parameter file format, the parameters are established one by one using th
  1. [Nitsche](#nitsche)
  1. [FEM](#fem)
  1. [Boundary conditions](#boundary-conditions)
+ 1. [Boundary conditions tracer](#boundary-conditions-tracer)
  1. [Source term](#source-term)
  1. [Analytical Solution](#analytical-solution)
  1. [Timer](#timer)
@@ -299,6 +300,25 @@ end
 
 * `number`: This is the number of boundary conditions of the problem. Periodicity between 2 boundaries counts as 1 condition.
 * `type` is the type of the boundary condition. At the moment, only slip, no-slip, periodic and function are enabled. The function boundary condition enables one to set the individual value of u,v,w using a user-defined function. At the moment, these function can only depend on position (x,y,z) and not on time.
+
+## Boundary conditions ##
+This subsection's purpose is defining the boundary conditions associated to the problem. 
+
+<pre><code>subsection boundary conditions tracer
+  set number                  = 1
+  subsection bc 0
+        set type              = dirichlet
+        subsection dirichlet
+            set Function expression = x
+        end
+  end
+end
+</code></pre>
+
+* `number`: This is the number of boundary conditions of the problem. 
+
+* `type` : This is the type of boundary condition been imposed. At the moment, only dirichlet boundary conditions can be imposed for tracer.
+
 
 ## Source term ##
 Possible present source terms can be added to the simulation using this subsection. With enabling the source term by setting the set enable = true, the specified function expression is added as a source term to the simulation.
