@@ -79,7 +79,7 @@ This subsection contains the general information of the simulation, including th
 end
 </code></pre>
 
-* The `group files` parameter controls the number of vtu files generated in a parallel simulation. This parameters allows to reduce the number of files generated when the simulation is ran with a large number of processors. Setting group files to 1 ensures that there is a single vtu file generated. In this case, the file is written using MPI IO functionalities. The value for this parameter should always be a compromise between keeping  a low number of file but preventing excessive MPI communications.
+* The `group files` parameter controls the number of vtu files generated in a parallel simulation. This parameters allows to reduce the number of files generated when the simulation is ran with a large number of processors. Setting group files to 1 ensures that there is a single vtu file generated. In this case, the file is written using MPI IO functionalities. The value for this parameter should always be a compromise between keeping a low number of files but preventing excessive MPI communications. We have found that the default value of 1 does not have a significant impact on performance on Compute Canada clusters.
 
 * The `method` parameter controls the time-stepping method use. The available options are: 
     * `steady` (steady-state simulation)
@@ -90,13 +90,13 @@ end
     * `sdirk2` (2nd order singly diagonally implicit Runge Kutta)
     * `sdirk3` (3rd order singly diagonally implicit Runge Kutta)
 
-* The `output frequency` controls after which number of iteration the results are written.
+* The `output frequency` controls after which number of iterations the results are written.
 
 * The `output name` and `output path` control the name of the output files and their directory.
 
-* The `output boundaries` control if the boundaries of the domain are written to a file.
+* The `output boundaries` control if the boundaries of the domain are written to a file. This will write additional VTU files made of the contour of the domain. This is particularly useful for the visualisation of 3D flows with obstacles or objects.
 
-* The `subdivision` parameter enables sub-division of the mesh cells to enable visualization of high-order results with paraview.
+* The `subdivision` parameter enables sub-division of the mesh cells to enable visualisation of high-order elements with Paraview.
 
 * The `time end` parameter indicates at which value of the time to end the simulations if they are transient.
 
@@ -108,7 +108,7 @@ end
 
 * The `adaptative time step scaling` parameter controls the rate of increase of the time step value. The new time step value is fixed by ` adaptative time step scaling` * `previous value of the time step`
 
-* The `stop tolerance` parameter controls the tolerance at which the adjoint time stepping steady state simulations (steady_bdf) stops. The adjoint time stepping will stop when the L2 norm of the initial residual is lower than `stop tolerance`.
+* The `stop tolerance` parameter controls the tolerance at which the adjoint time stepping steady state simulations (steady_bdf) stops. The adjoint time stepping will stop when the L2 norm of the initial residual is lower than `stop tolerance` at the start of a non-linear solution step.
 
 * The `log frequency` parameter controls the frequency at which information is written to the log (the terminal).
 
@@ -131,8 +131,19 @@ In this subsection, the physical properties of the materials present in the simu
 
   # Density
   set density = 1
+
+  # Tracer diffusivity
+  set tracer diffusivity = 0
 end
 </code></pre>
+
+* The `kinematic viscosity` parameter is the kinematic viscosity of the fluid in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
+
+* The `density` parameter is the density of the fluid in units of Mass * Length^{-3}
+
+* The `specific heat` parameter is the specific heat of the fluid in units of Energy * Temperature^{-1} * Mass^{-1}.
+
+* The `tracer diffusivity` parameter is the diffusivity coefficient of the tracer in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
 
 ## Initial Condition ##
 It is often necessary to set-up complex initial condition when simulating transient problems. Furthermore, setting a coherent initial condition can greatly help the convergence of steady-state problem. Lethe offers three different strategies to set initial conditions : Nodal (through a function), L2 projection (through a function) and viscous. The viscous strategy solves the same CFD problem but with a user-defined viscosity. This can allow the user to initialize the velocity field with a Stokes-like flow for which convergence can be obtained more easily.
