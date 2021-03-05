@@ -156,7 +156,7 @@ It is often necessary to set-up complex initial condition when simulating transi
   set viscosity = 1
 
   subsection uvwp
-    set Function expression = 0; 0; 0; 0 # default: 0; 0; 0
+    set Function expression = 0; 0; 0; 0 
   end
 end
 </code></pre>
@@ -181,6 +181,9 @@ This subsection provides information of the simulation geometry and meshing. The
 
   # Type of mesh Choices are gmsh or dealii
   set type               = dealii
+
+  # Indicates that the mesh is a simplex mesh
+  set simplex     = false
 end
 </code></pre>
 
@@ -190,6 +193,8 @@ end
    * `dealii`. If the dealii type is chosen, dealii grid generator files can be used. For additional documentation on these grids, you can consult the [deal.II documentation](https://www.dealii.org/current/doxygen/deal.II/namespaceGridGenerator.html). In this case, the arguments for the grid generation are put in the `grid arguments` parameter. 
 
 * The initial refinement number determines the number of refinement that the grid will undergo in the simulation before the simulation is ran. This allows one to automatically refine a coarse grid.
+
+* `simplex`. If simplex is set to true, it indicates that the mesh being read is made of only simplex elements. This is an experimental feature of deal.II.
 
 ## Nitsche ##
 Lethe can also run a simulation using the Nitsche immersed boundary method. 
@@ -234,20 +239,18 @@ In this subsection, the general information of the finite element method utilize
   # Apply high order mapping everywhere
   set qmapping all      = false
 
-  # Number of quadrature points
-  set quadrature points = 0
-
   # interpolation order velocity
   set velocity order    = 1
 
   # interpolation order temperature
   set temperature order    = 1
+
+  # interpolation order tracer
+  set tracer order    = 1
 end
 </code></pre>
 
 * The `qmapping all` option enables the use of isoparametric elements everywhere in the domain. By default these are only used on the elements which have a boundary face
-
-* The `quadrature points` option controls the number of quadrature point. When a value less than 1 is given, the number of quadrature point is automatically defaulted to the velocity order+1
 
 ## Boundary conditions ##
 This subsection's purpose is defining the boundary conditions associated to the problem. 
