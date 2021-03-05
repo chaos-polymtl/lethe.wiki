@@ -11,6 +11,7 @@ In the parameter file format, the parameters are established one by one using th
 
  1. [Simulation Control](#simulation-control)
  1. [Physical Properties](#physical-properties)
+ 1. [Multiphysics](#multiphysics)
  1. [Initial Condition](#initial-condition)
  1. [Mesh](#mesh)
  1. [Nitsche](#nitsche)
@@ -144,6 +145,20 @@ end
 * The `specific heat` parameter is the specific heat of the fluid in units of Energy * Temperature^{-1} * Mass^{-1}.
 
 * The `tracer diffusivity` parameter is the diffusivity coefficient of the tracer in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
+
+## Multiphysics ##
+This subsection defines the multiphysics interface of Lethe and enables the solution of Auxiliary Physics in addition to traditional fluid dynamics simulations.
+
+<pre><code>subsection multiphysics
+  set heat transfer = false
+  set tracer = false
+end
+</code></pre>
+
+* The `heat transfer` parameter adds the heat transfer auxiliary physics. This is an advection-diffusion equation with viscous dissipation.
+
+* The `tracer` parameter adds a passive tracer auxiliary physics. This is an advection-diffusion equation.
+
 
 ## Initial Condition ##
 It is often necessary to set-up complex initial condition when simulating transient problems. Furthermore, setting a coherent initial condition can greatly help the convergence of steady-state problem. Lethe offers three different strategies to set initial conditions : Nodal (through a function), L2 projection (through a function) and viscous. The viscous strategy solves the same CFD problem but with a user-defined viscosity. This can allow the user to initialize the velocity field with a Stokes-like flow for which convergence can be obtained more easily.
