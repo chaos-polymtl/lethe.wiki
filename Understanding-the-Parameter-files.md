@@ -138,7 +138,7 @@ In this subsection, the physical properties of the materials present in the simu
 end
 </code></pre>
 
-* The `kinematic viscosity` parameter is the kinematic viscosity of the fluid in units of Length$^{2}$ * Time$^{1}$. In SI this is m^{2} * s^{-1}
+* The `kinematic viscosity` parameter is the kinematic viscosity of the fluid in units of Length\[^{2}\] * Time^{1}. In SI this is m^{2} * s^{-1}
 
 * The `density` parameter is the density of the fluid in units of Mass * Length^{-3}
 
