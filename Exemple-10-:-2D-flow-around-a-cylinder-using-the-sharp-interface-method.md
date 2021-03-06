@@ -3,7 +3,7 @@ The geometry of the flow takes the same basic case defined in [Exemple 3](https:
 [[images/cylinder_case.png]]
 Although in this case, we define the mesh as a simple rectangular mesh and we define the position and radius of the immersed boundary.
 
-This case us
+This case use
 
 Definition of the mesh :
 <pre><code>
