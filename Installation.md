@@ -4,9 +4,9 @@ Lethe can be installed on Linux either on a dedicated machine or on a virtual ma
 Lethe has been tested on numerous distributions, including Ubuntu 18.04 LTS, Centos 7 and Manjaro.
 
 The installation of Lethe consists in three major steps:
-* Installation of dealii dependency (mpi, p4est and trilinos)
-* Installation of dealii
-* Installation of lethe
+1. Installation of dealii dependency (mpi, p4est and trilinos)
+2. Installation of dealii
+3. Installation of lethe
 
 There are two methods to install the dependencies. They can be either installed manually or through candi. The candi.sh shell script can download, configure, build, and installs all the dependencies along with dealii. This is the easiest way, but more machine time consuming (count up to 6 hours for a first installation, and 3 hours for a dealii update).
 
