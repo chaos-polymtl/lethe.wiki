@@ -8,44 +8,40 @@ The installation of Lethe consists in three major steps:
 * Installation of dealii
 * Installation of lethe
 
-There are two methods to install the dependencies. They can be either installed manually or through candi. The candi.sh shell script can download, configure, build, and installs all the dependencies.Then dealii should be installed manually.
+There are two methods to install the dependencies. They can be either installed manually or through candi. The candi.sh shell script can download, configure, build, and installs all the dependencies along with dealii. This is the easiest way, but more machine time consuming (count up to 6 hours for a first installation, and 3 hours for a dealii update).
 
 Lethe cannot be installed without p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. Lethe generally supports the lastest release of the dealii library.
 
-# 1. Installation of dealii dependencies
+# Manual installation
 
-## MPI
+## Installation of dealii dependencies (Step #1)
+
+### MPI
 
 MPI, for Message Passing Interface, is required for the installation of all components of Lethe. Therefore it should be the first thing you install. On most Linux based OS, MPI can be installed directly from your package manager. As an example, in Ubuntu:
 
 `sudo apt-get install libopenmpi-dev openmpi-bin openmpi-common`
 
-## numdiff
+### numdiff
 
 numdiff is used within the automatic testing procedure of Lethe to compare files obtained through floating point arithmetic. Without numdiff, Lethe automatic tests may fail when they should not. Numdiff can be installed directly from your package manager.
 
 `sudo apt-get install numdiff`
 
 
-## P4est
+### P4est
 
 To install p4est, the usual installation procedure of dealii can be followed:
 
 https://www.dealii.org/current/external-libs/p4est.html
 
-## Trilinos
+### Trilinos
 
 The installation of Trilinos should be done using the installation procedure of dealii:
 
 https://www.dealii.org/current/external-libs/trilinos.html
 
-## Candi
-To install the dependencies (mpi, p4est and trilinos) all together by Candi, the following procedure can be followed:
-
-https://github.com/dealii/candi.git
-
-# 2. Installation of dealii
-
+## Installation of dealii (Step #2)
 
 * Clone dealii from the official repository (https://github.com/dealii/dealii)
 
@@ -74,8 +70,14 @@ Depending on how you have installed p4est and Trilinos, you may need to specify 
 
 `$ echo "export DEAL_II_DIR=/path/to/dealii/installation" >> ~/.bashrc`
 
+# Candi installation (Steps #1 and #2)
+To install the dependencies (mpi, p4est and trilinos) all together by Candi, the following procedure can be followed:
 
-# 3. Installation of lethe
+https://github.com/dealii/candi.git
+
+For instance, clone the candi git directory in `/home/Software`. After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section Updating Lethe).
+
+# Installation of lethe (Step #3)
 
 * Clone lethe from the official repository (https://github.com/lethe-cfd/lethe)
 
@@ -95,11 +97,30 @@ Compiling
 
 `make -j<numprocs>`
 
-# 4. Testing your installation
+# Testing your installation
 
 The validity of your installation can be tested by running Lethe test suite. Within the build folder, the test suite can be launched with the following command:
 
 `ctest -j<numprocs>`
 
 
+# Updating dealii
 
+## Through the git repository
+The dealii version supported by Lethe is updated and tested every week, see the repository here: [dealii fork](https://github.com/lethe-cfd/dealii)
+
+## With candi
+Tested on Linux Ubuntu 18.04.5 LTS
+1. In the candi folder (for instance, `/home/<usr>/Softwares/candi`), modify the **candi.cfg** to get the latest dealii version, by changing the `DEAL_II_VERSION` variable in the case of an official release, or by changing the `STABLE_BUILD` in the case of a development release. When this tutorial is written, the official dealii version is 9.2, but Lethe uses features of the upcoming 9.3 under development, so the candi.cfg should show:
+<pre><code># Install the following deal.II version:
+DEAL_II_VERSION=v9.2.0
+
+# Would you like to build stable version of deal.II?
+# If STABLE_BUILD=false, then the development version of deal.II will be
+# installed.
+#STABLE_BUILD=true
+STABLE_BUILD=false</pre></code>
+
+2. Run the command `./candi.sh` to install the new version of dealii (takes about 3h on a laptop workstation)
+3. In your `/home/deal.ii-candi` folder, you should have a new folder with the dealii updated version (specified in `DEAL_II_VERSION`, or `deal.II-master` in the case of development version)
+4. Edit your `.bashrc` to change the environment variable: 
