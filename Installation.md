@@ -75,7 +75,11 @@ To install the dependencies (mpi, p4est and trilinos) all together by Candi, the
 
 https://github.com/dealii/candi.git
 
-For instance, clone the candi git directory in `/home/Software`. After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section Updating Lethe).
+For instance, clone the candi git directory in `/home/Software`. 
+After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section [Updating Lethe - with candi](https://github.com/lethe-cfd/lethe/wiki/Installation#with-candi)), as well as dependencies (p4est, trilinos, etc.).
+
+After installation, add an environment variable to your `.bashrc`:
+`$ echo "export DEAL_II_DIR=/home/<usr>/deal.ii-candi/deal.II-<version>" >> ~/.bashrc`
 
 # Installation of lethe (Step #3)
 
@@ -124,3 +128,12 @@ STABLE_BUILD=false</pre></code>
 2. Run the command `./candi.sh` to install the new version of dealii (takes about 3h on a laptop workstation)
 3. In your `/home/deal.ii-candi` folder, you should have a new folder with the dealii updated version (specified in `DEAL_II_VERSION`, or `deal.II-master` in the case of development version)
 4. Edit your `.bashrc` to change the environment variable: 
+`$ echo "export DEAL_II_DIR=/home/<usr>/deal.ii-candi/deal.II-master" >> ~/.bashrc`
+
+You could have to restart your computer and to remove your lethe build folder, then recreate it:
+<pre><code>mkdir build
+cmake ../lethe/ -DCMAKE_BUILD_TYPE=Release <or =Debug>
+make -j<numprocs>
+</code></pre>
+
+You can now run the ctest (see [Testing your installation](https://github.com/lethe-cfd/lethe/wiki/Installation#testing-your-installation)) to check your new installation.
