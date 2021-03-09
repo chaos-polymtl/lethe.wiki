@@ -1,4 +1,4 @@
-In this example, a flow is passing across a fixed cylinder. The velocity profile of the flow is simulated. The parameter file used is `cylinder.prm`.
+In this example, a flow is passing across a fixed cylinder. The velocity profile of the flow is simulated. The parameter file used is `cylinder.prm`. This example can be solved using the `gls_navier_stokes_2d` solver.
 
 The following schematic describes the simulation.
 
