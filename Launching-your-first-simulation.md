@@ -42,7 +42,7 @@ Once the application has ran, the simulation results can be looked at by opening
 
 # Understanding the examples
 
-Lethe comes pre-packaged with some examples which are documented on the present wiki. We greatly encourage you to look at these examples to understand how Lethe can be used to solve CFD problems. For a more in-depth understanding of the parameter file, the reader can take a look at [this section of the wiki](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-file).
+Lethe comes pre-packaged with some examples which are documented on the present wiki. We greatly encourage you to look at these examples to understand how Lethe can be used to solve CFD problems. For a more in-depth understanding of the parameter file, the reader can take a look at [this section of the wiki](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-file-(.prm)) for general and Finite Element Method parameters, and [this section](https://github.com/lethe-cfd/lethe/wiki/Discrete-Element-Method-in-Lethe) for Discrete Element Methods parameters.
 
 Examples are built to showcase some of the features of Lethe. The examples currently available are :
 1. [Example 1: Lid-Driven Cavity Flow](https://github.com/lethe-cfd/lethe/wiki/Example-1--:-Lid%E2%80%90Driven-Cavity-Flow) 
