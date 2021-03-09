@@ -13,21 +13,21 @@ Applications of this solver are:
 ## GLS Sharp Navier-Stokes
 Related articles: _add link to group articles_
 
-__add quick explanation__. Applications of this solver are:
+_add quick explanation_. Applications of this solver are:
  * `gls_sharp_navier_stokes_2d`: [Example 10](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)
  * `gls_sharp_navier_stokes_3d`: 
 
 ## GLS Vans
 Related articles: _add link to group articles_
 
-__add quick explanation__. Applications of this solver are:
+_add quick explanation_. Applications of this solver are:
  * `gls_vans_2d`: 
 
 
 ## GLS Nitsche Navier-Stokes
 Related articles: _add link to group articles_. 
 
-__add quick explanation__. Applications of this solver are:
+_add quick explanation_. Applications of this solver are:
    * `gls_nitsche_navier_stokes_22`:
    * `gls_nitsche_navier_stokes_23`:
    * `gls_nitsche_navier_stokes_33`:
@@ -35,7 +35,7 @@ __add quick explanation__. Applications of this solver are:
 ## GD Navier-Stokes
 Related articles: _add link to group articles_. 
 
-__add quick explanation__. Applications of this solver are:
+_add quick explanation_. Applications of this solver are:
    * `gd_navier_stokes_2d`: see [Example 2](https://github.com/lethe-cfd/lethe/wiki/Example-2-:-Taylor%E2%80%90Couette-flow)
    * `gd_navier_stokes_3d`: 
 
