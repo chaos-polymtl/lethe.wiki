@@ -2,8 +2,8 @@
 under construction
 ---------
 
-TODO : 1 bar moving in a cylinder (mixer), or 2 bars with excentration
+TODO : 2 impellers (mixer) with different speed (see chosen case for the article)
 => effect of viscosity (viscous heating)
-2D vertical mixer
+3D mixer, see one of the litterature
 
-use gls_nitsche_navier_stokes_22
+use gls_nitsche_navier_stokes_23
