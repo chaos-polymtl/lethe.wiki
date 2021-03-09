@@ -88,7 +88,7 @@ subsection boundary conditions
     end
 end
 </pre></code>
-The velocity distribution in the steady state is illustrated in the following:
+This example can be solved using the `gls_navier_stokes_2d` solver and `gd_navier_stokes_2d` solver. The velocity distribution in the steady state is illustrated in the following:
 
 [[images/10.png]]
 
