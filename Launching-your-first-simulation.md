@@ -7,7 +7,7 @@ For instance, gd_navier_stokes_2d executable is located in the
 `$BUILD_FOLDER/applications/gd_navier_stokes_2d` directory.
 
 The executable for the solvers can be used directly from the folder it is compiled to. This can be achieved by:
-* Writing the absolute path of the solver (e.g. $BUILD_FOLDER/applications/gd_navier_stokes_2d/gd_navier_stokes_2d`);
+* Writing the absolute path of the solver (e.g. `$BUILD_FOLDER/applications/gd_navier_stokes_2d/gd_navier_stokes_2d`);
 * Adding the lethe folder paths to your `PATH` environment variable;
 * Specifying an installation folder when you compile Lethe to ensure that all the applications are grouped within a single folder;
 * Locally copying the executable to the folder you are running your simulation from.
@@ -20,11 +20,12 @@ In what follow, we describe a simple procedure to launch your first simulation u
 
 # Step 1: Copying an example
 
-The source folder of lethe contains an examples folder. This folder contains ready to run examples. Some examples use the mesh generation capacity of Lethe and only require a parameter file, whereas others contain an additional '.msh' file to describe the mesh. In the present case, we copy the 'examples/cavity' example to a new folder using the terminal 'cp -r $SOURCE_FOLDER/examples/cavity destination/first_simualtion'
+The source folder of lethe contains an examples folder. This folder contains ready to run examples. Some examples use the mesh generation capacity of Lethe and only require a parameter file, whereas others contain an additional `.msh` file to describe the mesh. In the present case, we copy the `examples/cavity` example to a new folder using the terminal: 
+<pre><code>cp -r $SOURCE_FOLDER/examples/cavity destination/first_simualtion</pre></code>
 
 # Step 2: Launching the example
 
-The cavity example we are launching uses the 2D gls_navier_stokes solver. All of the solvers of Lethe can be found in the build folder where you have compiled Lethe or within the installation folder. Inside of your build folder, six other folders should be found:  
+The cavity example we are launching uses the `gls_navier_stokes_2d` solver. All of the solvers of Lethe can be found in the build folder where you have compiled Lethe or within the installation folder. Inside of your build folder, six other folders should be found:  
 * applications;
 * applications_tests;
 * CMakeFiles;
@@ -32,13 +33,13 @@ The cavity example we are launching uses the 2D gls_navier_stokes solver. All of
 * source;
 * tests;
 
-Inside the `applications` folder, there is one folder for each solver of Lethe. In the gls_navier_stokes_2d folder, we find the executable file with the same name as the folder: 'gls_navier_stokes_2d'. This solver solves the 2D incompressible Navier-Stokes equations using a Galerkin Least-Square formulation.
+Inside the `applications` folder, there is one folder for each solver of Lethe. In the `gls_navier_stokes_2d` folder, we find the executable file with the same name as the folder: `gls_navier_stokes_2d`. This solver solves the 2D incompressible Navier-Stokes equations using a Galerkin Least-Square formulation.
 
-From the 'first_simulation' folder we have created, we can launch the simulation directly. I  you have decided to copy the executable to the 'first_simulation' folder, you can launch using the following command: './gls_navier_stokes_2d cavity.prm'. You can also launch the simulation using the absolute path of the executable:'$BUILD_FOLDER/applications/gls_navier_stokes_2d/gls_navier_stokes_2d cavity.prm'.  
+From the `first_simulation` folder we have created, we can launch the simulation directly. I  you have decided to copy the executable to the `first_simulation` folder, you can launch using the following command: `./gls_navier_stokes_2d cavity.prm`. You can also launch the simulation using the absolute path of the executable: `$BUILD_FOLDER/applications/gls_navier_stokes_2d/gls_navier_stokes_2d cavity.prm`.  
 
 # Step 3: Post-processing the results
 
-Once the application has ran, the simulation results can be looked at by opening the '.pvd' file using [Paraview](https://www.paraview.org/).
+Once the application has ran, the simulation results can be looked at by opening the `.pvd` file using [Paraview](https://www.paraview.org/).
 
 # Understanding the examples
 
