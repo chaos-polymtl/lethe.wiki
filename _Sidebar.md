@@ -6,11 +6,13 @@
 
 [Launching your first simulation](https://github.com/lethe-cfd/lethe/wiki/Launching-your-first-simulation)
 
+[Compiling Lethe on Compute Canada](https://github.com/lethe-cfd/lethe/wiki/Compiling-on-Compute-Canada-clusters)
+
+# Developer tools
+
 [Explanation of the folder structure](https://github.com/lethe-cfd/lethe/wiki/Explanation-of-the-folder-structure-of-Lethe)
 
-[Contributing](https://github.com/lethe-cfd/lethe/wiki/Contributing)
-
-[Compiling Lethe on Compute Canada](https://github.com/lethe-cfd/lethe/wiki/Compiling-on-Compute-Canada-clusters)
+[Contributing to Lethe](https://github.com/lethe-cfd/lethe/wiki/Contributing)
 
 # Parameter files
 
