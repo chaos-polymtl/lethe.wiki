@@ -38,7 +38,7 @@ From the 'first_simulation' folder we have created, we can launch the simulation
 
 # Step 3: Post-processing the results
 
-Once the application has ran, the simulation results can be looked at by opening the '.pvd' file using Paraview.
+Once the application has ran, the simulation results can be looked at by opening the '.pvd' file using [Paraview](https://www.paraview.org/).
 
 # Understanding the examples
 
