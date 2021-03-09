@@ -236,7 +236,7 @@ end
 </code></pre>
 
 * `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 1 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. 
-* `subsection nitsche solid ` define the solid objects on which Nitsche immersed boundary is applied
+* `subsection nitsche solid 0` define a solid object on which Nitsche immersed boundary is applied. Multiple solids can be added in the same fashion (add `subsection nitsche solid 1` etc.)
 * `subsection mesh` defines the solid mesh used to apply Nitsche immersed boundary. Iin the mesh subsection, see [Mesh](#mesh) for more details.
 * `subsection solid velocity` defines the solid mesh velocity with a Function expression. 
 * `enable particles motion` must be set to `true` if the shape moves. If the mesh movement is static, for example a rotating cylinder, the shape does not have to move within the fluid and this option can be set to `false`.
