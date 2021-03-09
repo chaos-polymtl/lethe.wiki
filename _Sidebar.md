@@ -8,13 +8,7 @@
 
 [Compiling Lethe on Compute Canada](https://github.com/lethe-cfd/lethe/wiki/Compiling-on-Compute-Canada-clusters)
 
-# Developer tools
-
-[Explanation of the folder structure](https://github.com/lethe-cfd/lethe/wiki/Explanation-of-the-folder-structure-of-Lethe)
-
-[Contributing to Lethe](https://github.com/lethe-cfd/lethe/wiki/Contributing)
-
-# Parameter files
+## Parameter files
 
 [General/FEM parameters](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files)
 
@@ -63,3 +57,9 @@
 [Example 9 : Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-9-:-Rotating-Drum) 
 
 [Example 13 : Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)      
+
+# Developer tools
+
+[Explanation of the folder structure](https://github.com/lethe-cfd/lethe/wiki/Explanation-of-the-folder-structure-of-Lethe)
+
+[Contributing to Lethe](https://github.com/lethe-cfd/lethe/wiki/Contributing)
