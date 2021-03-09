@@ -26,12 +26,12 @@ The source folder of lethe contains an examples folder. This folder contains rea
 # Step 2: Launching the example
 
 The cavity example we are launching uses the `gls_navier_stokes_2d` solver. All of the solvers of Lethe can be found in the build folder where you have compiled Lethe or within the installation folder. Inside of your build folder, six other folders should be found:  
-* applications;
-* applications_tests;
-* CMakeFiles;
-* prototypes;
-* source;
-* tests;
+* applications
+* applications_tests
+* CMakeFiles
+* prototypes
+* source
+* tests
 
 Inside the `applications` folder, there is one folder for each solver of Lethe. In the `gls_navier_stokes_2d` folder, we find the executable file with the same name as the folder: `gls_navier_stokes_2d`. This solver solves the 2D incompressible Navier-Stokes equations using a Galerkin Least-Square formulation.
 
