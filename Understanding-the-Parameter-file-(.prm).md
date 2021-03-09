@@ -1,7 +1,5 @@
 Launching of an application requires an executable of the required solver, and a parameters file (with extension .prm if it uses the parameter file format, or .json if it uses the JSON file format). The parameter file controls all aspect of Lethe and drives the simulation. This section aims at describing the various parameters available within Lethe.
 
-# **Parameters file** (.prm) # 
-
 The parameter file is composed of different subsections that have meaningful titles. In the following, the principal subsections of a parameter template file are explained. The complete options for the parameter file can be obtained by doing the following:
 * Go to /lethe/build/applications/navier_stokes_parameter_template/
 * Run the navier_stokes_parameter_template using the command ./navier_stokes_parameter_template.
