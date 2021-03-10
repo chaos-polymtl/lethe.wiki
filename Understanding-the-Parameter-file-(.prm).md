@@ -266,7 +266,7 @@ end
 
 * The `qmapping all` option enables the use of isoparametric elements everywhere in the domain. By default these are only used on the elements which have a boundary face
 
-## Boundary conditions ##
+## Boundary conditions - CFD ##
 This subsection's purpose is defining the boundary conditions associated to the problem. 
 
 <pre><code>subsection boundary conditions
@@ -299,9 +299,30 @@ end
 * `number`: This is the number of boundary conditions of the problem. Periodicity between 2 boundaries counts as 1 condition.
 * `type` is the type of the boundary condition. At the moment, only slip, no-slip, periodic and function are enabled. The function boundary condition enables one to set the individual value of u,v,w using a user-defined function. At the moment, these function can only depend on position (x,y,z) and not on time.
 
-## Boundary conditions ##
-This subsection's purpose is defining the boundary conditions associated to the problem. 
+## Boundary conditions - Multiphysics ##
+This subsection's purpose is defining the boundary conditions associated to multiphysic problems. 
 
+### Heat Transfer ###
+<pre><code>subsection boundary conditions heat transfer
+  set number                  = 2
+    subsection bc 0
+	set type	      = temperature
+        set value	      = 0
+    end
+    subsection bc 1
+      set type		    = convection
+      set h 		    = 10
+      set Tinf	   	    = -13
+    end
+end
+</code></pre>
+* `number`: This is the number of boundary conditions of the problem. 
+
+* `type` : This is the type of boundary condition been imposed. At the moment, choices are 
+  * `temperature` (Dirichlet BC), to impose a given temperature `value` at the boundary 
+  * `convection` (Robin BC) for cooling/heating, depending on the environment temperature at the boundary `Tinf`, with a given heat transfer coefficient `h`
+
+### Tracer ###
 <pre><code>subsection boundary conditions tracer
   set number                  = 1
   subsection bc 0
