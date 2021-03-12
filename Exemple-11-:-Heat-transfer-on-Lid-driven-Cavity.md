@@ -10,12 +10,13 @@ Tests Wiki :
  * toc:
  * caractères spéciaux: &alpha;
  * couleurs: 
+
 {\color{Blue}{text}}
 <div class="text-blue mb-2">
   .text-blue on white
 </div>
+
  * équations: 
-![\int{x}=\frac{-c\pm\sqrt{b^2-4ac}}{2a\partial \bar{a}}](https://latex.codecogs.com/svg.latex?&space;\int{x}=\frac{-c\pm\sqrt{b^2-4ac}}{2a\partial&space;\bar{a}})
 
 ![\rho\left[\frac{\partial \bar{u}}{\partial t} + \bar{u}\cdot\bar{\nabla} \bar{u} \right] = - \bar{\nabla} \bar{p} + \mu \bar{\nabla}^2 \bar{u} + \rho \bar{g}](https://latex.codecogs.com/svg.latex?&space;\rho\left[\frac{\partial&space;\bar{u}}{\partial&space;t}&space;+&space;\bar{u}\cdot\bar{\nabla}&space;\bar{u}\right]&space;=&space;-&space;\bar{\nabla}&space;\bar{p}&space;+&space;\mu&space;\bar{\nabla}^2&space;\bar{u}&space;+&space;\rho&space;\bar{g})
 
