@@ -24,3 +24,5 @@ Tests Wiki :
 
  * images:
 [[File:filename.png|options|caption]]
+
+ * tables:
