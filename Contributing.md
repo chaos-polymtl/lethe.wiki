@@ -4,7 +4,7 @@ Check the [utils](https://github.com/lethe-cfd/lethe-utils) folder for additiona
 
 Edition with Markdown wiki: [Markdown Cheatsheet](https://github.com/adam-p/markdown-here/wiki/Markdown-Cheatsheet) and [Synthax guidance](https://docs.microsoft.com/en-us/azure/devops/project/wiki/markdown-guidance?view=azure-devops).
 
-## Add images
+## Images
 
 Add in the `git` project:
 1. Clone the wiki `git` project locally:
@@ -24,3 +24,9 @@ Add in the `git` project:
 Use the image in a wiki page with the html code (allow to define the width in pixel):
 
        <img src="./images/myFolder/image.png" width="800">
+
+## Table of content
+
+## Equations
+
+Special characters in the text: `&alpha;` gives &alpha;
