@@ -7,6 +7,7 @@ use gls_navier_stokes solver
 
 [[_TOC_]]
 
+[TOC]
 ---------
 # Tests Wiki
  * toc:
