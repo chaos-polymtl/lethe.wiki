@@ -43,16 +43,14 @@ test code
 
 python:
 ```python
-a += 1
-print(a)
+for i in range(5):
+  print(i)
 ```
 
 C++:
 ```c++
-a = ++a;
-std::cout << a << std::endl;
-for (int i = 0 ; 5 ; i++)
+for (int i = 0 ; i<5 ; i++)
 {
- test ;
+ std::cout << i << std::endl;
 }
 ```
