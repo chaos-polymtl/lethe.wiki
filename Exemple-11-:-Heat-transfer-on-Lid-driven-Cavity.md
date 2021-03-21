@@ -4,19 +4,10 @@ under construction
 
 TODO : Lid-driven cavity, 2D solution with both Dirichlet en Robin bc
 use gls_navier_stokes solver
-
-[[_TOC_]]
-
-[TOC]
-
-__TOC__
-
-[Test wiki](#tests-wiki)
-[Equations](#equations)
 ---------
 
 # Tests Wiki
- * toc:
+ * toc: https://ecotrust-canada.github.io/markdown-toc/ (or look for https://github.com/ekalinin/github-markdown-toc)
 
  * caractères spéciaux: &alpha;
  * couleurs: 
@@ -36,3 +27,16 @@ __TOC__
 [[File:filename.png|options|caption]]
 
 ## tables
+
+## code
+
+<pre><code>
+test code
+  here
+</code></pre>
+
+l'autre façon:
+```
+test code
+  here
+```
