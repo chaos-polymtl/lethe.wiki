@@ -40,3 +40,10 @@ l'autre façon:
 test code
   here
 ```
+
+python:
+```python
+a += 1
+print(a)
+```
+
