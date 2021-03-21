@@ -12,6 +12,7 @@ use gls_navier_stokes solver
 [Test wiki](#tests-wiki)
 [Equations](#equations)
 ---------
+<a name="tests-wiki"/>
 # Tests Wiki
  * toc:
 
