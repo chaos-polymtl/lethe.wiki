@@ -51,4 +51,8 @@ C++:
 ```c++
 a = ++a;
 std::cout << a << std::endl;
+for (int i = 0 ; 5 ; i++)
+{
+ test ;
+}
 ```
