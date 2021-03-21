@@ -47,3 +47,8 @@ a += 1
 print(a)
 ```
 
+C++:
+```c++
+a = ++a;
+std::cout << a << std::endl;
+```
