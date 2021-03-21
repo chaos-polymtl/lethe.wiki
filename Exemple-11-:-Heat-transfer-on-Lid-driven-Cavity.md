@@ -27,6 +27,11 @@ use gls_navier_stokes solver
 [[File:filename.png|options|caption]]
 
 ## tables
+| Tables        | Are           | Cool  |
+| ------------- |:-------------:| -----:|
+| col 3 is      | right-aligned | $1600 |
+| col 2 is      | centered      |   $12 |
+| zebra stripes | are neat      |    $1 |
 
 ## code
 
