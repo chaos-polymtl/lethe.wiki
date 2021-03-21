@@ -9,7 +9,8 @@ use gls_navier_stokes solver
 
 [TOC]
 
-[Test](#tests-wiki)
+[Test wiki](#tests-wiki)
+[Equations](#equations)
 ---------
 # Tests Wiki
  * toc:
