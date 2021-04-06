@@ -448,6 +448,7 @@ end
 * The maximal and minimal refinement level reachable for a cell are controlled with the `max refinement` and `min refinement` parameters.
   * for `deal.ii` meshes, `min refinement level` should be equal to the `initial refinement`
   * for `gmsh` imported meshes, `min refinement level = 0`
+  * for a good compromise between speed and precision, `max refinement level` should be set to `2` or `3` more than the `min refinement level`
 
 If the option kelly is chosen, variables for use for the kelly estimation should be specified:
 * velocity
