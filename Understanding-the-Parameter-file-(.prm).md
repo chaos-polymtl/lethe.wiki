@@ -443,7 +443,11 @@ This subsection controls the mesh adaptation method.
 end
 </code></pre>
 
-* Two `type` of mesh adaptation are available. The `uniform` mesh adaptation refines the mesh at every cell, whereas the `kelly` uses a kelly error estimator to decides which cell are refined. The fraction of cell that are refined and coarsened are controlled with the `fraction refinement` and `fraction coarsening` parameters. Note that a cell cannot be coarsened more than it's initial level. Consequently, adaptively refined simulations should start with a mesh as coarse as possible. The maximal and minimal refinement level reachable for a cell are controlled with the `max refinement` and `min refinement` parameters.
+* Two `type` of mesh adaptation are available. The `uniform` mesh adaptation refines the mesh at every cell, whereas the `kelly` uses a kelly error estimator to decides which cell are refined. 
+* The fraction of cell that are refined and coarsened are controlled with the `fraction refinement` and `fraction coarsening` parameters. Note that a cell cannot be coarsened more than it's initial level. Consequently, adaptively refined simulations should start with a mesh as coarse as possible. 
+* The maximal and minimal refinement level reachable for a cell are controlled with the `max refinement` and `min refinement` parameters.
+  * for `deal.ii` meshes, `min refinement level` should be equal to the `initial refinement`
+  * for `gmsh` imported meshes, `min refinement level = 0`
 
 If the option kelly is chosen, variables for use for the kelly estimation should be specified:
 * velocity
