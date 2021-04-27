@@ -24,15 +24,17 @@
 
 [Example 2 : Taylor‐Couette Flow](https://github.com/lethe-cfd/lethe/wiki/Example-2-:-Taylor%E2%80%90Couette-flow)      
 
-[Example 3 : 2D Flow Around a Cylinder](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder)   
+[Example 3 : 2D Flow around a Cylinder](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder)   
 
-[Exemple 10 : 2D flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)     
+[Example 4 : 3D Flow around a Sphere](https://github.com/lethe-cfd/lethe/wiki/Example-4-:-3D-Flow-around-a-Sphere)
+
+[Example 10 : 2D flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)     
 
 [Example 7 : Periodic Hills](https://github.com/lethe-cfd/lethe/wiki/Example-7-:-Periodic-Hills)   
 
 **Multiphysics**
 
-[Exemple 11 : Heat transfer on Lid driven Cavity](https://github.com/lethe-cfd/lethe/wiki/Exemple-11-:-Heat-transfer-on-Lid-driven-Cavity)   
+[Example 11 : Heat transfer on Lid driven Cavity](https://github.com/lethe-cfd/lethe/wiki/Exemple-11-:-Heat-transfer-on-Lid-driven-Cavity)   
 
 ## DEM
 
@@ -50,7 +52,7 @@
 
 **Multiphysics**
 
-[Exemple 12 : Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))  
+[Example 12 : Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))  
 
 ## DEM
 
