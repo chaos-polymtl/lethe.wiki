@@ -32,7 +32,9 @@
 
 [Periodic Hills](https://github.com/lethe-cfd/lethe/wiki/Example-7-:-Periodic-Hills)  
 
-[Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))   
+## Heat transfer
+
+<!--- [Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))   
 
 [Heat transfer on Lid driven Cavity](https://github.com/lethe-cfd/lethe/wiki/Exemple-11-:-Heat-transfer-on-Lid-driven-Cavity)   
 
