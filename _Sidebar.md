@@ -38,6 +38,8 @@
 
 [Heat transfer on Lid driven Cavity](https://github.com/lethe-cfd/lethe/wiki/Exemple-11-:-Heat-transfer-on-Lid-driven-Cavity)   
 
+!--->
+
 ## Discrete Element Method (DEM)
 
 [Particle Packing in Circle (2D)](https://github.com/lethe-cfd/lethe/wiki/Example-5-:-Particle-Packing-in-Circle-(Two-dimensional))      
