@@ -10,6 +10,16 @@ We simulate the same case as the regular Taylor-Couette flow where the inner cyl
 </p>
 
 The inner cylinder is represented by an immersed boundary. Consequently, the background mesh is a circle with no holes for the inner cylinder:
+
+<pre><code>
+subsection mesh
+	set type = dealii
+	set grid type = hyper_ball
+	set grid arguments = 0, 0 : 1 : true
+	set initial refinement = 3
+end
+</pre></code>
+
 <p align="center">
 <img src="https://github.com/lethe-cfd/lethe/wiki/images/examples_nitsche/background_mesh_taylor-couette.png" width="400" style="center"/>
 </p>
@@ -42,14 +52,15 @@ subsection nitsche
 end
 </pre></code>
 
-The `beta` coefficient is a parameter used to enforce the Nitsche IB. It's value is generally between 1 and 100. A value of 10 is reasonable. Then, we specify the number of Nitsche IB. For each Nitsche IB, a mesh representing the immersed solid has to be specified.  Additionally, the velocity of the Nitsche IB is specified using the `solid velocity` subsection. Finally, the motion of the particle is disabled. This means that even if the IB has a non-zero velocity, it will not be moved. In this case, this is because our problem has rotation symmetry and we will be seeking steady-state solutions. We note that in this problem, the Nitsche solid grid has the same dimension as the background grid. This is necessary for 2D simulations. Additionally, the Nitsche solid grid is well-refined to ensure that at approximately each fluid cell contains one particle of the immersed body.
+The `beta` coefficient is a parameter used to enforce the Nitsche IB. It's value is generally between 1 and 100. A value of 10 is reasonable. Then, we specify the number of Nitsche IB. For each Nitsche IB, a mesh representing the immersed solid has to be specified.  Additionally, the velocity of the Nitsche IB is specified using the `solid velocity` subsection. Finally, the motion of the particle is disabled. This means that even if the IB has a non-zero velocity, it will not be moved. In this case, this is because our problem has rotation symmetry and we will be seeking steady-state solutions. We note that in this problem, the Nitsche solid grid has the same dimension as the background grid. This is necessary for 2D simulations. Additionally, the Nitsche solid grid is well-refined to ensure that at approximately each fluid cell contains one particle of the immersed body. Finally, we enable the calculation of the torque on the Nitsche IB by setting `calculate torsque on solid` to true.
 
-The following figure illustrates the background mesh as well as the particles used to represent the IB on top of it.
+The following figure illustrates the background mesh as well as the particles used to represent the IB on top of it:
 
+<p align="center">
+<img src="https://github.com/lethe-cfd/lethe/wiki/images/examples_nitsche/taylor_couette_with_nitsche_mesh.png" width="400" style="center"/>
+</p>
 
-
-
-Since the analytical solution of this problem is available, we add an analytical solution section to the parameter handler file which contains the solution. This analytical solution can be used to find the numerical simulation error for the velocity and the pressure. 
+Like in the first Taylor-Couette example, we add an analytical solution section to the parameter handler file. This analytical solution can be used to find the numerical simulation error for the velocity and the pressure. 
 <pre><code>
 # --------------------------------------------------
 # Analytical Solution
@@ -62,79 +73,73 @@ subsection analytical solution
     end
 end
 </pre></code>
-Note that three analytical solutions are set and are separated using semi-colon (";"). The analytical solutions are always set in the following order : `u ; v ; p`.
 
-In this problem, we use second order elements for velocity and first order elements for pressure (Q2-Q1).
+In this problem, we use first order elements for velocity and first order elements for pressure (Q1-Q1).
 <pre><code>
 #---------------------------------------------------
 # FEM
 #---------------------------------------------------
 subsection FEM
-    set velocity order            = 2
+    set velocity order            = 1
     set pressure order            = 1
     set qmapping all              = true
 end
 </pre></code>
-Note that since the hyper-shell mesh is generated using deal.II, the entire mesh is isoparametric. Consequently, the `qmapping all` option is set to true.
+As we will see further down the line, the Nitsche IB method reduces the global order of convergence to 1 since the boundary only represented approximatively.
 
-If the user is interested in finding the torque on the outer cylinder, it can be specified in the subsection force of the parameter file:
+Even if we output the torque on the Nitsche solid, we are still interested in calculating it on the outer cylinder. Consequently, we set the `forces` subsection accordingly:
 <pre><code>
 #---------------------------------------------------
 # Force
 #---------------------------------------------------
 subsection forces
     set verbosity             = verbose   # Output force and torques in log <quiet|verbose>
-    set calculate forces      = false     # Enable force calculation
     set calculate torques     = true     # Enable torque calculation
-    set force name            = force     # Name prefix of force files
     set torque name           = torque    # Name prefix of torque files
-    set output precision      = 10        # Output precision
-    set display precision     = 3         # Log precision
     set calculation frequency = 1         # Frequency of the force calculation
     set output frequency      = 1         # Frequency of file update
 end
 </pre></code>
-For creating the geometry, hyper_shell function is used. It should be mentioned that in 3-dimensions, hyper_shell is used to create a shell between two concentric spheres. In this problem, since we are working in 2-dimensions, hyper_shell can be used to create the geometry.
-<pre><code>
-#---------------------------------------------------
-# Mesh
-#---------------------------------------------------
-subsection mesh
-    set type                 = dealii
-    set grid type = hyper_shell
-    set grid arguments = 0, 0 : 0.25 : 1 : 4:  true
-    set initial refinement   = 3
-end
-</pre></code>
-Using this, the shell between two concentric circles (with centers at the origin of coordinates, inner radius = 0.25 and outer radius = 1) is created.
-For setting up the boundary conditions, no slip condition is used for the outer cylinder, while the rotation of the inner cylinder is adjusted by setting the value of u = -y and v = x.
+
+For setting up the boundary conditions, no slip condition is used for the outer cylinder.
 <pre><code>
 # --------------------------------------------------
 # Boundary Conditions
 #---------------------------------------------------
 subsection boundary conditions
-  set number                  = 2
-    subsection bc 1
-        set type              = noslip
-    end
+  set number                  = 1
     subsection bc 0
-        set type              = function
-        subsection u
-            set Function expression = -y
-        end
-        subsection v
-            set Function expression = x
-        end
-        subsection w
-            set Function expression = 0
-        end
+        set type              = noslip
     end
 end
 </pre></code>
-This example can be solved using the `gls_navier_stokes_2d` solver and `gd_navier_stokes_2d` solver. The velocity distribution in the steady state is illustrated in the following:
 
-[[images/10.png]]
+We first solve this problem on a serie of 5 consequently uniformly refined meshes.
+<pre><code>
+# --------------------------------------------------
+# Simulation Control
+#---------------------------------------------------
+subsection simulation control
+  set method                  = steady
+  set number mesh adapt       = 4
+  set output name             = taylor_couette_22
+  set output frequency        = 1
+  set output path             = ./
+end
+</pre></code>
 
+<pre><code>
+# --------------------------------------------------
+# Mesh Adaptation Control
+#---------------------------------------------------
+subsection mesh adaptation
+  set type                    = uniform
+end
+</pre></code>
+
+This example can be solved only using the `gls_nitsche_navier_stokes_22` solver.
+
+The evolution of the L2 error i
 The torques are obtained from the output files named torque00.dat and torque01.dat. It can be noticed that the torques are in the z direction as expected for such problem. We get two torques because we have two cylinders. On the inner cylinder, a torque is required to keep the cylinder in motion since viscosity is "stopping" the rotation. On the outer cylinder, a torque is required to keep the cylinder static (Newton third's law). With every refinement, the toques are getting closer to each other since ideally, they should have the same magnitude but opposite signs to prevent the outer cylinder from spinning.
 
 <pre><code>
