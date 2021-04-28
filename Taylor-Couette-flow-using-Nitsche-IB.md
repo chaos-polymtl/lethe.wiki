@@ -139,7 +139,7 @@ The evolution of the L2 error is as follows:
 We discard the results for pressure since we have not specified an analytical solution. We note that as the number of cells increases,
 the error converges to zero at first order (error is divided by two when the mesh size decreases by a factor of two).
 
-The torque on the inner cylinder is given in the `torque_solid.dat` file:
+The torque on the inner cylinder is given in the `torque_solid.00.dat` file:
 <pre><code>
 cells     T_x          T_y          T_z      
   320 0.0000000000 0.0000000000 -0.6901522094 
