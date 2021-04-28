@@ -163,5 +163,62 @@ We see that the sum of both torque converge towards zero as the mesh is refined,
 
 ## Adaptive mesh refinement 
 
+Since the Nitsche IB method introduces additional error on the surface of the immersed geometry, it is pertinent to investigate the results it can produce with adaptive mesh refinement. We now consider the following options:
+
+<pre><code>
+# --------------------------------------------------
+# Simulation Control
+#---------------------------------------------------
+subsection simulation control
+  set method                  = steady
+  set number mesh adapt       = 6
+  set output name             = taylor_couette_22
+  set output frequency        = 1
+  set output path             = ./
+end
+
+# --------------------------------------------------
+# Mesh Adaptation Control
+#---------------------------------------------------
+subsection mesh adaptation
+  set type                    = kelly
+  set variable                = velocity
+  set fraction type           = number
+  set max number elements     = 500000
+  set max refinement level    = 15
+  set min refinement level    = 0
+  set frequency               = 1
+  set fraction refinement     = 0.3
+  set fraction coarsening     = 0.15
+end
+</pre></code>
+
+Which produces the following output for the evolution of the L2 norm of the error on the velocity:
+<pre><code>
+ells error_velocity   error_pressure  
+  320 2.6280e-02    - 1.5068e-02     - 
+  620 1.2500e-02 1.07 1.9900e-02 -0.40 
+ 1196 6.4573e-03 0.95 1.7950e-02  0.15 
+ 2312 3.3532e-03 0.95 1.8708e-02 -0.06 
+ 4580 1.5891e-03 1.08 1.7682e-02  0.08 
+ 9056 8.4245e-04 0.92 1.7687e-02 -0.00 
+18284 4.3930e-04 0.94 1.8065e-02 -0.03
+</pre></code>
+Interestingly, we observe an apparent second-order for the convergence of the L2 norm of the error on the velocity. This is largely in part due to the dynamic mesh adaptation and the use of the Kelly error estimator.
+
+Correspondingly, the torque on the inner cylinder: 
+<pre><code>
+cells     T_x          T_y           T_z      
+  320 0.0000000000 0.0000000000 -0.6902135017 
+  620 0.0000000000 0.0000000000 -0.7681788397 
+ 1196 0.0000000000 0.0000000000 -0.8020340261 
+ 2312 0.0000000000 0.0000000000 -0.8196041387 
+ 4580 0.0000000000 0.0000000000 -0.8289292869 
+ 9056 0.0000000000 0.0000000000 -0.8332883003 
+18284 0.0000000000 0.0000000000 -0.8353647429
+</pre></code>
+
+We see that even for a small number of cells (~18k), the error on the torque is less than 0.5%.
+Finally, using paraview we can display the velocity as well as the final adapted mesh:
 
 
