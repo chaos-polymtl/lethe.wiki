@@ -1,16 +1,24 @@
 In this example, we revisit the flow that we investigated in the [Taylor‐Couette flow](https://github.com/lethe-cfd/lethe/wiki/Example-2-:-Taylor%E2%80%90Couette-flow) example.
 
-The goal of this example is to demonstrate some of the capabilities of Lethe to simulate the flow around complex geometries without meshing them explicitly with a conformal mesh, but instead by using the Nitsche immersed boundary method available within Lethe. I
+The goal of this example is to demonstrate some of the capabilities of Lethe to simulate the flow around complex geometries without meshing them explicitly with a conformal mesh, but instead by using the Nitsche immersed boundary method available within Lethe. 
 
 We simulate the same case as the regular Taylor-Couette flow where the inner cylinder rotates at a constant velocity 
-'''Omega''', while the outer cylinder is fixed. The following figure shows the geometry of this problem and the corresponding boundary conditions.
+'''Omega''', while the outer cylinder is fixed. The following figure shows the geometry of this problem and the corresponding boundary conditions. Note that the outer cylinder does not rotate, while the inner cylinder rotates anti-clockwise.
+
 
 [[images/9.png]]
 
-Instead of meshing the inner cylinder, the cylinder is represented by an immersed boundary. Consequently, the background mesh is a circle with no holes:
+The inner cylinder is represented by an immersed boundary. Consequently, the background mesh is a circle with no holes for the inner cylinder:
+
+<img src="https://github.com/lethe-cfd/lethe/wiki/images/examples_nitsche/background_mesh_taylor-couette.png" width="400" />
+
+The Nitsche Immersed boundary uses particles located at the Gauss quadrature points of the immersed mesh to represent the immersed body. For a thorough explanation of this, we refer the reader to [step-70](https://www.dealii.org/developer/doxygen/deal.II/step_70) of deal.II.
+
+The following figure illustrates the background mesh as well as the particles used to represent the IB on top of it.
 
 
-Note that the outer cylinder does not rotate, while the inner cylinder rotates anti-clockwise.
+
+
 Since the analytical solution of this problem is available, we add an analytical solution section to the parameter handler file which contains the solution. This analytical solution can be used to find the numerical simulation error for the velocity and the pressure. 
 <pre><code>
 # --------------------------------------------------
