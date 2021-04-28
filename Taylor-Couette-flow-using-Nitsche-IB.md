@@ -60,21 +60,7 @@ The following figure illustrates the background mesh as well as the particles us
 <img src="https://github.com/lethe-cfd/lethe/wiki/images/examples_nitsche/taylor_couette_with_nitsche_mesh.png" width="400" style="center"/>
 </p>
 
-Like in the first Taylor-Couette example, we add an analytical solution section to the parameter handler file. This analytical solution is more complex to define, since the simulation domain encompasses the inside of the inner cylinder as well as the gap between the cylinders. Because of this, we only specify the analytical solution for the velocity field and forego pressure.
-
-<pre><code>
-# --------------------------------------------------
-# Analytical Solution
-#---------------------------------------------------
-subsection analytical solution
-  set enable                = true
-  set verbosity 	     = verbose
-    subsection uvw
-            set Function constants = eta=0.25, ri=0.25
-            set Function expression = if(sqrt(x*x+y*y)>ri, if (sqrt(x*x+y*y)<ri/eta,-sin(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)),0) , sqrt(x*x+y*y)/ri*-sin(atan2(y,x))*ri) ; if(sqrt(x*x+y*y)>ri,if (sqrt(x*x+y*y)<ri/eta,cos(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)),0), sqrt(x*x+y*y)/ri*cos(atan2(y,x))*ri) ;  0
-    end
-end
-</pre></code>
+Like in the first Taylor-Couette example, we add an analytical solution section to the parameter handler file. This analytical solution is more complex to define, since the simulation domain encompasses the inside of the inner cylinder as well as the gap between the cylinders. Because of this, we only specify the analytical solution for the velocity field and forego pressure. The analytical solution is only defined in the `.prm` file and we do not reproduce it here for the sake of brevity.
 
 
 In this problem, we use first order elements for velocity and first order elements for pressure (Q1-Q1).
@@ -88,7 +74,7 @@ subsection FEM
     set qmapping all              = true
 end
 </pre></code>
-As we will see further down the line, the Nitsche IB method reduces the global order of convergence to 1 since the boundary only represented approximatively.
+As we will see further down the line, the Nitsche IB method reduces the global order of convergence to 1 since the boundary is only represented approximately.
 
 Even if we output the torque on the Nitsche solid, we are still interested in calculating it on the outer cylinder. Consequently, we set the `forces` subsection accordingly:
 <pre><code>
@@ -117,9 +103,9 @@ subsection boundary conditions
 end
 </pre></code>
 
-Uniform mesh refinement
+## Uniform mesh refinement
 
-We first solve this problem on a serie of 5 consequently uniformly refined meshes using the `gls_nitsche_navier_stokes_22` solver.
+We first solve this problem on a series of 5 consequently uniformly refined meshes using the `gls_nitsche_navier_stokes_22` solver.
 <pre><code>
 # --------------------------------------------------
 # Simulation Control
@@ -156,11 +142,11 @@ the error converges to zero at first order (error is divided by two when the mes
 The torque on the inner cylinder is given in the `torque_solid.dat` file:
 <pre><code>
 cells     T_x          T_y          T_z      
-  320 0.0000000000 0.0000000000 0.6901522094 
- 1280 0.0000000000 0.0000000000 0.7673814310 
- 5120 0.0000000000 0.0000000000 0.8009318544 
-20480 0.0000000000 0.0000000000 0.8186962282 
-81920 0.0000000000 0.0000000000 0.8283917140
+  320 0.0000000000 0.0000000000 -0.6901522094 
+ 1280 0.0000000000 0.0000000000 -0.7673814310 
+ 5120 0.0000000000 0.0000000000 -0.8009318544 
+20480 0.0000000000 0.0000000000 -0.8186962282 
+81920 0.0000000000 0.0000000000 -0.8283917140
 </pre></code>
 
 whereas the toque on the outer cylinder is given by the `torque.00.dat` file:
@@ -176,4 +162,6 @@ cells     T_x          T_y          T_z
 We see that the sum of both torque converge towards zero as the mesh is refined, ensuring that Newton's third law is respected. The torque on the inner cylinder should be `-0.83776` and we note that the torque on both cylinder converges close to that value. Running the simulation with finer meshes lead to this results.
 
 ## Adaptive mesh refinement 
+
+
 
