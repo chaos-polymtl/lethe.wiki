@@ -221,4 +221,7 @@ cells     T_x          T_y           T_z
 We see that even for a small number of cells (~18k), the error on the torque is less than 0.5%.
 Finally, using paraview we can display the velocity as well as the final adapted mesh:
 
+<p align="center">
+<img src="https://github.com/lethe-cfd/lethe/wiki/images/examples_nitsche/taylor_couette_with_nitsche_velocity_adapt.png" width="500" style="center"/>
+</p>
 
