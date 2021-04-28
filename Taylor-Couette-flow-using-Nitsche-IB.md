@@ -40,7 +40,7 @@ subsection nitsche
 		  set type = dealii
 		  set grid type = hyper_ball
 		  set grid arguments = 0, 0 : 0.25 : true
-		  set initial refinement = 7
+		  set initial refinement = 6
 	  end
 	  subsection solid velocity
 		  set Function expression = -y ; x
@@ -60,19 +60,22 @@ The following figure illustrates the background mesh as well as the particles us
 <img src="https://github.com/lethe-cfd/lethe/wiki/images/examples_nitsche/taylor_couette_with_nitsche_mesh.png" width="400" style="center"/>
 </p>
 
-Like in the first Taylor-Couette example, we add an analytical solution section to the parameter handler file. This analytical solution can be used to find the numerical simulation error for the velocity and the pressure. 
+Like in the first Taylor-Couette example, we add an analytical solution section to the parameter handler file. This analytical solution is more complex to define, since the simulation domain encompasses the inside of the inner cylinder as well as the gap between the cylinders. Because of this, we only specify the analytical solution for the velocity field and forego pressure.
+
 <pre><code>
 # --------------------------------------------------
 # Analytical Solution
 #---------------------------------------------------
 subsection analytical solution
-  set enable                 = true
+  set enable                = true
+  set verbosity 	     = verbose
     subsection uvw
-            set Function constants = eta=0.25, ri=0.25, A=-0.06666666666666667, B=0.06666666666666666667
-            set Function expression = -sin(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)); cos(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)) ; A*A*(x^2+y^2)/2 + 2 *A*B *ln(sqrt(x^2+y^2)) - 0.5*B*B/(x^2+y^2)
+            set Function constants = eta=0.25, ri=0.25
+            set Function expression = if(sqrt(x*x+y*y)>ri, if (sqrt(x*x+y*y)<ri/eta,-sin(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)),0) , sqrt(x*x+y*y)/ri*-sin(atan2(y,x))*ri) ; if(sqrt(x*x+y*y)>ri,if (sqrt(x*x+y*y)<ri/eta,cos(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)),0), sqrt(x*x+y*y)/ri*cos(atan2(y,x))*ri) ;  0
     end
 end
 </pre></code>
+
 
 In this problem, we use first order elements for velocity and first order elements for pressure (Q1-Q1).
 <pre><code>
@@ -101,7 +104,7 @@ subsection forces
 end
 </pre></code>
 
-For setting up the boundary conditions, no slip condition is used for the outer cylinder.
+To set up the boundary conditions, no slip condition is used for the outer cylinder.
 <pre><code>
 # --------------------------------------------------
 # Boundary Conditions
@@ -114,7 +117,9 @@ subsection boundary conditions
 end
 </pre></code>
 
-We first solve this problem on a serie of 5 consequently uniformly refined meshes.
+Uniform mesh refinement
+
+We first solve this problem on a serie of 5 consequently uniformly refined meshes using the `gls_nitsche_navier_stokes_22` solver.
 <pre><code>
 # --------------------------------------------------
 # Simulation Control
@@ -137,20 +142,38 @@ subsection mesh adaptation
 end
 </pre></code>
 
-This example can be solved only using the `gls_nitsche_navier_stokes_22` solver.
-
-The evolution of the L2 error i
-The torques are obtained from the output files named torque00.dat and torque01.dat. It can be noticed that the torques are in the z direction as expected for such problem. We get two torques because we have two cylinders. On the inner cylinder, a torque is required to keep the cylinder in motion since viscosity is "stopping" the rotation. On the outer cylinder, a torque is required to keep the cylinder static (Newton third's law). With every refinement, the toques are getting closer to each other since ideally, they should have the same magnitude but opposite signs to prevent the outer cylinder from spinning.
-
+The evolution of the L2 error is as follows:
 <pre><code>
-time         T_x          T_y           T_z      
-0000000000 0.0000000000 0.0000000000 -0.8192063236
-0000000000 0.0000000000 0.0000000000 -0.8319958824
-0000000000 0.0000000000 0.0000000000 -0.8361362740
+  320 2.6290e-02    - 1.5068e-02     - 
+ 1280 1.2266e-02 1.10 1.9538e-02 -0.37 
+ 5120 6.2622e-03 0.97 1.7759e-02  0.14 
+20480 3.2062e-03 0.97 1.7740e-02  0.00 
+81920 1.5688e-03 1.03 1.7626e-02  0.01 
 </pre></code>
+We discard the results for pressure since we have not specified an analytical solution. We note that as the number of cells increases,
+the error converges to zero at first order (error is divided by two when the mesh size decreases by a factor of two).
+
+The torque on the inner cylinder is given in the `torque_solid.dat` file:
 <pre><code>
-time         T_x          T_y          T_z      
-0000000000 0.0000000000 0.0000000000 0.8357076779
-0000000000 0.0000000000 0.0000000000 0.8372702320
-0000000000 0.0000000000 0.0000000000 0.8376393910
+cells     T_x          T_y          T_z      
+  320 0.0000000000 0.0000000000 0.6901522094 
+ 1280 0.0000000000 0.0000000000 0.7673814310 
+ 5120 0.0000000000 0.0000000000 0.8009318544 
+20480 0.0000000000 0.0000000000 0.8186962282 
+81920 0.0000000000 0.0000000000 0.8283917140
 </pre></code>
+
+whereas the toque on the outer cylinder is given by the `torque.00.dat` file:
+<pre><code>
+cells     T_x          T_y          T_z      
+  320 0.0000000000 0.0000000000 0.7223924685 
+ 1280 0.0000000000 0.0000000000 0.7840745866 
+ 5120 0.0000000000 0.0000000000 0.8093268556 
+20480 0.0000000000 0.0000000000 0.8229078025 
+81920 0.0000000000 0.0000000000 0.8305030116 
+</pre></code>
+
+We see that the sum of both torque converge towards zero as the mesh is refined, ensuring that Newton's third law is respected. The torque on the inner cylinder should be `-0.83776` and we note that the torque on both cylinder converges close to that value. Running the simulation with finer meshes lead to this results.
+
+## Adaptive mesh refinement 
+
