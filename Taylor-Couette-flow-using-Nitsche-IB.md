@@ -1,9 +1,14 @@
-In fluid mechanics, Taylor-Couette flow is the name of a fluid flow in the gap between two long concentric cylinders with different rotational velocities. One or both of these cylinders may rotate along the axis, however generally it is assumed that outer cylinder is fixed, and the inner cylinder rotates with a constant velocity. For Taylor-Couette flow, an analytical solution of the Navier-Stokes equations can be found, although this solution is not stable for all ranges of operating conditions and becomes instable at high Reynolds number.
+In this example, we revisit the flow that we investigated in the [Taylor‐Couette flow](https://github.com/lethe-cfd/lethe/wiki/Example-2-:-Taylor%E2%80%90Couette-flow) example.
 
-We assumed that the inner cylinder rotates at a constant velocity 
+The goal of this example is to demonstrate some of the capabilities of Lethe to simulate the flow around complex geometries without meshing them explicitly with a conformal mesh, but instead by using the Nitsche immersed boundary method available within Lethe. I
+
+We simulate the same case as the regular Taylor-Couette flow where the inner cylinder rotates at a constant velocity 
 '''Omega''', while the outer cylinder is fixed. The following figure shows the geometry of this problem and the corresponding boundary conditions.
 
 [[images/9.png]]
+
+Instead of meshing the inner cylinder, the cylinder is represented by an immersed boundary. Consequently, the background mesh is a circle with no holes:
+
 
 Note that the outer cylinder does not rotate, while the inner cylinder rotates anti-clockwise.
 Since the analytical solution of this problem is available, we add an analytical solution section to the parameter handler file which contains the solution. This analytical solution can be used to find the numerical simulation error for the velocity and the pressure. 
