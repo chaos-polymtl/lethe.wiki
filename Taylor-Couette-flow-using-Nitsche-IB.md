@@ -1,11 +1,54 @@
-In fluid mechanics, Taylor-Couette flow is the name of a fluid flow in the gap between two long concentric cylinders with different rotational velocities. One or both of these cylinders may rotate along the axis, however generally it is assumed that outer cylinder is fixed, and the inner cylinder rotates with a constant velocity. For Taylor-Couette flow, an analytical solution of the Navier-Stokes equations can be found, although this solution is not stable for all ranges of operating conditions and becomes instable at high Reynolds number.
+In this example, we revisit the flow that we investigated in the [Taylor‐Couette flow](https://github.com/lethe-cfd/lethe/wiki/Example-2-:-Taylor%E2%80%90Couette-flow) example.
 
-We assumed that the inner cylinder rotates at a constant velocity 
-'''Omega''', while the outer cylinder is fixed. The following figure shows the geometry of this problem and the corresponding boundary conditions.
+The goal of this example is to demonstrate some of the capabilities of Lethe to simulate the flow around complex geometries without meshing them explicitly with a conformal mesh, but instead by using the Nitsche immersed boundary method available within Lethe. 
 
-[[images/9.png]]
+We simulate the same case as the regular Taylor-Couette flow where the inner cylinder rotates at a constant velocity 
+'''Omega''', while the outer cylinder is fixed. The following figure shows the geometry of this problem and the corresponding boundary conditions. Note that the outer cylinder does not rotate, while the inner cylinder rotates anti-clockwise.
 
-Note that the outer cylinder does not rotate, while the inner cylinder rotates anti-clockwise.
+<p align="center">
+<img src="https://github.com/lethe-cfd/lethe/wiki/images/9.png" width="400" style="center"/>
+</p>
+
+The inner cylinder is represented by an immersed boundary. Consequently, the background mesh is a circle with no holes for the inner cylinder:
+<p align="center">
+<img src="https://github.com/lethe-cfd/lethe/wiki/images/examples_nitsche/background_mesh_taylor-couette.png" width="400" style="center"/>
+</p>
+
+The Nitsche Immersed Boundary (IB) uses particles located at the Gauss quadrature points of the immersed mesh to represent the immersed body. For a thorough explanation of this, we refer the reader to [step-70](https://www.dealii.org/developer/doxygen/deal.II/step_70) of deal.II.
+
+The Nitsche IB is parametrized using the following section in the parameter file:
+<pre><code>
+# --------------------------------------------------
+# Nitsche
+#---------------------------------------------------
+subsection nitsche
+  set beta = 10
+
+  set number of solids = 1
+  subsection nitsche solid 0
+	  subsection mesh
+		  set type = dealii
+		  set grid type = hyper_ball
+		  set grid arguments = 0, 0 : 0.25 : true
+		  set initial refinement = 7
+	  end
+	  subsection solid velocity
+		  set Function expression = -y ; x
+	  end
+          set enable particles motion		= false
+  end
+  set calculate torques on solid = true
+  set verbosity = verbose
+end
+</pre></code>
+
+The `beta` coefficient is a parameter used to enforce the Nitsche IB. It's value is generally between 1 and 100. A value of 10 is reasonable. Then, we specify the number of Nitsche IB. For each Nitsche IB, a mesh representing the immersed solid has to be specified.  Additionally, the velocity of the Nitsche IB is specified using the `solid velocity` subsection. Finally, the motion of the particle is disabled. This means that even if the IB has a non-zero velocity, it will not be moved. In this case, this is because our problem has rotation symmetry and we will be seeking steady-state solutions. We note that in this problem, the Nitsche solid grid has the same dimension as the background grid. This is necessary for 2D simulations. Additionally, the Nitsche solid grid is well-refined to ensure that at approximately each fluid cell contains one particle of the immersed body.
+
+The following figure illustrates the background mesh as well as the particles used to represent the IB on top of it.
+
+
+
+
 Since the analytical solution of this problem is available, we add an analytical solution section to the parameter handler file which contains the solution. This analytical solution can be used to find the numerical simulation error for the velocity and the pressure. 
 <pre><code>
 # --------------------------------------------------
