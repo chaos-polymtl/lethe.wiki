@@ -12,10 +12,10 @@ There are two methods to install the dependencies. They can be either installed 
 Lethe cannot be installed without p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. Lethe generally supports the lastest release of the dealii library.
 
 1. [Manual](#manual-installation)
-   1. [dependencies (Step #1)](#installation-of-dealii-dependencies--step--1-)
-   2. [dealii (Step #2)](#installation-of-dealii--step--2-)
+   1. [dependencies (Step #1)](#installation-of-dealii-dependencies-step-1-)
+   2. [dealii (Step #2)](#installation-of-dealii-step-2-)
 2. [Candi (Steps #1 and #2)](#candi-installation-steps-1-and-2)
-3. [Lethe (Step #3)](#installation-of-lethe--step--3-)
+3. [Lethe (Step #3)](#installation-of-lethe-step-3-)
 4. [Test](#testing-your-installation)
 5. [Updating dealii](#updating-dealii)
    1. [Through the git repository](#through-the-git-repository)
