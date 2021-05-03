@@ -189,7 +189,7 @@ end
 * The `tracer` parameter adds a passive tracer auxiliary physics. This is an advection-diffusion equation.
 
 * The `free-surface` parameter enable defining a multiphasic simulation, with 2 fluids separated by a free surface. Volume-of-Fluid method is used, with the phase parameter following an advection equation. See [Initial Condition](#initial-condition) for the free surface initial definition and [Physical Properties](#physical-properties) for the property definition of both fluids. 
-_Current scope (03/05/2021):_ 2D simulations, with 2 fluids.
+  * _Current scope (03/05/2021):_ 2D simulations, with 2 fluids.
 
 
 ## Initial Condition ##
