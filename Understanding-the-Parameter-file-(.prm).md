@@ -119,6 +119,8 @@ end
 ## Physical Properties ##
 In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the CFD solver, the only physical property defined is the kinematic viscosity [(ref)](https://www.engineeringtoolbox.com/dynamic-absolute-kinematic-viscosity-d_412.html).
 
+### Monophasic simulations ###
+
 <pre><code>subsection physical properties
   # Kinematic viscosity
   set kinematic viscosity = 1
@@ -145,18 +147,48 @@ end
 
 * The `tracer diffusivity` parameter is the diffusivity coefficient of the tracer in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
 
+### Multiphasic simulations ###
+NB: Requires to define `set free surface = true` in [Multiphysics](#multiphysics) subsection.
+
+For multiphasic simulations, the properties are defined for each fluid. Default values are:
+<pre><code>subsection physical properties
+set number of fluids		= 2
+    subsection fluid 0
+       set density 		= 1
+       set kinematic viscosity 	= 1
+       set specific heat 	= 1
+       set thermal conductivity = 1
+       set tracer diffusivity   = 0
+    end
+    subsection fluid 1
+       set density 		= 1
+       set kinematic viscosity 	= 1
+       set specific heat 	= 1
+       set thermal conductivity = 1
+       set tracer diffusivity   = 0
+    end
+end
+</code></pre>
+
+* `number of fluids = 2` is required for a free surface simulations, otherwise an error will be thrown in the terminal.
+* `subsection fluid 0` indicates the properties of fluid where the phase indicator = 0 (Volume of Fluid method), as defined when initializing the free surface (see [Initial Condition](#initial-condition)), and correspondingly `fluid 1` is located where phase indicator = 1.
+
 ## Multiphysics ##
 This subsection defines the multiphysics interface of Lethe and enables the solution of Auxiliary Physics in addition to traditional fluid dynamics simulations.
 
 <pre><code>subsection multiphysics
   set heat transfer = false
   set tracer = false
+  set free surface = false
 end
 </code></pre>
 
 * The `heat transfer` parameter adds the heat transfer auxiliary physics. This is an advection-diffusion equation with viscous dissipation.
 
 * The `tracer` parameter adds a passive tracer auxiliary physics. This is an advection-diffusion equation.
+
+* The `free-surface` parameter enable defining a multiphasic simulation, with 2 fluids separated by a free surface. Volume-of-Fluid method is used, with the phase parameter following an advection equation. See [Initial Condition](#initial-condition) for the free surface initial definition and [Physical Properties](#physical-properties) for the property definition of both fluids. 
+_Current scope (03/05/2021):_ 2D simulations, with 2 fluids.
 
 
 ## Initial Condition ##
@@ -172,6 +204,10 @@ It is often necessary to set-up complex initial condition when simulating transi
   subsection uvwp
     set Function expression = 0; 0; 0; 0 
   end
+
+  subsection free surface
+    set Function expression = if (x<0.5 & y<1, 1, 0)
+  end
 end
 </code></pre>
 
@@ -179,7 +215,12 @@ end
 
 * The `viscosity` parameter controls the viscosity that is  used to solver the Navier-Stokes equations when the viscous initial condition is chosen.
 
-* The `uvwp` section allows the use to select a function to set a nodal or L2 projection initial condition.
+* The `subsection uvwp` allows the use to select a function (velocity-pressure) to set a nodal or L2 projection initial condition.
+
+* The `subsection free surface` defines the areas where both fluids lay at the initial state (see section [Multiphysics](#multiphysics)).
+  * `Function expression` is used with a condition: `if (condition, value if true, value if false)`
+  * in the above example, `if (x<0.5 & y<1, 1, 0)` means that `fluid 1` fills initially the surface where `x<0.5` and `y<1`, the rest being filled with `fluid 0`.
+  * equation in the Cartesian coordinate system can be used for more complex free surface initial geometry. Example for a circle with its center being the center of the mesh: `if ( (x^2+y^2)<=(r)^2 ,1,0)`
 
 ## Mesh ##
 This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = gmsh.
@@ -387,17 +428,20 @@ end
 </code></pre>
 
 ## Analytical Solution ##
-If the problem being simulated has a known analytical solution, it can be added in this section by first setting the set enable = true. This allows for calculation of the error in the simulation by comparing the analytical solution with the simulated results.
+If the problem being simulated has a known analytical solution, it can be added in this section by first setting the `set enable = true`. This allows for calculation of the error in the simulation by comparing the analytical solution with the simulated results.
 
 <pre><code>subsection analytical solution
   set enable                 = true
-    subsection uvw
+    subsection uvwp
             set Function constants = eta=0.25, ri=0.25
             set Function expression = eta*x; ri*y ; 0
     end
 end
 </code></pre>
 
+* `subsection uvwp` allows to define the expected expression for the velocity field (`u` in x-direction, `v` in y-direction and `w` in z-direction) and the pressure field `p`.
+  * `Function constants` can be defined and use for a more readable `Function expression`
+  * NB: `Function expression` requires three entry for 2d-simulations (uvp-solution) and four for 3d-simulations (uvwp-solution)
 
 ## Timer ##
 
