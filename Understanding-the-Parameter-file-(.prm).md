@@ -120,6 +120,7 @@ end
 In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the CFD solver, the only physical property defined is the kinematic viscosity [(ref)](https://www.engineeringtoolbox.com/dynamic-absolute-kinematic-viscosity-d_412.html).
 
 ### Monophasic simulations ###
+NB: Default behavior.
 
 <pre><code>subsection physical properties
   # Kinematic viscosity
