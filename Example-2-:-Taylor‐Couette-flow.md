@@ -13,13 +13,13 @@ Since the analytical solution of this problem is available, we add an analytical
 #---------------------------------------------------
 subsection analytical solution
   set enable                 = true
-    subsection uvw
+    subsection uvwp
             set Function constants = eta=0.25, ri=0.25, A=-0.06666666666666667, B=0.06666666666666666667
             set Function expression = -sin(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)); cos(atan2(y,x))*(-(eta*eta) / (1-eta*eta)* sqrt(x*x+y*y)+ ri*ri/(1-eta*eta)/sqrt(x*x+y*y)) ; A*A*(x^2+y^2)/2 + 2 *A*B *ln(sqrt(x^2+y^2)) - 0.5*B*B/(x^2+y^2)
     end
 end
 </pre></code>
-Note that three analytical solutions are set and are separated using semi-colon (";"). The analytical solutions are always set in the following order : `u ; v ; p`.
+Note that three analytical solutions are set and are separated using semi-colon (";"). The analytical solutions are always set in the following order, for 2D simulations : `u ; v ; p`.
 
 In this problem, we use second order elements for velocity and first order elements for pressure (Q2-Q1).
 <pre><code>
