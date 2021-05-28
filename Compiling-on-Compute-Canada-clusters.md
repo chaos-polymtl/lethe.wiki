@@ -21,7 +21,7 @@ Then, we can clone and compile `dealii`. To clone the master branch from `dealii
 
 We can compile `dealii` in the build folder, by defining path to installation folders of `Trilinos` and `P4est`:
 
-           cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOSDIR -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
+           cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOS -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
            make -j<nprocessor> install
 
 Where <nprocessor> is the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
