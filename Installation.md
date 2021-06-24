@@ -3,7 +3,7 @@ Lethe can be installed on Linux either on a dedicated machine or on a virtual ma
 Lethe has been tested on numerous distributions, including Ubuntu 18.04 LTS, Centos 7 and Manjaro.
 
 The installation of Lethe consists in three major steps:
-1. Installation of dealii dependency (mpi, p4est and trilinos)
+1. Installation of dealii dependency (mpi, numdiff, p4est, trilinos and METIS)
 2. Installation of dealii
 3. Installation of lethe
 
@@ -50,6 +50,12 @@ The installation of Trilinos should be done using the installation procedure of 
 
 https://www.dealii.org/current/external-libs/trilinos.html
 
+### METIS
+
+METIS is used for mesh partitioning for parallel computing purposes, specifically in cases with simplex grids. Some parallel simulations are impossible without it. It can be downloaded here or through candi.
+
+http://glaros.dtc.umn.edu/gkhome/metis/metis/download
+
 ## Installation of dealii (Step #2)
 
 * Clone dealii from the official repository (https://github.com/dealii/dealii)
@@ -62,10 +68,10 @@ https://www.dealii.org/current/external-libs/trilinos.html
 
 `$ cd build`
 
-Depending on how you have installed p4est and Trilinos, you may need to specify the installation folder of the two libraries
+Depending on how you have installed p4est, Trilinos and METIS, you may need to specify the installation folder of the three libraries
 
 `$ cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=path/to/your/trilinos/installation  
-    -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=path/to/your/p4est/installation -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation`
+    -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=path/to/your/p4est/installation  -DDEAL_II_WITH_METIS=ON -DMETIS_DIR=path/to/your/metis/installation -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation`
 
 * Compile dealii
 
@@ -80,11 +86,11 @@ Depending on how you have installed p4est and Trilinos, you may need to specify 
 `$ echo "export DEAL_II_DIR=/path/to/dealii/installation" >> ~/.bashrc`
 
 # Candi installation (Steps #1 and #2)
-To install the dependencies (mpi, p4est and trilinos) all together by Candi, the following procedure can be followed:
+To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all together by Candi, the following procedure can be followed:
 
 https://github.com/dealii/candi.git
 
-For instance, clone the candi git directory in `/home/Software`. 
+For instance, clone the candi git directory in `/home/Software`. You can edit candi.cfg to make sure the required dependencies' lines are not commented.
 After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section [Updating Lethe - with candi](https://github.com/lethe-cfd/lethe/wiki/Installation#with-candi)), as well as dependencies (p4est, trilinos, etc.).
 
 After installation, add an environment variable to your `.bashrc`:
