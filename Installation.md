@@ -7,7 +7,7 @@ The installation of Lethe consists in three major steps:
 2. Installation of dealii
 3. Installation of lethe
 
-There are two methods to install the dependencies. They can be either installed manually or through candi. The candi.sh shell script can download, configure, build, and installs all the dependencies along with dealii. This is the easiest way, but more machine time consuming (count up to 6 hours for a first installation, and 3 hours for a dealii update).
+There are two methods to install the dependencies. They can be either installed manually or through candi. The candi.sh shell script can download, configure, build, and install all the dependencies along with dealii. This is the easiest way, but more machine time consuming (count up to 6 hours for a first installation, and 3 hours for a dealii update).
 
 Lethe cannot be installed without p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. Lethe generally supports the lastest release of the dealii library.
 
