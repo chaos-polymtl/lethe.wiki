@@ -27,11 +27,7 @@ To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all togeth
 
 https://github.com/dealii/candi.git
 
-Clone the candi git reposiroty in a folder of your choice  (e.g. `/home/username/Software`). You can edit candi.cfg if you want to alter which dependencies are compiled. This can notably be used to force the installation of the deal.II master version instead of the current stable version by setting the
-<pre><code>
-# If STABLE_BUILD=false, then the development version of deal.II will be
-# installed.
-#STABLE_BUILD=true
+Clone the candi git reposiroty in a folder of your choice  (e.g. `/home/username/Software`). You can edit candi.cfg if you want to alter which dependencies are compiled. This can notably be used to force the installation of the deal.II master version instead of the current stable version by setting the <pre><code>
 STABLE_BUILD=false
 </pre></code>
 
