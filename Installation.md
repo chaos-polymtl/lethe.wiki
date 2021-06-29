@@ -27,14 +27,10 @@ To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all togeth
 
 https://github.com/dealii/candi.git
 
-Clone the candi git reposiroty in a folder of your choice  (e.g. `/home/username/Software`). You can edit candi.cfg if you want to alter which dependencies are compiled. This can notably be used to force the installation of the deal.II master version instead of the current stable version by setting the <pre><code>
-STABLE_BUILD=false
-</pre></code>
+Clone the candi git reposiroty in a folder of your choice  (e.g. `/home/username/Software`). You can edit candi.cfg if you want to alter which dependencies are compiled. This can notably be used to force the installation of the deal.II master version instead of the current stable version by setting the `STABLE_BUILD=false`
 
 From the candi folder, the installation of candi can be launched using:
-<pre><code>
-./candi.sh -j $num_proc --prefix=$path
-</pre></code>
+`./candi.sh -j $num_proc --prefix=$path`
 where `$num_proc` is the number of threads you want to use to compile deal.II and `$path$` the installation prefix that is desired (e.g. `/home/username/Software/`). For a computer with 8Gb of RAM, 1 thread should be used. For 16 Gb, 4 threads is reasonable. For 32 Gb, 8 threads and for 64 Gb 16 threads or more can be used.
 
 
