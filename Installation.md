@@ -12,8 +12,8 @@ There are two methods to install the dependencies. They can be either installed 
 
 Lethe cannot be installed if deal.II has not been configured with p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. 
 
-1. [Installing Deal.II through Candi (Steps #1 and #2)](#candi-installation-steps-1-and-2)
-2. [Installing Deal.II manually](#manual-installation)
+1. [Installing deal.II through Candi (Steps #1 and #2)](#installing-deal.II-using-candi)
+2. [Installing deal.II manually](#manual-installation)
    1. [dependencies (Step #1)](#installation-of-dealii-dependencies-step-1)
    2. [dealii (Step #2)](#installation-of-dealii-step-2)
 3. [Lethe (Step #3)](#installation-of-lethe-step-3)
@@ -22,7 +22,7 @@ Lethe cannot be installed if deal.II has not been configured with p4est and Tril
    1. [Through the git repository](#through-the-git-repository)
    2. [With candi](#with-candi)
 
-# Installing Deal.II using Candi (Steps #1 and #2)
+# Installing deal.II using Candi (Steps #1 and #2)
 To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all together by Candi, the following procedure can be followed:
 
 https://github.com/dealii/candi.git
