@@ -1,7 +1,7 @@
 
 Lethe can be installed on Linux, Mac OS and under the Windows Subsystem for Linux (WSL).
 Lethe has been tested on numerous distributions, including Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, Centos 7 and Manjaro.
-Lethe requires a modern version of the deal.II library. At the time of this writing, deal.II 9.3 and deal.II 10.0pre (the master branch version) are supported. The compatibility with these two branches is ensured by Continuous Integration (CI) using Github Actions.
+Lethe requires a modern version of the deal.II library. At the time of this writing, deal.II 9.3 and deal.II 10.0pre (the master branch version) are supported. The compatibility with these two branches is ensured by Continuous Integration (CI) using Github Actions. A [dealii fork](https://github.com/lethe-cfd/dealii) is maintained by the Lethe organization. This fork does not include any modification to the library, but is the latest deal.II version against which Lethe was tested. This is th
 
 The installation of Lethe consists in three major steps:
 1. Installation of dealii dependency (mpi, numdiff, p4est, trilinos and METIS)
@@ -23,11 +23,11 @@ Lethe cannot be installed if deal.II has not been configured with p4est and Tril
    2. [With candi](#with-candi)
 
 # Installing deal.II using Candi
-To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all together by Candi, the following procedure can be followed:
+To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all together by Candi, the procedure on the candi repository can be followed:
 
 https://github.com/dealii/candi.git
 
-For instance, clone the candi git directory in `/home/Software`. You can edit candi.cfg to make sure the required dependencies' lines are not commented.
+For example, clone the candi git directory in a folder of your choice `/home/Software`. You can edit candi.cfg to make sure the required dependencies' lines are not commented.
 After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section [Updating Lethe - with candi](https://github.com/lethe-cfd/lethe/wiki/Installation#with-candi)), as well as dependencies (p4est, trilinos, etc.).
 
 After installation, add an environment variable to your `.bashrc`:
@@ -127,9 +127,6 @@ The validity of your installation can be tested by running Lethe test suite. Wit
 
 
 # Updating dealii
-
-## Through the git repository
-The dealii version supported by Lethe is updated and tested every week, see the repository here: [dealii fork](https://github.com/lethe-cfd/dealii)
 
 ## With candi
 Tested on Linux Ubuntu 18.04.5 LTS
