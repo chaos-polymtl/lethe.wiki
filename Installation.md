@@ -126,7 +126,10 @@ The validity of your installation can be tested by running Lethe test suite. Wit
 `ctest -j<numprocs>`
 
 
-# Updating dealii
+# Updating deal.II
+
+## Through the git repository
+The dealii version supported by Lethe is updated and tested every week, see the repository here: [dealii fork](https://github.com/lethe-cfd/dealii). If Lethe was installed with this forked version of deal.II, updating your deal.II installation is as simple as pulling the repository and recompiling the deal.ii library.
 
 ## With candi
 Tested on Linux Ubuntu 18.04.5 LTS
