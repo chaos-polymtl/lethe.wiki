@@ -31,9 +31,14 @@ Clone the candi git reposiroty in a folder of your choice  (e.g. `/home/username
 STABLE_BUILD=false
 </pre></code>
 
-From the candi 
+From the candi folder, the installation of candi can be launched using:
+<pre><code>
+./candi.sh -j $num_proc --prefix=$path
+</pre></code>
+where `$num_proc` is the number of threads you want to use to compile deal.II and `$path$` the installation prefix that is desired (e.g. `/home/username/Software/`). For a computer with 8Gb of RAM, 1 thread should be used. For 16 Gb, 4 threads is reasonable. For 32 Gb, 8 threads and for 64 Gb 16 threads or more can be used.
 
-After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section [Updating Lethe - with candi](https://github.com/lethe-cfd/lethe/wiki/Installation#with-candi)), as well as dependencies (p4est, trilinos, etc.).
+
+After installation, you should have a `deal.ii-candi` folder the installation prefix directory, with the dealii folder of the desired version (see section [Updating Lethe - with candi](https://github.com/lethe-cfd/lethe/wiki/Installation#with-candi)), as well as the required dependencies (p4est, trilinos, etc.).
 
 After installation, add an environment variable to your `.bashrc`:
 `$ echo "export DEAL_II_DIR=/home/<usr>/deal.ii-candi/deal.II-<version>" >> ~/.bashrc`
@@ -53,7 +58,6 @@ MPI, for Message Passing Interface, is required for the installation of all comp
 numdiff is used within the automatic testing procedure of Lethe to compare files obtained through floating point arithmetic. Without numdiff, Lethe automatic tests may fail when they should not. Numdiff can be installed directly from your package manager.
 
 `sudo apt-get install numdiff`
-
 
 ### P4est
 
@@ -75,11 +79,11 @@ http://glaros.dtc.umn.edu/gkhome/metis/metis/download
 
 ## Installation of dealii (Step #2)
 
-* Clone dealii from the official repository (https://github.com/dealii/dealii)
+* Clone deal.II from the official repository (https://github.com/dealii/dealii)
 
 `$ git clone https://github.com/dealii/dealii `
 
-* Configure dealii in a build folder at the same level as the source code
+* Configure deal.II in a build folder at the same level as the source code
 
 `$ mkdir build`
 
@@ -101,7 +105,6 @@ Depending on how you have installed p4est, Trilinos and METIS, you may need to s
 * It is generally recommended to add variable to your bashrc so it is always loaded:
 
 `$ echo "export DEAL_II_DIR=/path/to/dealii/installation" >> ~/.bashrc`
-
 
 
 # Installation of lethe (Step #3)
@@ -134,7 +137,7 @@ The validity of your installation can be tested by running Lethe test suite. Wit
 # Updating deal.II
 
 ## Through the git repository
-The dealii version supported by Lethe is updated and tested every week, see the repository here: [dealii fork](https://github.com/lethe-cfd/dealii). If Lethe was installed with this forked version of deal.II, updating your deal.II installation is as simple as pulling the repository and recompiling the deal.ii library.
+The deal.II version supported by Lethe is updated and tested every week, see the repository here: [dealii fork](https://github.com/lethe-cfd/dealii). If Lethe was installed with this forked version of deal.II, updating your deal.II installation is as simple as pulling the repository and recompiling the deal.ii library. If your deal.II was installed manually using the deal.II master repository, the same process can be used.
 
 ## With candi
 Tested on Linux Ubuntu 18.04.5 LTS
