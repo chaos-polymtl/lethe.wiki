@@ -27,7 +27,16 @@ To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all togeth
 
 https://github.com/dealii/candi.git
 
-For example, clone the candi git directory in a folder of your choice `/home/Software`. You can edit candi.cfg to make sure the required dependencies' lines are not commented.
+Clone the candi git reposiroty in a folder of your choice  (e.g. `/home/username/Software`). You can edit candi.cfg if you want to alter which dependencies are compiled. This can notably be used to force the installation of the deal.II master version instead of the current stable version by setting the
+<pre><code>
+# If STABLE_BUILD=false, then the development version of deal.II will be
+# installed.
+#STABLE_BUILD=true
+STABLE_BUILD=false
+</pre></code>
+
+From the candi 
+
 After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section [Updating Lethe - with candi](https://github.com/lethe-cfd/lethe/wiki/Installation#with-candi)), as well as dependencies (p4est, trilinos, etc.).
 
 After installation, add an environment variable to your `.bashrc`:
