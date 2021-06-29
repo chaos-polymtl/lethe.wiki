@@ -22,7 +22,18 @@ Lethe cannot be installed if deal.II has not been configured with p4est and Tril
    1. [Through the git repository](#through-the-git-repository)
    2. [With candi](#with-candi)
 
-# Manual installation
+# Installing Deal.II using Candi (Steps #1 and #2)
+To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all together by Candi, the following procedure can be followed:
+
+https://github.com/dealii/candi.git
+
+For instance, clone the candi git directory in `/home/Software`. You can edit candi.cfg to make sure the required dependencies' lines are not commented.
+After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section [Updating Lethe - with candi](https://github.com/lethe-cfd/lethe/wiki/Installation#with-candi)), as well as dependencies (p4est, trilinos, etc.).
+
+After installation, add an environment variable to your `.bashrc`:
+`$ echo "export DEAL_II_DIR=/home/<usr>/deal.ii-candi/deal.II-<version>" >> ~/.bashrc`
+
+# Installing Deal.II manually
 
 ## Installation of dealii dependencies (Step #1)
 
@@ -86,16 +97,7 @@ Depending on how you have installed p4est, Trilinos and METIS, you may need to s
 
 `$ echo "export DEAL_II_DIR=/path/to/dealii/installation" >> ~/.bashrc`
 
-# Candi installation (Steps #1 and #2)
-To install the dependencies (mpi, numdiff, p4est, trilinos and METIS) all together by Candi, the following procedure can be followed:
 
-https://github.com/dealii/candi.git
-
-For instance, clone the candi git directory in `/home/Software`. You can edit candi.cfg to make sure the required dependencies' lines are not commented.
-After installation, you should have a `deal.ii-candi` folder in your home directory, with the dealii folder of the desired version (see section [Updating Lethe - with candi](https://github.com/lethe-cfd/lethe/wiki/Installation#with-candi)), as well as dependencies (p4est, trilinos, etc.).
-
-After installation, add an environment variable to your `.bashrc`:
-`$ echo "export DEAL_II_DIR=/home/<usr>/deal.ii-candi/deal.II-<version>" >> ~/.bashrc`
 
 # Installation of lethe (Step #3)
 
