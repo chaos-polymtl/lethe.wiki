@@ -1,15 +1,16 @@
 
-Lethe can be installed on Linux either on a dedicated machine or on a virtual machine.
-Lethe has been tested on numerous distributions, including Ubuntu 18.04 LTS, Centos 7 and Manjaro.
+Lethe can be installed on Linux, Mac OS and under the Windows Subsystem for Linux (WSL).
+Lethe has been tested on numerous distributions, including Ubuntu 18.04 LTS, Ubuntu 20.04 LTS, Centos 7 and Manjaro.
+Lethe requires a modern version of the deal.II library. At the time of this writing, deal.II 9.3 and deal.II 10.0pre (the master branch version) are supported. The compatibility with these two branches is ensured by Continuous Integration (CI) using Github Actions.
 
 The installation of Lethe consists in three major steps:
 1. Installation of dealii dependency (mpi, numdiff, p4est, trilinos and METIS)
-2. Installation of dealii
+2. Installation of the dealii library
 3. Installation of lethe
 
-There are two methods to install the dependencies. They can be either installed manually or through candi. The candi.sh shell script can download, configure, build, and install all the dependencies along with dealii. This is the easiest way, but more machine time consuming (count up to 6 hours for a first installation, and 3 hours for a dealii update).
+There are two methods to install the dependencies. They can be either installed manually or through candi. The candi.sh shell script can download, configure, build, and install all the dependencies along with dealii. This is the easiest way, since it requires much less manual intervention. It is more machine time consuming since all common dependencies of deal.II will be installed (count up to 6 hours for a first installation, and 3 hours for a dealii update). This is the recommended way to install the dependencies.
 
-Lethe cannot be installed without p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. Lethe generally supports the lastest release of the dealii library.
+Lethe cannot be installed if deal.II has not been configured with p4est and Trilinos. Although Lethe can be run in serial and distributed (parallel) mode, it uses p4est and Trilinos for mesh decomposition and linear solvers respectively. 
 
 1. [Manual](#manual-installation)
    1. [dependencies (Step #1)](#installation-of-dealii-dependencies-step-1)
