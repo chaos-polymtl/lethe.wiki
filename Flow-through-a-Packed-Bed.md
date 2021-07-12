@@ -1,0 +1,1 @@
+This example simulates air flow through a packing of particles. First, we use Lethe-DEM to fill the bed with particles. We use a stopper (floating wall) at a certain location in the packed bed in order to pack the particles. Then, we use GLS_VANS solver within Lethe to simulate air flow through the packed bed.
