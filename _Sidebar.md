@@ -50,7 +50,8 @@
 
 [Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-9-:-Rotating-Drum) 
 
-[Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)     
+[Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)    
+## Radioactive Particle Tracking (RPT)
 
 # Developer tools
 
