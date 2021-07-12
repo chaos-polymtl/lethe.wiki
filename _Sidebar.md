@@ -13,7 +13,7 @@
 [General/FEM parameters](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-file-(.prm))
 
 [DEM parameters](https://github.com/lethe-cfd/lethe/wiki/Discrete-Element-Method-in-Lethe)
-[RPT parameters]
+
 
 # Tutorials
 
