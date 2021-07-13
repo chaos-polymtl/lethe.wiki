@@ -127,7 +127,7 @@ The simulation can be run either on a single processor:
 <pre><code>
 ../build/applications/dem_3d/dem_3d packing_in_cylinder.prm 
 </pre></code>
- or in parallel:
+ or in parallel (where 8 represent the number of processors):
 <pre><code>
 mpirun -np 8 ../build/applications/dem_3d/dem_3d packing_in_cylinder.prm
 </pre></code>
