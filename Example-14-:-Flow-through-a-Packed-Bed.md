@@ -125,11 +125,11 @@ end
 </pre></code>
 The simulation can be run either on a single processor:
 <pre><code>
-../build/applications/dem_3d/dem_3d packing_in_cylinder.prm 
+path_to_dem_application/dem_3d packing_in_cylinder.prm 
 </pre></code>
  or in parallel (where 8 represent the number of processors):
 <pre><code>
-mpirun -np 8 ../build/applications/dem_3d/dem_3d packing_in_cylinder.prm
+mpirun -np 8 path_to_dem_application/dem_3d packing_in_cylinder.prm
 </pre></code>
 The resulting packed bed is shown below.
 
@@ -199,3 +199,10 @@ subsection linear solver
   set max krylov vectors                     = 200
 end
 </pre></code>
+The simulation is run using the gls_vans_3d application as per the following command:
+<pre><code>
+path_to_vans_application/gls_vans_3d parameter_file.prm 
+</pre></code>
+The results are shown in the plots below. We visualise the velocity of the fluid, the void fraction calculated using the particles' locations, and the pressure drop resulting from the particle-fluid interactions (drag). The plots to the right show the local distribution of the quantities at the center-line of the cylinder.
+[[images/packed_bed_vel.png]].
+[[images/packed_bed_p.png]].
