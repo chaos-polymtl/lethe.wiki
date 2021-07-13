@@ -132,4 +132,5 @@ The simulation can be run either on a single processor:
 mpirun -np 8 ../build/applications/dem_3d/dem_3d packing_in_cylinder.prm
 </pre></code>
 The resulting packed bed is shown below.
+
 [[images/packed_bed.png]]
