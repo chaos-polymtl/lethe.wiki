@@ -134,3 +134,40 @@ mpirun -np 8 ../build/applications/dem_3d/dem_3d packing_in_cylinder.prm
 The resulting packed bed is shown below.
 
 [[images/packed_bed.png]]
+
+## CFD Simulation
+The CFD simulation is to be carried out using the packed bed simulated in the previous step. We will discuss the different parameter file sections. The mesh section is identical to that of the DEM so it will not be shown here. The simulation was run for 0.5 s with a time step of  0.002 s. The time scheme chosen for the simulation is first order backward difference method (BDF1). The simulation control section is shown:
+<pre><code>
+# --------------------------------------------------
+# Simulation and IO Control
+#---------------------------------------------------
+subsection simulation control
+  set method                  = bdf1
+  set number mesh adapt       = 0
+  set output name              = result_
+  set output frequency	  	= 1
+  set startup time scaling         = 0.6
+  set time end                     = 0.5
+  set time step                    = 0.002
+  set subdivision             = 1 
+  set log precision     = 10 
+  set output path                  	 = ./output/
+end
+</pre></code>
+The physical properties subsection allows us to determine the density and viscosity of the fluid. We choose a density of 1 and viscosity of 0.00001 as to simulate the flow of air. For the initial conditions, we choose zero initial conditions for the velocity. For the boundary conditions, we choose a slip boundary condition on the walls of the cylinder (ID = 0) and an inlet velocity of 0.2 m/s at the lower face of the cylinder (ID = 1). 
+The additional section that defines the VANS solver is the void fraction subsection. Since we are calculating the void fraction using the packed bed of the DEM simulation, we set the mode to "dem". For this, we need to read the dem files which we already wrote using check-pointing. We therefore set the read dem to "true" and specify the prefix of the dem files to be read. We also enable grad_div stabilisation in order to improve local mass conservation. In order to ensure that our void fraction project is bounded, we choose an upper bound limit of 1. We decide not to lower bound the void fraction and thus attributed a value of 0 to the L2 lower bound parameter. We now choose a smoothing factor for the void fraction as to reduce discontinuity which can lead to oscillations in the velocity. The factor we choose is around the square of twice the particle's diameter. Finally, we determine the drag model to be used for the calculation of particle-fluid forces. Currently, Difelice model and Rong model are supported.
+<pre><code>
+#---------------------------------------------------
+# Void Fraction
+#---------------------------------------------------
+subsection void fraction
+   set mode = dem
+   set read dem = true
+   set dem file name = dem
+   set grad div = true
+   set l2 lower bound = 0
+   set l2 upper bound = 1
+   set l2 smoothing factor = 0.000005
+   set drag model = difelice
+end
+</pre></code>
