@@ -123,3 +123,11 @@ subsection floating walls
    	end
 end
 </pre></code>
+The simulation can be run either on a single processor:
+<pre><code>
+../build/applications/dem_3d/dem_3d packing_in_cylinder.prm 
+</pre></code>
+ or in parallel:
+<pre><code>
+mpirun -np 8 ../build/applications/dem_3d/dem_3d packing_in_cylinder.prm
+</pre></code>
