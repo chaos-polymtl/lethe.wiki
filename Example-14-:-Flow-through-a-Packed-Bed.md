@@ -38,7 +38,7 @@ subsection restart
 	set filename      				 = dem
 end
 </pre></code>
-The section on model parameters is explained in the [Silo example](https://https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo). We show the chosen parameters for this section:
+The section on model parameters is explained in the [Silo example](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo). We show the chosen parameters for this section:
 <pre><code>
 # --------------------------------------------------
 # Model parameters
