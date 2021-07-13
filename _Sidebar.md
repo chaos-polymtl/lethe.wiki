@@ -33,7 +33,9 @@
 
 [Periodic Hills](https://github.com/lethe-cfd/lethe/wiki/Example-7-:-Periodic-Hills)  
 
-[Taylor‐Couette flow using Nitsche IB](https://github.com/lethe-cfd/lethe/wiki/Taylor-Couette-flow-using-Nitsche-IB)      
+[Taylor‐Couette flow using Nitsche IB](https://github.com/lethe-cfd/lethe/wiki/Taylor-Couette-flow-using-Nitsche-IB) 
+
+[Flow through a Packed Bed](https://github.com/lethe-cfd/lethe/wiki/Example-14-:-Flow-through-a-Packed-Bed)     
 
 ## Heat transfer
 
