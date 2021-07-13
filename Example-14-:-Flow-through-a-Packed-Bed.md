@@ -13,7 +13,7 @@ subsection mesh
     set initial refinement   				= 1
 end
 </pre></code>
-A simulation time of 0.6 s was chosen with a time step of 1e-5. We store the output files generated in the folder output_dem:
+A simulation time of 0.6 s was chosen with a time step of 1e-5. It it important to choose a long enough time as to allow all particles to come to rest. We store the output files generated in the folder output_dem:
 <pre><code>
 # --------------------------------------------------
 # Simulation and IO Control
@@ -131,3 +131,5 @@ The simulation can be run either on a single processor:
 <pre><code>
 mpirun -np 8 ../build/applications/dem_3d/dem_3d packing_in_cylinder.prm
 </pre></code>
+The resulting packed bed is shown below.
+[[images/packed_bed.png]]
