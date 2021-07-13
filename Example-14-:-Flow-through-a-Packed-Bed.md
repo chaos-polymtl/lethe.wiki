@@ -1,7 +1,7 @@
 This example simulates air flow through a packing of particles. First, we use Lethe-DEM to fill the bed with particles. Then, we use GLS_VANS solver within Lethe to simulate air flow through the packed bed.
 
 ## DEM Simulation
-In this example, we are simulation a cylindrical packed bed that has a half length of 0.1 m, and a radius of 0.01 m. We use the GridGenerator::subdivided_cylinder function of Deal.II in order to generate the mesh. The cylinder is divided 16 times in the x direction. The following portion of the DEM parameter file shows the function called:
+We first introduce the different sections of the parameter file (packing_in_cylinder.prm) needed to run this simulation. In this example, we are simulation a cylindrical packed bed that has a half length of 0.1 m, and a radius of 0.01 m. We use the GridGenerator::subdivided_cylinder function of Deal.II in order to generate the mesh. The cylinder is divided 16 times in the x direction. The following portion of the DEM parameter file shows the function called:
 <pre><code>
 #---------------------------------------------------
 # Mesh
