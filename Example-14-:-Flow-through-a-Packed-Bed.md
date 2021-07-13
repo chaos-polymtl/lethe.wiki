@@ -171,3 +171,31 @@ subsection void fraction
    set drag model = difelice
 end
 </pre></code>
+Finally, the linear and non-linear solver controls are defined.
+<pre><code>
+# --------------------------------------------------
+# Non-Linear Solver Control
+#---------------------------------------------------
+subsection non-linear solver
+  set tolerance               = 1e-9
+  set max iterations          = 10
+  set verbosity               = verbose
+end
+</pre></code>
+
+<pre><code>
+# --------------------------------------------------
+# Linear Solver Control
+#---------------------------------------------------
+subsection linear solver
+  set method                                 = gmres
+  set max iters                              = 5000
+  set relative residual                      = 1e-3
+  set minimum residual                       = 1e-11
+  set ilu preconditioner fill                = 1
+  set ilu preconditioner absolute tolerance  = 1e-14
+  set ilu preconditioner relative tolerance  = 1.00
+  set verbosity                              = verbose
+  set max krylov vectors                     = 200
+end
+</pre></code>
