@@ -33,9 +33,7 @@
 
 [Periodic Hills](https://github.com/lethe-cfd/lethe/wiki/Example-7-:-Periodic-Hills)  
 
-[Taylor‐Couette flow using Nitsche IB](https://github.com/lethe-cfd/lethe/wiki/Taylor-Couette-flow-using-Nitsche-IB) 
-
-[Flow through a Packed Bed](https://github.com/lethe-cfd/lethe/wiki/Example-14-:-Flow-through-a-Packed-Bed)     
+[Taylor‐Couette flow using Nitsche IB](https://github.com/lethe-cfd/lethe/wiki/Taylor-Couette-flow-using-Nitsche-IB)      
 
 ## Heat transfer
 
@@ -55,6 +53,9 @@
 
 [Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)    
 ## Radioactive Particle Tracking (RPT)
+
+## CFD-DEM
+[Flow through a Packed Bed](https://github.com/lethe-cfd/lethe/wiki/Example-14-:-Flow-through-a-Packed-Bed)
 
 # Developer tools
 
