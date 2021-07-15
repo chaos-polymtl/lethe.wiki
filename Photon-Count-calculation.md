@@ -39,6 +39,6 @@ end
 ## Results
 The plots below visualize the received photon counts by the detector from different positions inside the cylinder. The algorithm of RPT works based on a precise phenomenological model which relates the spatial coordinate of the radioactive particle and the number of photon counts received by the detector. The following plots are the top view (x-y plane) and front view (x-z plane) of the vessel. As it is shown, if the particle is placed in an area closer to the detector, the detector senses a higher amount of gamma-rays intensity compared to the areas further from the detector’s face.
 
-<img src="./images/rpt5.png" width="400">
+<img src="./images/rpt5.png" width="550">
 
-<img src="./images/rpt4.png" width="400">
+<img src="./images/rpt4.png" width="550">
