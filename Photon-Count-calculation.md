@@ -1,6 +1,6 @@
 In this example, photon counts calculation for a single radioactive particle that emits gamma-ray has been performed. We perform the calculations for a set of given positions inside a cylindrical tank using a Monte-Carlo technique. The Monte-Carlo calculation generates the estimated counts with respect to a detector for each particle’s position inside the vessel. The geometry of the vessel and the detector is illustrated below:
 
-<img src="./images/RPT/3.png" width="800">
+<img src="./images/RPT/3.png" width="1000">
 
 ## Geometry and mesh
 
