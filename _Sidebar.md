@@ -54,7 +54,9 @@
 
 [Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-9-:-Rotating-Drum) 
 
-[Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)    
+[Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)
+
+[Triangulation motion of a cube with particles](https://github.com/lethe-cfd/lethe/wiki/Example-15-:-Triangulation-motion-of-a-cube-with-particles)    
 ## Radioactive Particle Tracking (RPT)
 
 [Photon Count Calculation in a cylindrical vessel](https://github.com/lethe-cfd/lethe/wiki/Photon-count-calculation)
