@@ -18,17 +18,24 @@ This subsection contains the general information for photon count calculation wh
     set export counts                    = true
     set monte carlo iteration            = 1000000
     set random number seed               = auto
-    set reactor radius       			 = 0.1
-    set peak-to-total ratio  			 = 0.4
-    set sampling time        			 = 1
+    set reactor radius       	         = 0.1
+    set peak-to-total ratio  	         = 0.4
+    set sampling time        	         = 1
 end
 </code></pre>
 
-## Timer
-This subsection deals with simulation timing information. If it is set to _end_, the simulation timing information will be printed at the end of simulation.
+## Parameter tuning
+This subsection contains information regarding the photon count calculation which has also been used in the detector’s parameter tunning process.  Setting “tuning” to false allows Lethe-RPT to calculates the photon counts at each particle position with respect to the detector. In order to tune the detector’s parameter this option musted be set to true.
+“Gamma-rays emitted” indicates the number gamma-rays emitted by each disintegration. RPT technique works based on the attenuation of the light which travels from the tracer particle to the detector through the reactor. Therefore, the attenuation coefficient of the detector’s crystal and that of the materials inside the reactor must be specified. These parameters respectively are defined as “attenuation coefficient detector” and “attenuation coefficient reactor”. The “dead time” specifies detector dead time parameter and “activity” declares the radioactive source activity.
 
-<pre><code>subsection timer
-  set type    					         = end
+<pre><code>subsection Parameter tuning
+ subsection parameter tuning
+    set tuning                           = false	
+    set dead time       		 = 1e-5
+    set activity  			 = 2e6
+    set gamma-rays emitted        	 = 2
+    set attenuation coefficient reactor  = 10
+    set attenuation coefficient detector = 21.477
 end
 </code></pre>
 
