@@ -155,7 +155,7 @@ subsection simulation control
 end
 </pre></code>
 The physical properties subsection allows us to determine the density and viscosity of the fluid. We choose a density of 1 and viscosity of 0.00001 as to simulate the flow of air. For the initial conditions, we choose zero initial conditions for the velocity. For the boundary conditions, we choose a slip boundary condition on the walls of the cylinder (ID = 0) and an inlet velocity of 0.2 m/s at the lower face of the cylinder (ID = 1). 
-The additional section that defines the VANS solver is the void fraction subsection. Since we are calculating the void fraction using the packed bed of the DEM simulation, we set the mode to "dem". For this, we need to read the dem files which we already wrote using check-pointing. We therefore set the read dem to "true" and specify the prefix of the dem files to be read. We also enable grad_div stabilisation in order to improve local mass conservation. In order to ensure that our void fraction project is bounded, we choose an upper bound limit of 1. We decide not to lower bound the void fraction and thus attributed a value of 0 to the L2 lower bound parameter. We now choose a smoothing factor for the void fraction as to reduce discontinuity which can lead to oscillations in the velocity. The factor we choose is around the square of twice the particle's diameter. Finally, we determine the drag model to be used for the calculation of particle-fluid forces. Currently, Difelice model and Rong model are supported.
+The additional sections that define the VANS solver are the void fraction subsection and the CFD-DEM subsection. Since we are calculating the void fraction using the packed bed of the DEM simulation, we set the mode to "dem". For this, we need to read the dem files which we already wrote using check-pointing. We therefore set the read dem to "true" and specify the prefix of the dem files to be read. In order to ensure that our void fraction project is bounded, we choose an upper bound limit of 1. We decide not to lower bound the void fraction and thus attributed a value of 0 to the L2 lower bound parameter. We now choose a smoothing factor for the void fraction as to reduce discontinuity which can lead to oscillations in the velocity. The factor we choose is around the square of twice the particle's diameter. We also enable grad_div stabilisation in order to improve local mass conservation.  Finally, we determine the drag model to be used for the calculation of particle-fluid forces. Currently, Difelice model and Rong model are supported.
 <pre><code>
 #---------------------------------------------------
 # Void Fraction
@@ -164,10 +164,20 @@ subsection void fraction
    set mode = dem
    set read dem = true
    set dem file name = dem
-   set grad div = true
-   set l2 lower bound = 0
-   set l2 upper bound = 1
    set l2 smoothing factor = 0.000005
+   set l2 lower bound = 0.15
+   set l2 upper bound = 1
+end
+</pre></code>
+<pre><code>
+#---------------------------------------------------
+# CFD-DEM
+#---------------------------------------------------
+subsection cfd-dem
+   set shock capturing = false
+   set reference velocity = 0.5
+   set grad div = true
+   set full stress tensor = false
    set drag model = difelice
 end
 </pre></code>
