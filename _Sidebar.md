@@ -14,6 +14,8 @@
 
 [DEM parameters](https://github.com/lethe-cfd/lethe/wiki/Discrete-Element-Method-in-Lethe)
 
+[RPT parameters]
+
 
 # Tutorials
 
