@@ -57,6 +57,8 @@
 [Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)    
 ## Radioactive Particle Tracking (RPT)
 
+[Photon count calculation in a cylindrical vessel](https://github.com/lethe-cfd/lethe/wiki/Photon-count-calculation)
+
 ## CFD-DEM
 [Flow through a Packed Bed](https://github.com/lethe-cfd/lethe/wiki/Example-14-:-Flow-through-a-Packed-Bed)
 
