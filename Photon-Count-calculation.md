@@ -41,4 +41,4 @@ The plots below visualize the received photon counts by the detector from differ
 
 <img src="./images/rpt5.png" width="550">
 
-<img src="./images/rpt4.png" width="560">
+<img src="./images/rpt4.png" width="559">
