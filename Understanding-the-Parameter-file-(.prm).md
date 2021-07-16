@@ -364,6 +364,8 @@ end
   * `temperature` (Dirichlet BC), to impose a given temperature `value` at the boundary 
   * `convection` (Robin BC) for cooling/heating, depending on the environment temperature at the boundary `Tinf`, with a given heat transfer coefficient `h`
 
+* NB : by default, the boundary condition type is `temperature` with `value = 0`
+
 ### Tracer ###
 <pre><code>subsection boundary conditions tracer
   set number                  = 1
