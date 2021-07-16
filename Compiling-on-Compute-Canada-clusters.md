@@ -1,7 +1,7 @@
 ## Beluga, Graham or Cedar
-Compiling Lethe on Beluga, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes.
+Compiling Lethe on Beluga, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos`, `Parmetis` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes.
 
-Before loading `Trilinos` and `P4est`, we need to load the prerequisite modules:
+Before loading `Trilinos`, `Parmetis` and `P4est`, we need to load the prerequisite modules:
 
            module load nixpkgs/16.09
            module load gcc/7.3.0
@@ -11,6 +11,10 @@ Before loading `Trilinos` and `P4est`, we need to load the prerequisite modules:
 
            module load trilinos/12.12.1
 
+Loading `Parmetis4.0.3`:
+
+           module load parmetis/4.0.3
+
 Loading `P4est2.0`:
 
            module load p4est/2.0
@@ -19,9 +23,9 @@ Then, we can clone and compile `dealii`. To clone the master branch from `dealii
 
            git clone https://github.com/dealii/dealii.git
 
-We can compile `dealii` in the build folder, by defining path to installation folders of `Trilinos` and `P4est`:
+We can compile `dealii` in the build folder, by defining path to installation folders of `Trilinos`, `Parmetis` and `P4est`:
 
-           cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOS -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
+           cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOS -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DDEAL_II_WITH_METIS=ON -DMETIS_DIR=$EBROOTPARMETIS -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
            make -j<nprocessor> install
 
 Where <nprocessor> is the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
