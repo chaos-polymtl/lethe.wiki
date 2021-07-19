@@ -106,10 +106,10 @@ end
 This example should be solved using dem_3d solver. The command line should be if you are in the Lethe folder :\
  mpirun -np "number" $path to dem_3d solver$ $path to the prm$ 
 <div align="center">
-      <a href="https://www.youtube.com/watch?v=StTqXEQ2l-Y">
+      <a href="https://youtu.be/sXBiZG8vlhc">
      <img 
       src="https://yt-embed.herokuapp.com/embed?v=sXBiZG8vlhc" 
-      alt="Everything Is AWESOME" 
+      alt="Example 15" 
       style="width:100%;">
       </a>
     </div>
