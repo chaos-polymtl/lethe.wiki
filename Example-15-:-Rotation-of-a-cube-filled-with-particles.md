@@ -105,3 +105,5 @@ end
 
 This example should be solved using dem_3d solver. The command line should be if you are in the Lethe folder : mpirun -np "number" $path to dem_3d solver$ $path to the prm$ 
 for example.
+
+file:///home/eduards/T%C3%A9l%C3%A9chargements/Example_15.mp4
