@@ -38,7 +38,9 @@
 
 [Taylor‐Couette flow using Nitsche IB](https://github.com/lethe-cfd/lethe/wiki/Taylor-Couette-flow-using-Nitsche-IB)      
 
-## Heat transfer
+## Multiphysics
+
+[Warming up a viscous fluid](https://github.com/lethe-cfd/lethe/wiki/Warming-up-a-viscous-fluid)      
 
 <!--- [Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))   
 
