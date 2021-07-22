@@ -58,6 +58,8 @@
 
 [Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)
 
+[Rotation in box](https://github.com/lethe-cfd/lethe/wiki/Example-15-:-Rotation-in-Box)
+
 [Triangulation motion of a cube with particles](https://github.com/lethe-cfd/lethe/wiki/Example-15-:-Triangulation-motion-of-a-cube-with-particles)    
 ## Radioactive Particle Tracking (RPT)
 
