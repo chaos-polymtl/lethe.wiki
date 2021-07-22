@@ -1,5 +1,5 @@
 A three-dimensional discrete element method simulation of particle packing in a ball (sphere) geometry is performed in this example.
-Total simulation time is equal to 1 s, while time-step, log frequency and output frequency are set equal to 0.000001, 1000 and 1000, respectively:
+Total simulation time is equal to 1 s, while time-step, `log frequency` and `output frequency` are set equal to 0.000001, 1000 and 1000, respectively:
 <pre><code>
 # --------------------------------------------------
 # Simulation and IO Control
@@ -12,7 +12,7 @@ subsection simulation control
 end
 </code></pre>
 
-In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. The contact detection method is dynamic. We also define the particle contact search size (neighborhood_threshold), contact forces and integration methods:
+In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. The `contact detection method` is `dynamic`. We also define the particle contact search size (`neighborhood threshold`), contact forces and integration methods:
 <pre><code>
 # --------------------------------------------------
 # Model parameters
@@ -41,12 +41,12 @@ subsection physical properties
 		set size distribution type		= uniform
     		set diameter            	 	= 0.005
 		set number				= 5000
-    		set density            	 		= 2000
-    		set young modulus particle         	= 10000000
-    		set poisson ratio particle          	= 0.3
-    		set restitution coefficient particle	= 0.75
-    		set friction coefficient particle       = 0.2
-    		set rolling friction particle         	= 0.1
+    		set density particles  	 		= 2000
+    		set young modulus particles         	= 10000000
+    		set poisson ratio particles          	= 0.3
+    		set restitution coefficient particles	= 0.75
+    		set friction coefficient particles      = 0.2
+    		set rolling friction particles         	= 0.1
 	end
     set young modulus wall            			= 10000000
     set poisson ratio wall            			= 0.3
@@ -56,7 +56,7 @@ subsection physical properties
 end
 </code></pre>
 
-Next, we define the insertion properties, which are insertion method, inserted number of particles at each insertion step, insertion frequency, insertion domain and other information regarding the initial positions of particles inside the insertion domain:
+Next, we define the insertion properties, which are `insertion method`, inserted number of particles at each insertion step, `insertion frequency`, insertion domain and other information regarding the initial positions of particles inside the insertion domain:
 <pre><code>
 #---------------------------------------------------
 # Insertion Info
