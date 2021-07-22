@@ -103,5 +103,5 @@ end
 </code></pre>
 
 dem_3d solver simulates this example.
-
+Watch the animation of this simulation:
 [![Watch the video](https://img.youtube.com/vi/zGjEVskObIc/maxresdefault.jpg)](https://www.youtube.com/watch?v=zGjEVskObIc)
