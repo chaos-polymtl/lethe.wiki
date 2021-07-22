@@ -12,7 +12,7 @@ subsection simulation control
 end
 </code></pre>
 
-In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. The contact detection method is dynamic. We also define the particle contact search size (neighborhood_threshold), contact forces and integration methods:
+In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. The `contact detection method` is `dynamic`. We also define the particle contact search size (`neighborhood threshold`), contact forces and integration methods:
 <pre><code>
 # --------------------------------------------------
 # Model parameters
@@ -40,22 +40,22 @@ subsection physical properties
 		set size distribution type		= uniform
     		set diameter            	 	= 0.005
 		set number				= 150
-    		set density            	 		= 2000
-    		set young modulus particle         	= 100000000
-    		set poisson ratio particle          	= 0.3
-    		set restitution coefficient particle	= 0.9
-    		set friction coefficient particle       = 0.05
-    		set rolling friction particle         	= 0.1
+    		set density particles  	 		= 2000
+    		set young modulus particles         	= 100000000
+    		set poisson ratio particles          	= 0.3
+    		set restitution coefficient particles	= 0.9
+    		set friction coefficient particles      = 0.05
+    		set rolling friction particles         	= 0.1
 	end
     set young modulus wall            			= 100000000
     set poisson ratio wall            			= 0.3
     set restitution coefficient wall           		= 0.9
     set friction coefficient wall         		= 0.05
-    set rolling friction wall         	      	  	= 0.1
+    set rolling friction wall     
 end
 </code></pre>
 
-Next, we define the insertion properties, which are insertion method, inserted number of particles at each insertion step, insertion frequency, insertion domain and other information regarding the initial positions of particles inside the insertion domain:
+Next, we define the insertion properties, which are `insertion method`, inserted number of particles at each insertion step, `insertion frequency`, insertion domain and other information regarding the initial positions of particles inside the insertion domain:
 <pre><code>
 #---------------------------------------------------
 # Insertion Info
