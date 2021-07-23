@@ -109,9 +109,7 @@ end
 </code></pre>
 
 This example should be solved using dem_3d solver.
-The particles are packed inside the defined cylinder and rotate with rotation of boundary:
-
-[[images/16.png]]
 
 Watch the animation of this simulation: 
+
 [![Watch load-balance](https://img.youtube.com/vi/krM_rFIDHAA/maxresdefault.jpg)](https://www.youtube.com/watch?v=krM_rFIDHAA)
