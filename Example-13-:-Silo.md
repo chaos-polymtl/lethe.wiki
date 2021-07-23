@@ -132,11 +132,10 @@ A snapshot of the silo during evacuation of particles:
 [[images/17.png]]
 
 Watch the animation of this simulation:
-[![Watch the video](https://img.youtube.com/vi/zGjEVskObIc/maxresdefault.jpg)](https://www.youtube.com/watch?v=zGjEVskObIc)
-[![Watch the video](https://img.youtube.com/vi/fWzza739UVg/maxresdefault.jpg)](https://www.youtube.com/watch?v=fWzza739UVg)
+[![Watch silo simulation](https://img.youtube.com/vi/fWzza739UVg/maxresdefault.jpg)](https://www.youtube.com/watch?v=fWzza739UVg)
 
 Watch the dynamic distribution of domains in a simulation on 160 processes. As particles move inside the simulation domain, load-balancing equalizes the load on the processes.
-[![Watch the video](https://img.youtube.com/vi/uoQG97SO6Zc/maxresdefault.jpg)](https://www.youtube.com/watch?v=uoQG97SO6Zc)
+[![Watch load-balance](https://img.youtube.com/vi/uoQG97SO6Zc/maxresdefault.jpg)](https://www.youtube.com/watch?v=uoQG97SO6Zc)
 
 ## References
 [1] Golshan, S., Esgandari, B., Zarghami, R., Blais, B. and Saleh, K., 2020. Experimental and DEM studies of velocity profiles and residence time distribution of non-spherical particles in silos. Powder Technology, 373, pp.510-521.
