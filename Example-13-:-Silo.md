@@ -1,5 +1,5 @@
 This example performs a three-dimensional discrete element method simulation of filling and evacuation of a silo [1]. We use a stopper at the bottom of the silo to pack the particles. After filling the silo, we remove the stopper and let the particles to leave the hopper.
-Total simulation time is equal to 40 s, while time-step, log frequency and output frequency are set equal to 0.00001, 1000 and 1000, respectively:
+Total simulation time is equal to 40 s, while time-step, `log frequency` and `output frequency` are set equal to 0.00001, 1000 and 1000, respectively:
 <pre><code>
 # --------------------------------------------------
 # Simulation and IO Control
@@ -24,7 +24,7 @@ subsection restart
 end
 </code></pre>
 
-In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. We also define the particle contact search size (neighborhood_threshold), contact forces and integration methods. The contact detection method is dynamic, and it needs dynamic contact search size coefficient (a safety factor for dynamic contact search). Load-balancing redistributes the computational load on the processors every 2 s, in case of parallel simulations to decrease simulation time.
+In the model parameters section, particle-particle and particle-wall broad and fine search frequencies are defined. We also define the particle contact search size (`neighborhood threshold`), contact forces and integration methods. The `contact detection method` is `dynamic`, and it needs `dynamic contact search size coefficient` (a safety factor for dynamic contact search). Load-balancing redistributes the computational load on the processors every 2 s, in case of parallel simulations to decrease simulation time.
 <pre><code>
 # --------------------------------------------------
 # Model parameters
@@ -55,12 +55,12 @@ subsection physical properties
 		set size distribution type		= uniform
     		set diameter            	 	= 0.005833
 		set number				= 132300
-    		set density            	 		= 600
-    		set young modulus particle         	= 5000000
-    		set poisson ratio particle          	= 0.5
-    		set restitution coefficient particle	= 0.7
-    		set friction coefficient particle       = 0.5
-    		set rolling friction particle         	= 0.01
+    		set density particles            	= 600
+    		set young modulus particles         	= 5000000
+    		set poisson ratio particles          	= 0.5
+    		set restitution coefficient particles	= 0.7
+    		set friction coefficient particles      = 0.5
+    		set rolling friction particles         	= 0.01
 	end
     set young modulus wall            			= 5000000
     set poisson ratio wall            			= 0.5
@@ -70,7 +70,7 @@ subsection physical properties
 end
 </code></pre>
 
-Next, we define the insertion properties, which are insertion method, inserted number of particles at each insertion step, insertion frequency, insertion domain and other information regarding the initial positions of particles inside the insertion domain. 
+Next, we define the insertion properties, which are `insertion method`, `inserted number of particles at each insertion step`, `insertion frequency`, insertion domain and other information regarding the initial positions of particles inside the insertion domain. 
 <pre><code>
 #---------------------------------------------------
 # Insertion Info
@@ -130,6 +130,12 @@ dem_3d solver simulates this example.
 A snapshot of the silo during evacuation of particles:
 
 [[images/17.png]]
+
+Watch the animation of this simulation:
+[![Watch the video](https://img.youtube.com/vi/fWzza739UVg/maxresdefault.jpg)](https://www.youtube.com/watch?v=fWzza739UVg)
+
+Watch the dynamic distribution of domains in a simulation on 160 processes. As particles move inside the simulation domain, load-balancing equalizes the load on the processes.
+[![Watch the video](https://img.youtube.com/vi/uoQG97SO6Zc/maxresdefault.jpg)](https://www.youtube.com/watch?v=uoQG97SO6Zc)
 
 ## References
 [1] Golshan, S., Esgandari, B., Zarghami, R., Blais, B. and Saleh, K., 2020. Experimental and DEM studies of velocity profiles and residence time distribution of non-spherical particles in silos. Powder Technology, 373, pp.510-521.
