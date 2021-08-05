@@ -38,7 +38,7 @@
 
 [Taylor‐Couette flow using Nitsche IB](https://github.com/lethe-cfd/lethe/wiki/Taylor-Couette-flow-using-Nitsche-IB)    
 
-[Junction with Tracer on Simplex grid] (https://github.com/lethe-cfd/lethe/wiki/Example-16-:-Vessels-Junction-with-Tracer-Physics-on-a-Simplex-Mesh)
+[Junction with Tracer on Simplex grid](https://github.com/lethe-cfd/lethe/wiki/Example-16-:-Vessels-Junction-with-Tracer-Physics-on-a-Simplex-Mesh)
 
 ## Multiphysics
 
