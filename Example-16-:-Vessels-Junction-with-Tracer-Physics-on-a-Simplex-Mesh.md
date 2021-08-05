@@ -1,19 +1,16 @@
 In this example, we solve a problem using the Simplex capabilities of Lethe. The Simplex grids can be generated easily to represent complex geometries, such as a junction of channels with a boolean addition. The tracer physics usage will also be demonstrated.
 
-TL;DR
-Generate a geometry with SALOME, mesh it and then add the boundary IDs with GMSH, then use LETHE with simplices on to simulate a flow and tracer in a complex geometry.
-
 ## 1. Generating a geometry with SALOME
 Complex geometries can be set up and meshed easily with the SALOME platform. 
 
 First, the geometry module must be loaded as such, and geometric shapes can be added. For example, here, disks are drawn alongside sinusoidal curves that will be used for pipe generation through extrusion. The Fuse command can then be used to obtain a single geometry.
 
-IMAGE 1
-IMAGE 2
+<img src="./images/example_16_vessels/salome_modules.PNG" width="600">
+<img src="./images/example_16_vessels/salome_geometry.PNG" width="400">
 
 Second, the mesh module can be loaded to generate a .mesh file. A new mesh must be created with an associated geometry, algorithm and hypothesis. NETGEN 1D-2D-3D works well, and automatic hypothesis selection can be used. The element sizes can be edited to specific requirements, and then the Compute command must be used to generate the grid. Through File->Export->GMF File, the .mesh file can be output.
 
-IMAGE 3
+<img src="./images/example_16_vessels/salome_mesh_creation.PNG" width="500">
 
 ## 2. Adding the boundary IDs from GMSH
 A criterion for the use of .msh file in LETHE is that the boundaries have an associated ID number. These numbers can be added in GMSH.
@@ -48,7 +45,7 @@ end
 Note: if the mesh type is set to <code>dealii</code> instead of <code>gmsh</code>, making sure the imported mesh is built with simplices doesn't make sense; the deal.II generated mesh will be built properly.
 
 ### Setting up the tracer physics
-Using the tracer physics requires three elements: activating the physics, setting the tracer diffusivity, and setting the boundary conditions. These elements are provided as such:
+Using the tracer physics requires four elements: activating the physics, setting the tracer diffusivity, setting the tracer order and setting the boundary conditions. These elements are provided as such:
 <pre><code>#---------------------------------------------------
 # Multiphysics
 #---------------------------------------------------
@@ -63,6 +60,16 @@ end
 subsection physical properties
     set kinematic viscosity            = 1
     set tracer diffusivity             = 0.001
+end
+</pre></code>
+<pre><code>#---------------------------------------------------
+# FEM
+#---------------------------------------------------
+subsection FEM
+    set velocity order            = 1
+    set pressure order            = 1
+    set tracer order              = 1
+    set qmapping all              = false
 end
 </pre></code>
 
@@ -87,10 +94,15 @@ subsection boundary conditions tracer
     end
 end
 </pre></code>
-The boundary conditions are written in a specific way. We have a number of 3 boundaries, a Dirichlet condition of 1 for an inlet, another Dirichlet condition of 0 for the two other inlets, and then a third one that is unspecified. An unspecified boundary condition in Lethe is considered as the natural condition of finite elements, which is a zero Neumann condition. This is the condition need in that case for the walls and outlet: the walls must not let any tracer out, and the outlets must not apply any constraint on their tracer level.
+The boundary conditions are written in a specific way. We have a number of 3 boundaries, a Dirichlet condition of 1 for an inlet, another Dirichlet condition of 0 for the two other inlets, and then a third one that is unspecified. An unspecified boundary condition in Lethe is considered as the natural condition of finite elements, which is a zero Neumann condition. This is the condition needed in that case for the walls and outlet: the walls must not let any tracer out, and the outlets must not apply any constraint on their tracer level.
 
 ## Simulation
-The case must be run with the solver and the parameter file. Then, the results can be viewed in a viewing software, such as Paraview. 
+The case must be run with the solver and the parameter file. Then, the results can be viewed using software such as Paraview. 
 
 
-IMAGE 4
+<img src="./images/example_16_vessels/paraview_tracer.PNG" width="800">
+
+##
+
+TL;DR
+Generate a geometry with SALOME, mesh it and then add the boundary IDs with GMSH, then use LETHE with simplices on to simulate a flow and tracer in a complex geometry.
