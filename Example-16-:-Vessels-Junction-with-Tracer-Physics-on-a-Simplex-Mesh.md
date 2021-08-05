@@ -87,7 +87,7 @@ subsection boundary conditions tracer
     end
 end
 </pre></code>
-The boundary conditions are written in a specific way. We have a number of 3 boundaries, a Dirichlet condition of 1 for an inlet, another Dirichlet condition of 0 for the two other inlets, and then a third one that is unspecified. An unspecified boundary condition in Lethe is considered as the natural condition of finite elements, which is a zero Neumann condition. This is the condition need in that case for the walls and outlet: the walls must not let any tracer out, and the outlets must not apply any constraint on their tracer level.
+The boundary conditions are written in a specific way. We have a number of 3 boundaries, a Dirichlet condition of 1 for an inlet, another Dirichlet condition of 0 for the two other inlets, and then a third one that is unspecified. An unspecified boundary condition in Lethe is considered as the natural condition of finite elements, which is a zero Neumann condition. This is the condition needed in that case for the walls and outlet: the walls must not let any tracer out, and the outlets must not apply any constraint on their tracer level.
 
 ## Simulation
 The case must be run with the solver and the parameter file. Then, the results can be viewed in a viewing software, such as Paraview. 
