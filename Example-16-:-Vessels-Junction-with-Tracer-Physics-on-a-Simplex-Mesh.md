@@ -1,7 +1,7 @@
 In this example, we solve a problem using the Simplex capabilities of Lethe. The Simplex grids can be generated easily to represent complex geometries, such as a junction of channels with a boolean addition. The tracer physics usage will also be demonstrated.
 
 ## 1. Generating a geometry with SALOME
-Complex geometries can be set up and meshed easily with the SALOME platform. 
+Complex geometries can be set up and meshed with the SALOME platform. 
 
 First, the geometry module must be loaded as such, and geometric shapes can be added. For example, here, disks are drawn alongside sinusoidal curves that will be used for pipe generation through extrusion. The Fuse command can then be used to obtain a single geometry.
 
