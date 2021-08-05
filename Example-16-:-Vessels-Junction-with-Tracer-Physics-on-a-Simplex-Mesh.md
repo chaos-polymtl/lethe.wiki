@@ -8,12 +8,12 @@ Complex geometries can be set up and meshed easily with the SALOME platform.
 
 First, the geometry module must be loaded as such, and geometric shapes can be added. For example, here, disks are drawn alongside sinusoidal curves that will be used for pipe generation through extrusion. The Fuse command can then be used to obtain a single geometry.
 
-<img src="./images/example_16_vessels/salome_modules.PNG" width="400">
-<img src="./images/example_16_vessels/salome_geometry.PNG" width="600">
+<img src="./images/example_16_vessels/salome_modules.PNG" width="600">
+<img src="./images/example_16_vessels/salome_geometry.PNG" width="400">
 
 Second, the mesh module can be loaded to generate a .mesh file. A new mesh must be created with an associated geometry, algorithm and hypothesis. NETGEN 1D-2D-3D works well, and automatic hypothesis selection can be used. The element sizes can be edited to specific requirements, and then the Compute command must be used to generate the grid. Through File->Export->GMF File, the .mesh file can be output.
 
-<img src="./images/example_16_vessels/salome_mesh_creation.PNG" width="600">
+<img src="./images/example_16_vessels/salome_mesh_creation.PNG" width="800">
 
 ## 2. Adding the boundary IDs from GMSH
 A criterion for the use of .msh file in LETHE is that the boundaries have an associated ID number. These numbers can be added in GMSH.
