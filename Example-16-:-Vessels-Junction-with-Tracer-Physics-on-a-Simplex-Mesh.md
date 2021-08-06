@@ -69,7 +69,6 @@ subsection FEM
     set velocity order            = 1
     set pressure order            = 1
     set tracer order              = 1
-    set qmapping all              = false
 end
 </pre></code>
 
