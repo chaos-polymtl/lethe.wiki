@@ -77,7 +77,7 @@ end
 # Boundary Conditions
 #---------------------------------------------------
 subsection boundary conditions tracer
-  set number                  = 3
+  set number                  = 2
     subsection bc 0
     set id = 1
     set type              = dirichlet
@@ -94,15 +94,10 @@ subsection boundary conditions tracer
     end
 end
 </pre></code>
-The boundary conditions are written in a specific way. We have a number of 3 boundaries, a Dirichlet condition of 1 for an inlet, another Dirichlet condition of 0 for the two other inlets, and then a third one that is unspecified. An unspecified boundary condition in Lethe is considered as the natural condition of finite elements, which is a zero Neumann condition. This is the condition needed in that case for the walls and outlet: the walls must not let any tracer out, and the outlets must not apply any constraint on their tracer level.
+The boundary conditions are written in a specific way. We have a number of specified 2 boundaries, a Dirichlet condition of 1 for an inlet, and another Dirichlet condition of 0 for the two other inlets; all the remaining boundaries are unspecified. An unspecified boundary condition in Lethe is considered as the natural condition of finite elements, which is a zero Neumann condition. This is the condition needed in that case for the walls and outlet: the walls must not let any tracer out, and the outlets must not apply any constraint on their tracer level.
 
 ## Simulation
 The case must be run with the solver and the parameter file. Then, the results can be viewed using software such as Paraview. 
 
 
 <img src="./images/example_16_vessels/paraview_tracer.PNG" width="800">
-
-##
-
-TL;DR
-Generate a geometry with SALOME, mesh it and then add the boundary IDs with GMSH, then use LETHE with simplices on to simulate a flow and tracer in a complex geometry.
