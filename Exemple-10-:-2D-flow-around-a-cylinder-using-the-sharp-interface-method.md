@@ -60,7 +60,7 @@ General information:
 * The number of mesh refinement around and inside the immersed boundary.
 * The factor used to define the region refined around the boundary. This factor is a multiplier of the radius of the immersed boundary.
 * The factor used to define the region refined inside the boundary. This factor is a multiplier of the radius of the immersed boundary.
-* A Boolean variable that defines if the equations assemble inside the immersed boundary is the GLS Navier-Stokes equation. If false, the equation inside the particle is a Laplace equation for each of the variables (u,v,p).
+* A Boolean variable that defines if the equations assemble inside the immersed boundary is the GLS Navier-Stokes equation. If false, the equation inside the particle is a Laplace equation for each of the variables (u,v,p). By default this variable is false since we are not interested in what is going on inside the particle.
 Specific information:
 
 * The position of the center of the immersed boundary and its radius.
