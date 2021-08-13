@@ -75,8 +75,10 @@ subsection simulation control
 end
 </pre></code>
 
-At this point we have define almost all the element necessary to this example except the moving sphere. This is done in the IB particles section(
-See [Exemple 10](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-%3A-2D-flow-around-a-cylinder-using-the-sharp-interface-method)).
+At this point we have defined almost all the elements necessary to this example except the moving sphere. This is done in the IB particles section (See [Exemple 10](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-%3A-2D-flow-around-a-cylinder-using-the-sharp-interface-method) for more detail on the general parameters of this section). The particle is defined in the same way in 3d as in 2d. To put the particle in motion one only need to specify the particle velocity to be something other than zero. We also add the fact that the boolean variable **integrate motion** is kept false as this is only need to be true when particle trajectories are subject to the hydrodynamic forces applied to the particle.
+
+
+
 
 
 
