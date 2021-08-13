@@ -7,19 +7,47 @@ The following schematic describes the simulation.
 INSERT IMAGE
 
 We consider slip boundary condition on all the boundaries parallels to the trajectory of the particle and open boundary at each of the boundary perpendicular to the trajectory of the particle. 
+<pre><code>
+# --------------------------------------------------
+# Boundary Conditions
+#---------------------------------------------------
+subsection boundary conditions
+set number                  = 4
+
+    subsection bc 1
+	set id = 2
+        set type              = slip
+    end
+    subsection bc 2
+	set id = 3
+        set type              = slip
+    end
+    subsection bc 3
+	set id = 4
+        set type              = slip
+    end
+    subsection bc 4
+	set id = 5
+        set type              = slip
+    end
+
+end
+</pre></code>
 
 The definition of the mesh is done directly through deal.ii tools for mesh generation:
 <pre><code>
-`#---------------------------------------------------
+#---------------------------------------------------
 # Mesh
 #---------------------------------------------------
 subsection mesh
     set type                 = dealii
     set grid type            = subdivided_hyper_rectangle
-    set grid arguments       = 2,1,1:16 : 0,0,0 : 32,16,16 : true
+    set grid arguments       = 2,1,1: 0,0,0 : 32,16,16 : true
     set initial refinement   = 5
 end
 </pre></code>
+
+
 
 We fix the velocity of the particle to one and varies the Reynolds number by varying the kinematic viscosity of the flow.
 <pre><code>
@@ -43,10 +71,12 @@ subsection simulation control
   set time end                = 0.25     # End time of simulation
   set output name             = moving_sphere # Prefix for VTU outputs
   set output frequency        = 1       # Frequency of simulation output
-  set subdivision             = 1       # Mesh subdivision when outputend
+  set subdivision             = 1       # Mesh subdivision when outpu
 end
 </pre></code>
 
+At this point we have define almost all the element necessary to this example except the moving sphere. This is done in the IB particles section(
+See [Exemple 10](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-%3A-2D-flow-around-a-cylinder-using-the-sharp-interface-method)).
 
 
 
