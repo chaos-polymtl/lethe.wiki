@@ -146,3 +146,29 @@ subsection mesh adaptation
   set variable             = velocity
 end
 </pre></code>
+
+
+At t=0.25 seconde we get the following velocity field and pressure field.
+
+INSERT IMAGEs
+
+This gives use the following results for the force on the particle. 
+
+<pre><code>
++------------------------------------------+
+|  Force  summary particle 0               |
++------------------------------------------+
+particle ID  time     f_x        f_y       f_z    
+0           0.0250 -12.763956 -0.000010 -0.001576 
+0           0.0500 -2.177713  -0.000027 0.000181  
+0           0.0750 -1.491909  -0.000004 0.000017  
+0           0.1000 -1.303367  0.000020  -0.000162 
+0           0.1250 -1.207774  0.000017  -0.000114 
+0           0.1500 -1.088343  0.000015  -0.000106 
+0           0.1750 -1.044566  0.000014  -0.000118 
+0           0.2000 -0.990040  0.000009  0.000034  
+0           0.2250 -0.947240  0.000009  -0.000111 
+0           0.2500 -0.932757  0.000008  -0.000078 
+</pre></code>
+
+We note that the sharp interface immersed boundary is subject to pressure oscillations when it's moving. In this particular case, the pressure oscillation due to the particle moving relative to the mesh will cause an oscillation of the force applied to the particle on the order of 2%-3% of the magnitude of the force.
