@@ -13,9 +13,10 @@ Definition of the mesh :
 subsection mesh
     set type                 = dealii
     set grid type            = subdivided_hyper_rectangle
-    set grid arguments       = 32,16:0,0 : 32,16 : true
+    set grid arguments       = 2,1: 0,0 : 32 , 16  : true
     set initial refinement   = 6
-end`
+end
+
 </pre></code>
 
 As for the [Exemple 3](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder) we define the boundary condition in order to have a inlet on the left and 2 slip boundary condition on the top and bottom and an outlet on the right of the domain.
