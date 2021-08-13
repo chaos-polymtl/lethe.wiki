@@ -13,8 +13,8 @@ Definition of the mesh :
 subsection mesh
     set type                 = dealii
     set grid type            = subdivided_hyper_rectangle
-    set grid arguments       = 32,16:-8,-8 : 24,8 : true
-    set initial refinement   = 2
+    set grid arguments       = 32,16:0,0 : 32,16 : true
+    set initial refinement   = 6
 end`
 </pre></code>
 
@@ -57,10 +57,10 @@ The immersed boundary needs the following information. Some information is gener
 General information:
 * The number of distinct immersed boundaries.
 * The order of the approximation used to represent the immersed boundary. (Note: if the order given is equal or higher than 5 the polynomial order used will be the polynomial order used for the velocity cell: Qn multiplied by the number of dimension dim.)
-* The number of points used to evaluate the forces on the boundary.
 * The number of mesh refinement around and inside the immersed boundary.
 * The factor used to define the region refined around the boundary. This factor is a multiplier of the radius of the immersed boundary.
 * The factor used to define the region refined inside the boundary. This factor is a multiplier of the radius of the immersed boundary.
+* A Boolean variable that defines if the equations assemble inside the immersed boundary is the GLS Navier-Stokes equation. If false, the equation inside the particle is a Laplace equation for each of the variables (u,v,p).
 Specific information:
 
 * The position of the center of the immersed boundary and its radius.
@@ -76,26 +76,28 @@ this gives the following parameter:
 # IB particles
 #---------------------------------------------------
 subsection particles
-set number of particles = 1
-set stencil order = 5
-set nb force evaluation = 1000
-set initial refinement = 3
-set refine mesh inside radius factor=0.8
-set refine mesh outside radius factor=1.5
-    subsection particle info 0
-            set x = 0
-   set y = 0
-   set z = 0
-   set u = 0
-   set v = 0
-   set w = 0
-   set omega x = 0
-   set omega y = 0
-   set omega z = 0
-   set pressure x =0.00001
-   set pressure y =0.00001
-   set radius = 0.5
-
+	set number of particles = 1
+	set stencil order = 5
+	set initial refinement = 4
+	set refine mesh inside radius factor=0
+	set refine mesh outside radius factor=1.2
+	set integrate motion = false
+	set alpha =0.5
+	set assemble Navier-Stokes inside particles = false
+	
+    subsection particle info 0 
+            set x = 8
+	    set y = 8
+	    set z = 0
+	    set u = 0
+	    set v = 0
+	    set w = 0
+	    set omega x = 0
+	    set omega y = 0
+	    set omega z = 0
+	    set pressure x =0.00001
+	    set pressure y =0.00001
+	    set radius = 0.5
     end
 end
 
