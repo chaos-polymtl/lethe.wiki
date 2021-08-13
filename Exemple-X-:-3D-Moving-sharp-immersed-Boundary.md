@@ -75,11 +75,74 @@ subsection simulation control
 end
 </pre></code>
 
-At this point we have defined almost all the elements necessary to this example except the moving sphere. This is done in the IB particles section (See [Exemple 10](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-%3A-2D-flow-around-a-cylinder-using-the-sharp-interface-method) for more detail on the general parameters of this section). The particle is defined in the same way in 3d as in 2d. To put the particle in motion one only need to specify the particle velocity to be something other than zero. We also add the fact that the boolean variable **integrate motion** is kept false as this is only need to be true when particle trajectories are subject to the hydrodynamic forces applied to the particle.
+At this point we have defined almost all the elements necessary to this example except the moving sphere. This is done in the IB particles section (See [Exemple 10](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-%3A-2D-flow-around-a-cylinder-using-the-sharp-interface-method)) for more detail on the general parameters of this section). The particle is defined in the same way in 3d as in 2d. To put the particle in motion one only need to specify the particle velocity to be something other than zero. We also add the fact that the boolean variable **integrate motion** is kept false as this is only need to be true when particle trajectories are subject to the hydrodynamic forces applied to the particle.
 
 
 
+<pre><code>
+# --------------------------------------------------
+# IB particles
+#---------------------------------------------------
+subsection particles
+	set number of particles = 1
+	set stencil order = 5
+	set refine mesh inside radius factor = 0.9
+	set refine mesh outside radius factor = 1.1
+	set initial refinement = 5
+	set integrate motion= false
+	set assemble Navier-Stokes inside particles = false
 
+    subsection particle info 0 
+            set x = 8
+	    set y = 8
+	    set z = 8
+	    set u = 1
+	    set v = 0
+	    set w = 0
+	    set omega x = 0
+	    set omega y = 0
+	    set omega z = 0
+	    set pressure x =0.00001
+	    set pressure y =0.00001
+	    set pressure z =0.00001
+	    set radius = 0.5
+    end
+end
 
+</pre></code>
 
+We also allow a adaptive mesh refinement to follow the trajectory of the particle. In this section we also fix the minimum mesh size. In this case the minimum mesh size is 1/32 of the diameter of the particle. This give us a particle CFL 0.8 .
 
+<pre><code>
+# --------------------------------------------------
+# Mesh Adaptation Control
+#---------------------------------------------------
+subsection mesh adaptation
+   # Fraction of coarsened elements
+  set fraction coarsening  = 0.2
+
+  # Fraction of refined elements
+  set fraction refinement  = 0.05
+
+  # How the fraction of refinement/coarsening are interepretedChoices are
+  # <number|fraction>.
+  set fraction type        = number
+
+  # Frequency of the mesh refinement
+  set frequency            = 1
+
+  # Maximum number of elements
+  set max number elements  = 500000
+
+  # Maximum refinement level
+  set max refinement level = 9
+ # minimum refinement level
+  set min refinement level = 4
+
+  # Type of mesh adaptationChoices are <none|uniform|kelly>.
+  set type                 = kelly
+
+  # Variable for kelly estimationChoices are <velocity|pressure>.
+  set variable             = velocity
+end
+</pre></code>
