@@ -1,0 +1,53 @@
+In this example, we study the flow around a moving sphere of unit diameter at constant speed for a Reynold number of Re=50. This is done using the Sharp interface immersed boundary method. This example can be solve using the gls_sharp_navier_stokes_3d solver. 
+
+NOTE : This simulation only follows the first few moments of the displacement of the particle (0.25 seconde). The flow won't have the time to establish itself in this case. If let the flow establish itself, a longer channel must be given as the domain and a much longer simulation time must be used. 
+
+The following schematic describes the simulation.
+
+INSERT IMAGE
+
+We consider slip boundary condition on all the boundaries parallels to the trajectory of the particle and open boundary at each of the boundary perpendicular to the trajectory of the particle. 
+
+The definition of the mesh is done directly through deal.ii tools for mesh generation:
+<pre><code>
+`#---------------------------------------------------
+# Mesh
+#---------------------------------------------------
+subsection mesh
+    set type                 = dealii
+    set grid type            = subdivided_hyper_rectangle
+    set grid arguments       = 2,1,1:16 : 0,0,0 : 32,16,16 : true
+    set initial refinement   = 5
+end
+</pre></code>
+
+We fix the velocity of the particle to one and varies the Reynolds number by varying the kinematic viscosity of the flow.
+<pre><code>
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+subsection physical properties
+    set kinematic viscosity            = 0.02
+end
+</pre></code>
+
+The motion of the particle require the use of a transient solver. At the moment only BDF schemes are compatible with moving sharp interface. In this case we use BDF1. In this example we only simulate the first 0.25 seconde. To do so we use a time step of 0.025 seconde.
+
+<pre><code>
+# --------------------------------------------------
+# Simulation and IO Control
+#---------------------------------------------------
+subsection simulation control
+  set method                  = bdf1
+  set time step               = 0.025 # Time step
+  set time end                = 0.25     # End time of simulation
+  set output name             = moving_sphere # Prefix for VTU outputs
+  set output frequency        = 1       # Frequency of simulation output
+  set subdivision             = 1       # Mesh subdivision when outputend
+end
+</pre></code>
+
+
+
+
+
