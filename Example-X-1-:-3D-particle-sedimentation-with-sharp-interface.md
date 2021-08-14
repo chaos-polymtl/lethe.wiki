@@ -83,5 +83,11 @@ Finally, we can define the particle and its property in the section IB particles
 * gravity_y : Idem but for the y direction.
 * gravity_z : Idem but for the z direction.
 
+For the specific parameter applied to the particle individually, we have to define the density of the particle. This is useful in order to defined the buoyancy force applied to the particle. This parameter assumes that the particle is full and has a uniformly distributed density. 
+
+For this case we have the following parameter.
+
+
+
 
 
