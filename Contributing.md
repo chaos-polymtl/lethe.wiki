@@ -82,6 +82,15 @@ for (int i = 0 ; i<5 ; i++)
 ```
 
 ## Tables
+<pre><code>
+| My | Beautiful | Table |
+| ------------- |:-------------:| -----:|
+| left-aligned | centered | right-aligned |
+| tables | are | rendered |
+| with | automatic | strip |
+</pre></code>
+
+Gives:
 | My | Beautiful | Table |
 | ------------- |:-------------:| -----:|
 | left-aligned | centered | right-aligned |
