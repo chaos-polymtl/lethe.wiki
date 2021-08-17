@@ -154,13 +154,15 @@ The simulation is launched in the same folder as the `.prm` file, using the gls_
 ## Results
 ### Visualizations
 Convergence with regards to the analytical solution on the temperature:
-<img src="./images/example_ht_warming/error_analytical.png" width="300">
+
+<img src="./images/example_ht_warming/error_analytical.png" width="400">
 
 Domain with temperature:
 
 <img src="./images/example_ht_warming/domain_t0.png" width="300"> <img src="./images/example_ht_warming/domain_t1.png" width="300"> <img src="./images/example_ht_warming/domain_t2.png" width="300"> <img src="./images/example_ht_warming/domain_t7.png" width="300">
 
 Temperature evolution over time:
+
 <img src="./images/example_ht_warming/temperature_over_time.png" width="500">
 
 ### Physical interpretation
