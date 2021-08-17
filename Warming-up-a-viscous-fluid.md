@@ -154,7 +154,7 @@ The simulation is launched in the same folder as the `.prm` file, using the gls_
 ## Results
 ### Visualizations
 Convergence with regards to the analytical solution on the temperature:
-<img src="./images/example_ht_warming/error_analytical.png" width="800">
+<img src="./images/example_ht_warming/error_analytical.png" width="500">
 
 Domain with temperature:
 
