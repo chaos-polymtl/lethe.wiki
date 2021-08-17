@@ -2,7 +2,7 @@ A viscous fluid lays between two parallel plates: one fixed and insulated, and t
 
 The following schematic describes the simulation.
 
-<img src="./images/example_ht_warming/warming_scheme.png" width="800">
+<img src="./images/example_ht_warming/warming_scheme.png" width="300">
 
 * bc = 0 : no slip and thermal insulation boundary condition
 * bc = 1 : flow in the y-direction (v=2) and heating at Tw
