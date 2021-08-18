@@ -64,7 +64,7 @@
 
 [Triangulation motion of a cube with particles](https://github.com/lethe-cfd/lethe/wiki/Example-15-:-Triangulation-motion-of-a-cube-with-particles)    
 
-[Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-17-:-Rotating-Drum-With-Post-Processing) 
+[Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-17-:-Rotating-Drum-With-Lagrangian-Post-Processing) 
 
 ## Radioactive Particle Tracking (RPT)
 
