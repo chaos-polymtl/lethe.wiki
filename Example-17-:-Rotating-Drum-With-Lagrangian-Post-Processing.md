@@ -93,14 +93,14 @@ subsection mesh
 end
 </code></pre>
 
-The rotational motion of the drum is defined here. The id of rotating boundary is 4, and its rotational speed is 11.6 rad/s. The vector of rotation (1,0,0) should be specified separately.
+The rotational motion of the drum is defined here. The id of rotating boundary is 4, the boundary condition type is rotational, and its rotational speed is 11.6 rad/s. The vector of rotation (1,0,0) should be specified separately.
 <pre><code>
 #---------------------------------------------------
-# Boundary Motion
+# Boundary Condition
 #---------------------------------------------------
-subsection boundary motion
-  set number of boundary motion         		= 1
-    subsection moving boundary 0
+subsection DEM boundary conditions
+  set number of boundary conditions         		= 1
+    subsection boundary condition 0
 	set boundary id					= 4
         set type              				= rotational
 	set rotational speed				= 11.6
