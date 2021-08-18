@@ -189,7 +189,7 @@ As water has a higher thermal conductivity than oil, the temperature becomes qua
 <img src="./images/example_ht_warming/temperature_over_time_water.png" width="500"> <img src="./images/example_ht_warming/domain_t05_water.png" width="300"> <img src="./images/example_ht_warming/domain_t7_water.png" width="300"> <img src="./images/example_ht_warming/domain_t7_water_rescale.png" width="300">
 
 ### Results without viscous dissipation
-The viscous dissipation can be disabled physically, if the two plates remained fixed (`v=0`), or numerically with `set viscous dissipation = false`. Both cases give the same results shown below. The fluid considered is still water.
+The viscous dissipation can be disabled physically, if the two plates remain fixed (`v=0` for `bc 1`), or numerically with `set viscous dissipation = false`. Both cases give the same results shown below. The fluid considered is still water.
 
 After the fluid has been heated up by the right plate, the temperature is really homogeneous throughout the domain, and both minimum and maximum temperatures stay at Tw=80C. Adapting the temperature scale shows that there is no viscous dissipation at all.
 
