@@ -277,4 +277,37 @@ In this subsection, motion of boundaries are defined. First of all, number of bo
 end
 </code></pre>
 
+## Boundary Forces
+In this subsection, boundary forces are calculated and thanks to that, specific motion is possible. 
+* _Calculation_ make the calculation possible.
+* _verbosity_ shows the forces (Force and Torque) in the screen with the output frequency
+* _filename_ is the filename where the outputs will be written 
+* _center of mass_ corresponds to the initial position of the triangulation's center of mass
+* _moment of inertia_ is the same but it won't change overtime
+* _triangulation mass_ corresponds to as the name suggests to the triangulation mass
 
+### triangulation motion
+In this sub-subection, you make the triangulation motion thanks to the particles forces possible!
+* _Enable_ is the parameters that allows it
+* _Initial translational and rotational velocity_ sets the triangulation's initial velocity.
+* _case_ permits to the triangulation to moves with specifics conditions. There is just cylinder case now.
+* _slope's inclination_ is only used for the case cylinder right now and defines as the name suggests, a slope's inclination. 
+
+<pre><code>subsection boundary forces
+    set calculation               	                                        = true
+    set verbosity                                                               = quiet
+    set filename                                            	     		= force_and_torque
+    set output frequency                                                        = 1
+    set center of mass                                                          = 0,0,0
+    set moment of inertia                                                       = 0.00239,0,0
+    set triangulation mass                                                      = 0.545
+
+    subsection triangulation motion
+        set enable                                                                  = true
+        set initial translational velocity                                          = 0,0,0
+        set initial rotational velocity                                             = 0,0,0
+        set case                                                                    = cylinder
+        set slope's inclination                                                     = 4
+    end
+end
+</code></pre>
