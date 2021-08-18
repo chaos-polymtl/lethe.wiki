@@ -7,7 +7,7 @@ The following schematic describes the simulation.
 * bc = 0 : no slip and thermal insulation boundary condition
 * bc = 1 : flow in the y-direction (v=2) and heating at Tw
 
-:warning: The whole simulation is carried out in the frame of one-way coupling: the fluid velocity influences the heat generated - through viscous dissipation -, but the heat transfer does not influence the fluid velocity. Moreover, there state changes are not considered.
+:warning: The whole simulation is carried out in the frame of one-way coupling: the fluid velocity influences the heat generated - through viscous dissipation -, but the heat transfer does not influence the fluid velocity. Moreover, fluid state changes are not considered.
 
 ## Parameter file
 
