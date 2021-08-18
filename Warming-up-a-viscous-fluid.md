@@ -53,6 +53,7 @@ subsection physical properties
 end
 </code></pre>
 :warning: If no physical properties are defined, default values (of 1.0) are taken for the simulation.
+
 :droplet: for water, the physical values would be: density = 1.0, viscosity = 0.01 and conductivity = 0.59.
 
 The `mesh` considered is a very basic rectangle, using the `dealii` grid type `hyper_rectangle`, represented the fluid volume considered between the two plates. Here, the width between the two plates is set to `0,5`.
@@ -83,9 +84,9 @@ end
 
 The `analytical solution` is defined, according to the fluid and simulation properties:
 
-![T_w+\frac{\rho\nu v^2}{2K}\left(1-\left(\frac{x}{B}\right)^2\right)](https://latex.codecogs.com/svg.latex?T_w+\frac{\rho\nu&space;v^2}{2K}\left(1-\left(\frac{x}{B}\right)^2\right))
+![T(x)=T_w+\frac{\rho\nu v^2}{2K}\left(1-\left(\frac{x}{B}\right)^2\right)](https://latex.codecogs.com/svg.latex?T(x)=T_w+\frac{\rho\nu&space;v^2}{2K}\left(1-\left(\frac{x}{B}\right)^2\right))
 
-with `rho` the density, `nu` the kinematic viscosity, `K` the thermal conductivity, `Tw` the heating temperature and `v` the velocity of the right plate (bc 1), and `B` is the width between the two plates.
+with `x` the axis perpendicular to the plates, `rho` the density, `nu` the kinematic viscosity, `K` the thermal conductivity, `Tw` the heating temperature and `v` the velocity of the right plate (bc 1), and `B` is the width between the two plates.
 
 <pre><code>
 # --------------------------------------------------
