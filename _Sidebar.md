@@ -63,6 +63,9 @@
 [Rotation in box](https://github.com/lethe-cfd/lethe/wiki/Example-15-:-Rotation-in-Box)
 
 [Triangulation motion of a cube with particles](https://github.com/lethe-cfd/lethe/wiki/Example-15-:-Triangulation-motion-of-a-cube-with-particles)    
+
+[Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-17-:-Rotating-Drum-With-Post-Processing) 
+
 ## Radioactive Particle Tracking (RPT)
 
 [Photon Count Calculation in a cylindrical vessel](https://github.com/lethe-cfd/lethe/wiki/Photon-count-calculation)
