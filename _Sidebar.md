@@ -69,6 +69,7 @@
 ## Radioactive Particle Tracking (RPT)
 
 [Photon Count Calculation in a cylindrical vessel](https://github.com/lethe-cfd/lethe/wiki/Photon-count-calculation)
+
 [Tuning Count Calculation Model Parameters with NOMAD](https://github.com/lethe-cfd/lethe/wiki/Tuning-Parameters-with-NOMAD)
 
 ## CFD-DEM
