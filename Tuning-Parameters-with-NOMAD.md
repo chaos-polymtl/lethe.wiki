@@ -25,9 +25,6 @@ subsection rpt parameters
 end
 </pre></code>
 
-* `tuning` : Enable to tuning parameters with NOMAD through showing the cost function in terminal 
-* `cost function type` : Type of cost function to evaluate 
-* `experimental data file` : Filename of the text file with experimental/artificial counts (.experimental)
 
 In the subsection “parameter tuning”, we enable parameters tuning, specify a type of cost function and define a set of artificial counts to compare with calculated counts. Parameters used of the tuning of the model parameters are described in the [RPT Parameters documentation](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS#Parameter-tuning).
 
