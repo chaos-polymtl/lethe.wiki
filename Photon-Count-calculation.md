@@ -3,39 +3,61 @@ In this example, photon counts calculation for a single radioactive particle tha
 <img src="./images/rpt3.png" width="300">
 
 ## Parameter file
-In the subsection “rpt parameters”, we define a set of positions inside the reactor. Using “particle positions file” option we specify the file’s name that Lethe uses as input to determine the particle’s positions. In this example we use 10e6 iterations for the Monte-Carlo simulation. “Monte-Carlo iteration” option defines the number of traced gamma-rays from each particle position to the detector within the defined solid angle. If the user is interested in exporting the photon count number in the format of a .csv file, the “export counts” option should be set to true. 
+In the subsection “rpt parameters”, we define a set of positions inside the reactor. Common parameters for the RPT simulation are described as follows : 
+* `particle positions file` : Filename of the text file with a set of positions inside the reactor (.particle) <br>
+   <b>Required header</b> : particle_positions_x particle_positions_y particle_positions_z
+* `verbosity` : Enable to show photon counts numbers results in realtime in terminal
+* `export counts` : Enable to export photon counts numbers in .csv od .dat file
+* `counts file ` : Filename of export counts file (.csv or .dat)
+* `monte carlo iteration ` : Defines the number of traced gamma-rays from each particle position to the detector within the defined solid angle
+* `random number seed ` : Seed number for the random number generator, using a particular number allows to run the same series of numbers
+* `reactor radius` : Radius of the reactor vessel (cylinder only)
+* `peak-to-total ratio` : The proportion of the events appearing in the full energy peak to the total number of events (model parameter)
+* `sampling time` : Sampling time of detector(s) (model parameter)
+* `dead time` : Dead time of the detector per accepted pulse (model parameter)
+* `activity` : Activity of the tracer (model parameter)
+* `gamma-rays emitted` : Number of gamma-rays emitted by each disintegration (model parameter)
+* `attenuation coefficient reactor` : Total linear attenuation coefficient of the medium, reactor wall and air (model parameter)
+* `attenuation coefficient detector` : Total linear attenuation coefficient of the detector (model parameter)
 
-<pre><code>
-    set particle positions file          = positions1.particle
+
+<pre><code># --------------------------------------------------
+# RPT Monte Carlo technique
+#---------------------------------------------------
+subsection rpt parameters
+    set particle positions file          = positions.particle
+    set verbosity                        = verbose
     set export counts                    = true
-    set monte carlo iteration            = 1000000
-    set random number seed               = auto
-    set reactor radius       	         = 0.1
-    set peak-to-total ratio  	         = 0.4
-    set sampling time        	         = 1
-end
-</pre></code>
-
-In the subsection “parameter tuning”, and in order to calculate the photon counts for a given mesh, the user must set the “tuning” option to false in order to avoid the parameter tunning process. Parameters related to the detector such as dead time, and attenuation coefficients must be specified in this section. Moreover, the tracer particle activity also should be defined here. 
-
-<pre><code>
-    set tuning                           = false	
-    set dead time       		 = 2.7e-6
-    set activity  			 = 9.5e6
+    set counts file                      = counts.csv
+    set monte carlo iteration            = 100000
+    set random number seed               = 0
+    set reactor radius       		 = 0.1
+    set peak-to-total ratio  		 = 0.4
+    set sampling time        		 = 1
+    set dead time       		 = 1e-5
+    set activity  			 = 2e6
     set gamma-rays emitted        	 = 2
-    set attenuation coefficient reactor  = 7.1
+    set attenuation coefficient reactor  = 10
     set attenuation coefficient detector = 21.477
 end
 </pre></code>
 
-In the subsection “detector parameters”, we specify the file that contains the position of the detector face canter and the position of a point inside the detector on its axis. In this example, the detector face center position is [0.15, 0, 0.08] and [0.17, 0, 0.08] is another point on the detector’s axis.
+In the subsection “detector parameters”, we specify the file that contains the position of the detector face center and the position of a point inside the detector on its axis. In this example, the detector face center position is [0.15, 0, 0.08] and [0.17, 0, 0.08] is another point on the detector’s axis. The parameters for detectors are described as follows : 
 
-<pre><code>
-    set detector positions file          = positions1.detector
+* `detector positions file` : Filename of the text file with positions of detector(s) (.detector)<br>
+   <b>Required header</b> : face_positions_x face_positions_y face_positions_z middle_positions_x middle_positions_y middle_positions_z
+* `radius` : Radius of detector(s) (all detectors must have the same dimensions)
+* `length` : Length of detector(s) (all detectors must have the same dimensions)
+
+<pre><code>#---------------------------------------------------
+# Detector parameters
+#---------------------------------------------------
+    set detector positions file          = positions.detector
     set radius       			 = 0.0381 
     set length                           = 0.0762
 end
 </pre></code>
+
 ## Results
 The plots below visualize the received photon counts by the detector from different positions inside the cylinder. The algorithm of RPT works based on a precise phenomenological model which relates the spatial coordinate of the radioactive particle and the number of photon counts received by the detector. The following plots are the top view (x-y plane) and front view (x-z plane) of the vessel. As it is shown, if the particle is placed in an area closer to the detector, the detector senses a higher amount of gamma-rays intensity compared to the areas further from the detector’s face.
 
