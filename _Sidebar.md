@@ -72,6 +72,8 @@
 
 [Tuning Count Calculation Model Parameters with NOMAD](https://github.com/lethe-cfd/lethe/wiki/Tuning-Parameters-with-NOMAD)
 
+[Path Reconstruction with Cells of a Mesh](https://github.com/lethe-cfd/lethe/wiki/Path-Reconstruction-with-Cells-of-a-Mesh)
+
 ## CFD-DEM
 [Flow through a Packed Bed](https://github.com/lethe-cfd/lethe/wiki/Example-14-:-Flow-through-a-Packed-Bed)
 
