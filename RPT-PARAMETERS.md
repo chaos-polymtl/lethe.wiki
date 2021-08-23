@@ -68,15 +68,22 @@ end
 This subsection contains information regarding the photon count calculation which has also been used in the detector’s parameter tunning process.  Setting “tuning” to false allows Lethe-RPT to calculates the photon counts at each particle position with respect to the detector. In order to tune the detector’s parameter this option musted be set to true.
 “Gamma-rays emitted” indicates the number gamma-rays emitted by each disintegration. RPT technique works based on the attenuation of the light which travels from the tracer particle to the detector through the reactor. Therefore, the attenuation coefficient of the detector’s crystal and that of the materials inside the reactor must be specified. These parameters respectively are defined as “attenuation coefficient detector” and “attenuation coefficient reactor”. The “dead time” specifies detector dead time parameter and “activity” declares the radioactive source activity.
 
-<pre><code>subsection Parameter tuning
-    set tuning                           = false	
-    set dead time       		 = 2.7e-6
-    set activity  			 = 9.5e6
-    set gamma-rays emitted        	 = 2
-    set attenuation coefficient reactor  = 7.1
-    set attenuation coefficient detector = 21.477
+* `tuning` : Enable to tuning parameters with NOMAD through showing the cost function in terminal <br>
+   <i>Options</i> : `true` or `false`
+* `cost function type` : Type of cost function to evaluate <br>
+   <i>Options</i> : `Larachi`, `l1` or `l2`
+* `experimental data file` : Filename of the text file with experimental/artificial counts <br>
+   <i>Options</i> : Any text file with `.experimental` extension with the <b>required header</b> : experimental_counts
+
+<pre><code># --------------------------------------------------
+# Tuning with NOMAD
+#---------------------------------------------------
+subsection parameter tuning
+	set tuning                           = true
+	set cost function type               = larachi
+	set experimental data file           = noisy_counts.experimental
 end
-</code></pre>
+</pre></code>
 
 ## Detector parameters
 This subsection contains the specific information of the detector. 
