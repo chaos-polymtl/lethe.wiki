@@ -37,10 +37,10 @@ Depending of flags associated to the final best cell, it generates a status :
   - Status 1 : The final cell for the reconstructed position contains the real position but required the cost function use
   - Status 2 : The final cell for the reconstructed position contains the real position but is not at the refined level
   - Status 3 : The final cell for the reconstructed position contains the real position but required the cost function use and is not at the refined level
-  - Status 4 : The final cell for the reconstructed position does not contains the real position
-  - Status 5 : The final cell for the reconstructed position does not contains the real position and required the cost function use
-  - Status 6 : The final cell for the reconstructed position does not contains the real position and is not at the refined level
-  - Status 7 : The final cell for the reconstructed position does not contains the real position, required the cost function use and is not at the refined level
+  - Status 4 : The final cell for the reconstructed position does not contain the real position
+  - Status 5 : The final cell for the reconstructed position does not contain the real position and required the cost function use
+  - Status 6 : The final cell for the reconstructed position does not contain the real position and is not at the refined level
+  - Status 7 : The final cell for the reconstructed position does not contain the real position, required the cost function use and is not at the refined level
 
 The reconstruction parameters are described in the [Reconstruction section of the RPT Parameters documentation](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS#Reconstruction-parameters).
 
