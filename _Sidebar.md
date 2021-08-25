@@ -70,9 +70,9 @@
 
 [Photon Count Calculation in a cylindrical vessel](https://github.com/lethe-cfd/lethe/wiki/Photon-count-calculation)
 
-[Tuning Count Calculation Model Parameters with NOMAD](https://github.com/lethe-cfd/lethe/wiki/Tuning-Parameters-with-NOMAD)
+[Tuning Count Calculation Model Parameters with NOMAD](https://github.com/lethe-cfd/lethe/wiki/[WIP]-Tuning-Parameters-with-NOMAD)
 
-[Path Reconstruction with Grid Cells](https://github.com/lethe-cfd/lethe/wiki/Particle-Reconstruction-with-Grid-Cells)
+[Path Reconstruction with Grid Cells](https://github.com/lethe-cfd/lethe/wiki/[WIP]-Particle-Reconstruction-with-Grid-Cells)
 
 ## CFD-DEM
 [Flow through a Packed Bed](https://github.com/lethe-cfd/lethe/wiki/Example-14-:-Flow-through-a-Packed-Bed)
