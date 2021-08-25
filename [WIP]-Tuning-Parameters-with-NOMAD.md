@@ -34,7 +34,7 @@ In the subsection “parameter tuning”, we enable parameters tuning, specify a
 subsection parameter tuning
 	set tuning                           = true
 	set cost function type               = larachi
-	set experimental data file           = noisy_counts.experimental
+	set experimental data file           = real_counts.experimental
 end
 </pre></code>
 
