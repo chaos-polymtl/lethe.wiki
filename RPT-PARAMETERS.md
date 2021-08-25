@@ -136,10 +136,10 @@ Depending of flags associated to the final best cell, it generates a status :
   - Status 1 : The final cell for the reconstructed position contains the real position but required the cost function use
   - Status 2 : The final cell for the reconstructed position contains the real position but is not at the refined level
   - Status 3 : The final cell for the reconstructed position contains the real position but required the cost function use and is not at the refined level
-  - Status 4 : The final cell for the reconstructed position does not contains the real position
-  - Status 5 : The final cell for the reconstructed position does not contains the real position and required the cost function use
-  - Status 6 : The final cell for the reconstructed position does not contains the real position and is not at the refined level
-  - Status 7 : The final cell for the reconstructed position does not contains the real position, required the cost function use and is not at the refined level
+  - Status 4 : The final cell for the reconstructed position does not contain the real position
+  - Status 5 : The final cell for the reconstructed position does not contain the real position and required the cost function use
+  - Status 6 : The final cell for the reconstructed position does not contain the real position and is not at the refined level
+  - Status 7 : The final cell for the reconstructed position does not contain the real position, required the cost function use and is not at the refined level
 
 * `known positions file ` : Filename of the text file which contains the known/real positions to use `analyse position` <br>
    <i>Options</i> : Any text file with `.known` extension with the <b>required header</b> : positions_x positions_y positions_z
