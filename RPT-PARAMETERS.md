@@ -7,6 +7,7 @@ The parameter file is composed of different subsections. In the following, the p
  1. [RPT parameters](#RPT-parameters)
  1. [Parameter tuning](#Parameter-tuning)
  1. [Detector parameters](#Detector-parameters)
+ 1. [Reconstruction parameters](#Reconstruction-parameters)
 
 ## RPT parameters
 
@@ -24,6 +25,8 @@ This subsection contains the general information for photon count calculation wh
 * `random number seed ` : Seed number for the random number generator, using a particular number allows to run the same series of numbers <br>
    <i>Options</i> : Any positive integer
 * `reactor radius` : Radius of the cylindrical reactor vessel [m] <br>
+   <i>Options</i> : Any positive float
+* `reactor height` : Height of the cylindrical reactor vessel [m] <br>
    <i>Options</i> : Any positive float
 
 The following parameters are variables in the gamma-ray Monte-Carlo model from [Beam](https://doi.org/10.1016/0029-554X(78)90081-2):
@@ -64,6 +67,26 @@ subsection rpt parameters
 end
 </pre></code>
 
+## Detector parameters
+This subsection contains the specific information of the detector. 
+“Detector position file” defines the files that Lethe uses to read the detector positions. This file includes the position of detector face center and the position of a point inside the detector on its axis. 
+
+* `detector positions file` : Filename of the text file with positions of detector(s) <br>
+   <i>Options</i> : Any text file with `.detector` extension with the <b>required header</b> : face_positions_x face_positions_y face_positions_z middle_positions_x middle_positions_y middle_positions_z
+* `radius` : Radius of detector(s) (all detectors must have the same dimensions) <br>
+   <i>Options</i> : Any positive float
+* `length` : Length of detector(s) (all detectors must have the same dimensions) <br>
+   <i>Options</i> : Any positive float
+
+<pre><code>#---------------------------------------------------
+# Detector parameters
+#---------------------------------------------------
+    set detector positions file          = positions.detector
+    set radius       			 = 0.0381 
+    set length                           = 0.0762
+end
+</pre></code>
+
 ## Parameter tuning
 This subsection contains information regarding the tuning parameters with NOMAD. Enable tuning parameters needs the `verbosity` parameter in the previous subsection to be disable thought setting it as `quiet` otherwise it will interract with NOMAD since it needs the cost function value only. So far there's 3 types of cost function implemented, one from the [Larachi](https://doi.org/10.1016/0168-9002(94)91343-9), L1 ad L2. To tune parameters, the cost function compare the calculated counts with the Monte Carlo technique and the measured counts that are provided in the .experimental file.
 
@@ -85,7 +108,6 @@ This subsection contains information regarding the tuning parameters with NOMAD.
 * `experimental data file` : Filename of the text file with experimental/artificial counts <br>
    <i>Options</i> : Any text file with `.experimental` extension with the <b>required header</b> : experimental_counts
 
-
 <pre><code># --------------------------------------------------
 # Tuning with NOMAD
 #---------------------------------------------------
@@ -96,23 +118,47 @@ subsection parameter tuning
 end
 </pre></code>
 
-## Detector parameters
-This subsection contains the specific information of the detector. 
-“Detector position file” defines the files that Lethe uses to read the detector positions. This file includes the position of detector face center and the position of a point inside the detector on its axis. 
+## Reconstruction parameters
+* `refinement` : Set the highest refinement level of the grid (limited by RAM capacity) <br>
+   <i>Options</i> : Any positive integer
+* `coarse mesh level` : Set the refinement level of the coarse mesh which is the first level for research throught cells <br>
+   <i>Options</i> : Any positive integer <= `refinement`
+* `reconstruction counts file` : Filename of the text file with reconstruction counts <br>
+   <i>Options</i> : Any text file with `.reconstruction` extension with the <b>required header</b> :   
+detector_counts_0 detector_counts_1 ... detector_counts_n
+* `export reconstruction positions file` : Filename of the .csv or .dat file for results exportation <br>
+   <i>Options</i> : Any filename with `.csv` or `.data` extension
+* `analyse positions` : Enable to analyse the status of final cells of reconstructed positions  <br>
+   <i>Options</i> : `true` or `false`
 
-* `detector positions file` : Filename of the text file with positions of detector(s) <br>
-   <i>Options</i> : Any text file with `.detector` extension with the <b>required header</b> : face_positions_x face_positions_y face_positions_z middle_positions_x middle_positions_y middle_positions_z
-* `radius` : Radius of detector(s) (all detectors must have the same dimensions) <br>
-   <i>Options</i> : Any positive float
-* `length` : Length of detector(s) (all detectors must have the same dimensions) <br>
-   <i>Options</i> : Any positive float
+Depending of flags associated to the final best cell, it generates a status : 
+  - Status 0 : The final cell for the reconstructed position contains the real position
+  - Status 1 : The final cell for the reconstructed position contains the real position but required the cost function use
+  - Status 2 : The final cell for the reconstructed position contains the real position but is not at the refined level
+  - Status 3 : The final cell for the reconstructed position contains the real position but required the cost function use and is not at the refined level
+  - Status 4 : The final cell for the reconstructed position does not contains the real position
+  - Status 5 : The final cell for the reconstructed position does not contains the real position and required the cost function use
+  - Status 6 : The final cell for the reconstructed position does not contains the real position and is not at the refined level
+  - Status 7 : The final cell for the reconstructed position does not contains the real position, required the cost function use and is not at the refined level
 
-<pre><code>#---------------------------------------------------
-# Detector parameters
+* `known positions file ` : Filename of the text file which contains the known/real positions to use `analyse position` <br>
+   <i>Options</i> : Any text file with `.known` extension with the <b>required header</b> : positions_x positions_y positions_z
+
+<pre><code># --------------------------------------------------
+# Particle reconstruction
 #---------------------------------------------------
-    set detector positions file          = positions.detector
-    set radius       			 = 0.0381 
-    set length                           = 0.0762
+subsection reconstruction
+    set refinement                              = 6
+    set coarse mesh level                       = 1
+    set reconstruction counts file              = counts.reconstruction
+    set export reconstruction positions file    = reconstruction.csv
+    set analyse positions                       = true
+    set known positions file                    = positions.known
 end
 </pre></code>
+
+
+
+
+
 
