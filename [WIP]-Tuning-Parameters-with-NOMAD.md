@@ -38,7 +38,7 @@ subsection parameter tuning
 end
 </pre></code>
 
-In the subsection “detector parameters”, we specify the file that contains the position of the detector face center and the position of a point inside the detector on its axis. In this example, the detector face center position is [0.15, 0, 0.08] and [0.17, 0, 0.08] is another point on the detector’s axis. The detector parameters are described in the [RPT Parameters documentation](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS#Detector-parameters). 
+In the subsection “detector parameters”, we specify the file that contains the position of the detector face center and the position of a point inside the detector on its axis. In this example, the detector face center position is [0.2,0,0.075] and [0.2381,0,0.075] is another point on the detector’s axis. The detector parameters are described in the [RPT Parameters documentation](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS#Detector-parameters). 
 
 <pre><code>#---------------------------------------------------
 # Detector parameters
