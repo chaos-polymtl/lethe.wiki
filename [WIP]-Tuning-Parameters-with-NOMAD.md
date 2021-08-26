@@ -72,6 +72,7 @@ Two files are not used in the example execution but are still provided in the
 current directory. "noisy_positions.particle" keeps track of the positions used 
 to generate noisy_counts.experimental and "real_counts.experimental" are results
  of artificial data with no noise with 10 000 000 MC iterations.
+
 In this example in order to test the ability of NOMAD to predict the unknowns (dead time, activity, attenuation coefficient reactor) from noisy data, we have generated an artificial set of experimental counts which are exposed to the noise. This can be helpful due to the experimental error that may result in a noisy data set.
 
 
