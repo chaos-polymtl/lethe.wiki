@@ -82,7 +82,17 @@ The best feasible solution reported by NOMAD gives the following values for each
 <pre><code># --------------------------------------------------
 # Best feasible solution
 #---------------------------------------------------
-	Detector dead time                   = 1.064e-05
-	Source activity                      = 2.03125e+06
+	Detector dead time                   = 1.064e-5
+	Source activity                      = 2.03125e6
 	Reactor attenuation coefficient      = 10.1539
+</pre></code>
+
+The real values to generate the artificial data set as mentioned in parameter file section are:
+
+<pre><code># --------------------------------------------------
+# Real values for generating data set
+#---------------------------------------------------
+	Detector dead time                   = 1e-5
+	Source activity                      = 2e6
+	Reactor attenuation coefficient      = 10
 </pre></code>
