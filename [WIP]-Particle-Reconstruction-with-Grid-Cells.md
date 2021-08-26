@@ -24,7 +24,7 @@ subsection rpt parameters
 end
 </pre></code>
 
-In the subsection “reconstruction parameters”, we specify the coarse mesh level of the reactor grid and the refinement level, the reconstruction counts filename to get the counts measured by all detectors and enable the analysis of the positions. Then measured counts and related positions are known, it allows to track if the final cell for a position reconstruction is in the same cell than the known position. Also, it assigns a status to the final cell giving information about the use of cost function or not as the incapacity to find a cell at refined level or not. 
+In the subsection “reconstruction parameters”, we specify the coarse mesh level of the reactor grid and the refinement level, the reconstruction counts file provides the measured counts by all detectors. As in this example the measured counts and the real related positions are known, by activating the analysis option we are allowed to track the precision of the algorithm to find out if the final reconstructed cell is the same cell than the known position. Also, it assigns a status to the final cell giving information about the use of cost function or not as the incapacity to find a cell at refined level or not. 
 
 Flag of the best cells after analysis of reconstructed positions vs real positions (many status can be associated to a cell) are explained as follows :
   - right_cell :    The reconstructed position is in the same cell than the real position
