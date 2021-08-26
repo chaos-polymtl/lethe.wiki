@@ -77,4 +77,13 @@ In this example in order to test the ability of NOMAD to predict the unknowns (d
 
 
 ## Results
-...
+The best feasible solution reported by NOMAD gives the following values for each unknown.
+
+<pre><code># --------------------------------------------------
+# Best feasible solution
+#---------------------------------------------------
+	Detector dead time                   = 1.064e-05
+	Source activity                      = 2.03125e+06
+	Reactor attenuation coefficient      = 10.1539
+end
+</pre></code>
