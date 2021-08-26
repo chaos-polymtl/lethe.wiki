@@ -1,4 +1,4 @@
-This example uses the rpt_cell_reconstruction_3d application to find particle positions of a radioactive particle with counts data of 6 detectors.
+This example uses the rpt_cell_reconstruction_3d application to find particle positions of a radioactive particle using counts data provided by 6 detectors.
 It uses grid cells for reconstruction, which means, it aims to find the cell in which the particle is and assigns the center position of the "final best" cell to the radioactive particle for each recorded counts for a position in the path.
 
 ## Parameter file
