@@ -1,4 +1,4 @@
-In this example, ...
+In this example in order to test the ability of NOMAD to predict the unknowns (dead time, activity, attenuation coefficient reactor) from noisy data, we have generated an artificial set of experimental counts which are exposed to the noise. To generate this data set we have applied noise on particle positions with a normal distribution (mu = 0, sigma = 2 mm), then we have calculated the counts on the new set of particle positions. Using the real particle positions with noisy counts provides us the opportunity of testing NOMAD on noisy experimental data set.
 
 ## Parameter file
 In the subsection “rpt parameters”, we define a set of real positions (theoretical values of inside the reactor. Common parameters for the RPT simulation are described in the RPT parameters subsection in the [RPT Parameters documentation](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS#RPT-parameters).
