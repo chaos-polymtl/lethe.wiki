@@ -1,7 +1,7 @@
 In this example, ...
 
 ## Parameter file
-In the subsection “rpt parameters”, we define a set of real positions (theorical values of inside the reactor. Common parameters for the RPT simulation are described in the RPT parameters subsection in the [RPT Parameters documentation](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS#RPT-parameters).
+In the subsection “rpt parameters”, we define a set of real positions (theoretical values of inside the reactor. Common parameters for the RPT simulation are described in the RPT parameters subsection in the [RPT Parameters documentation](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS#RPT-parameters).
 
 Note : verbosity MUST be `quiet` since NOMAD get the cost function value in terminal for its MADS algorithm.
 <pre><code># --------------------------------------------------
@@ -71,7 +71,8 @@ Note :
 Two files are not used in the example execution but are still provided in the 
 current directory. "noisy_positions.particle" keeps track of the positions used 
 to generate noisy_counts.experimental and "real_counts.experimental" are results
- of articifial data with no noise with 10 000 000 MC iterations.
+ of artificial data with no noise with 10 000 000 MC iterations.
+In this example in order to test the ability of NOMAD to predict the unknowns (dead time, activity, attenuation coefficient reactor) from noisy data, we have generated an artificial set of experimental counts which are exposed to the noise. This can be helpful due to the experimental error that may result in a noisy data set.
 
 
 ## Results
