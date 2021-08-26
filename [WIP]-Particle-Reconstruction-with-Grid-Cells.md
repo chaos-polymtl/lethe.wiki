@@ -1,5 +1,5 @@
-This example uses the rpt_cell_reconstruction_3d application to find particle positions of a radioactive particle using counts data provided by 6 detectors.
-It uses grid cells for reconstruction, which means, it aims to find the cell in which the particle is and assigns the center position of the "final best" cell to the radioactive particle for each recorded counts for a position in the path.
+This example uses the rpt_cell_reconstruction_3d application to find particle positions of a radioactive particle using experimental counts data provided by 6 detectors.
+It uses grid cells for reconstruction, which means, it aims to find the cell which particle exist in and assigns the center position of the "final best" cell to the particle for each recorded in the particle trajectory.
 
 ## Parameter file
 In the subsection “rpt parameters”, we define common parameters for the RPT simulation which are described in the RPT parameters subsection in the [RPT Parameters documentation](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS#RPT-parameters). The reactor height is an important parameters for this feature since all the dimension of the reactor are needed for the grid.
