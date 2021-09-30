@@ -174,10 +174,7 @@ end
 # CFD-DEM
 #---------------------------------------------------
 subsection cfd-dem
-   set shock capturing = false
-   set reference velocity = 0.5
    set grad div = true
-   set full stress tensor = false
    set drag model = difelice
 end
 </pre></code>
