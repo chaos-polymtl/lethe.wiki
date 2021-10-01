@@ -730,3 +730,42 @@ end
 
 # **Visualization** # 
 Once the solver executable and parameter file are provided, the simulation can be started. After finishing the simulation, user can open the output files (with extension .vtu in the test folder) using visualization software, such as ParaView.
+
+## Void Fraction ##
+This subsection is required for the gas_vans solver as well as for the cfd-dem coupling. It allows the user to specify the method for void fraction calculation when there exists more than one phase in the simulation domain. Based on the method chosen, further parameters may be required as shown the the section below.
+<pre><code>subsection void fraction
+   set mode = dem
+   set read dem = true
+   set dem file name = dem
+   set l2 smoothing factor = 0.0
+   set l2 lower bound = 0.35
+   set l2 upper bound = 1
+end
+</code></pre>
+
+* The `mode` parameter allows the user to choose the method for void fraction calculation. Currently, there are two methods implemented. The first one is to calculate the void fraction from `function`. In this case, an additional subsection is required to insert the function such as:
+<pre><code>
+     subsection function
+     set Function expression = 0.5 + 0.25*sin(pi*x)*sin(pi*y)
+     end
+</code></pre>
+If the `mode` chosen is `dem`, then the void fraction is calculated using the Particle Centered Method. In this method, the remaining parameters are required.
+* The `read dem` allows us to read an already existing dem simulation result which can be obtained from checkpointing the Lethe-DEM simulation. This is important as the gls_vans solver requires reading an initial dem triangulation and particle information to simulate flows in the presence of particles. 
+* The `dem_file_name` parameter specifies the prefix of the dem files that must be read.
+* The `l2 smoothing factor` is a smoothing length used for smoothing the L2 projection of the void fraction to avoid sharp discontinuities which can lead to instabilities in the simulation.
+* The `l2 lower bound` and `l2 upper bound` are the minimum and maximum values around which the void fraction is bounded. This is important especially for upper bounds as the void fraction can sometimes slightly exceed a value of 1 when projected.
+
+## CFD-DEM ##
+This subsection includes parameters related to multiphase flow simulations using the both the gas_vans solver and the cfd-dem solver within Lethe. 
+<pre><code>
+subsection cfd-dem
+   set grad div = true
+   set drag model = rong
+   set post processing = true
+   set coupling frequency = 100
+end
+</code></pre>
+* The `grad div` parameter allows the enabling of the grad div stabilization for the Volume Averaged Navier Stokes equations. This allows for a much better mass conservation of the system.
+* The `drag model` parameter allows to choose the type of drag model to be implemented for the calculation of the drag force between the particles and the fluids.
+* The `post processing` parameter, when enabled allows the calculation of the pressure drop, void fraction in the packed region, and the mass conservation in a packed bed.
+* The `coupling frequency` parameter is only applicable for the cfd-dem solver and it determines the number of DEM iterations per 1 CFD iteration.   
