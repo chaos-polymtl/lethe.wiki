@@ -26,6 +26,9 @@ In the parameter file format, the parameters are established one by one using th
  1. [Post-Processing](#post-processing)
  1. [Force and Torques calculation](#force-and-torques-calculation)
  1. [Dynamic flow control](#dynamic-flow-control)
+ 1. [Void Fraction](#void_fraction)
+ 1. [CFD-DEM](#cfd-dem)
+
 
 ## Simulation Control ##
 This subsection contains the general information of the simulation, including the time integration method and the general output names. It is the most commonly modified section for a simulation.
