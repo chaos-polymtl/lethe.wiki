@@ -63,7 +63,7 @@ On Linux, use `scp` (for secure copy) to copy needed files for the simulation (`
 
 On Windows, use third-party, such as `PuTTY` (see the [wiki page on Transferring data](https://docs.computecanada.ca/wiki/Transferring_data)))
 
-## Saving ssh key (Linux)
+## Annex: saving ssh key (Linux)
 
 To save your key on the cluster, so that it is not asked at each log or file copy, generate your ssh-key with:
 
