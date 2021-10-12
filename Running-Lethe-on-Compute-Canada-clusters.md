@@ -48,3 +48,21 @@ make -jX
 </code></pre>
 
 ## Copying local files
+
+On Linux, use `scp` (for secure copy) to copy needed files for the simulation (`prm`, `msh`):
+<pre><code>scp /home/path/in/your/computer/*.prm username@clustername.calculcanada.ca:/home/teamname/username/path/in/cluster
+</code></pre>
+
+On Windows, use third-party, such as `PuTTY` (see the [wiki page on Transferring data](https://docs.computecanada.ca/wiki/Transferring_data)))
+
+## Saving ssh key (Linux)
+
+To save your key on the cluster, so that it is not asked at each log or file copy, generate your ssh-key with:
+
+<pre><code>ssh-keygen
+</code></pre>
+
+and copy it on the cluster:
+
+<pre><code>ssh-copy-id username@clustername.calculcanada.ca
+</code></pre>
