@@ -1,5 +1,6 @@
-## Beluga, Graham or Cedar
-Compiling Lethe on Beluga, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos`, `Parmetis` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes.
+## Installing deal.ii and compiling Lethe
+
+Compiling Lethe on Beluga, Niagara, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos`, `Parmetis` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes.
 
 Before loading `Trilinos`, `Parmetis` and `P4est`, we need to load the prerequisite modules:
 
@@ -19,7 +20,6 @@ Loading `Parmetis4.0.3`:
 Loading `P4est2.0`:
 
 <pre><code>module load p4est/2.0</code></pre>
-
 
 Then, we can clone and compile `dealii`. To clone the master branch from `dealii` github repository:
 
@@ -47,3 +47,4 @@ cmake ../lethe -DCMAKE_BUILD_TYPE=Release
 make -jX
 </code></pre>
 
+## Copying local files
