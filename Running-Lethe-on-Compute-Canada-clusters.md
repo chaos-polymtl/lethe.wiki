@@ -1,8 +1,6 @@
-## Installing deal.ii and compiling Lethe
+## Installing deal.ii
 
-Compiling Lethe on Beluga, Niagara, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos`, `Parmetis` and `P4est` modules should be loaded. Note that all these operations can be performed on login nodes.
-
-Before loading `Trilinos`, `Parmetis` and `P4est`, we need to load the prerequisite modules:
+All operations can be performed on login nodes. Before loading `Trilinos`, `Parmetis` and `P4est`, we need to load the prerequisite modules:
 
 <pre><code>module load nixpkgs/16.09
 module load gcc/7.3.0
@@ -36,16 +34,28 @@ Where `X` is the number of processors used for the compilation. On login nodes, 
 
 :warning: if `make install` triggers an error, run the command `which trilinos`. If it returns `/usr/bin/which: no trilinos in`, try removing the deal.ii build folder, recreating it and specify explicitly libraries' paths on the `cmake`.
 
-Finally, we can download `Lethe` and compile it in Release mode using the `dealii` library:
+## Compiling Lethe
+
+After installing deal.ii, compiling `Lethe` on Beluga, Niagara, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos`, `Parmetis` and `P4est` modules should be loaded. 
+
+Download `Lethe` and compile it in Release mode using the `dealii` library:
 
 <pre><code>git clone https://github.com/lethe-cfd/lethe.git</code></pre>
 
 Create along a `build` directory for `Lethe`, and run in it:
 <pre><code>
-cmake -DDEAL_II_DIR=/path/to/dealii/installation/folder ../lethe
-cmake ../lethe -DCMAKE_BUILD_TYPE=Release
+cmake ../lethe -DDEAL_II_DIR=/path/to/dealii/installation/folder -DCMAKE_BUILD_TYPE=Release
 make -jX
 </code></pre>
+
+To install `Lethe`, so that applications can be found easily in `installation-folder/bin`, use:
+
+<pre><code>
+cmake ../lethe  -DDEAL_II_DIR=/path/to/dealii/installation/folder -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
+make install -jX
+</code></pre>
+
+where `X` is the number of processors used (`X<=8` on login nodes).
 
 ## Copying local files
 
