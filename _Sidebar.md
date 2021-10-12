@@ -6,7 +6,7 @@
 
 [Launching your first simulation](https://github.com/lethe-cfd/lethe/wiki/Launching-your-first-simulation)
 
-[Running Lethe on Compute Canada](https://github.com/lethe-cfd/lethe/wiki/Compiling-on-Compute-Canada-clusters)
+[Running Lethe on Compute Canada](https://github.com/lethe-cfd/lethe/wiki/Running-Lethe-on-Compute-Canada-clusters)
 
 ## Parameter files
 
