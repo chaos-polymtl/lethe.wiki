@@ -58,8 +58,10 @@ where `X` is the number of processors used (`X<=8` on login nodes).
 ## Copying local files
 
 On Linux, use `scp` (for secure copy) to copy needed files for the simulation (`prm`, `msh`):
-<pre><code>scp /home/path/in/your/computer/*.prm username@clustername.calculcanada.ca:/home/teamname/username/path/in/cluster
+<pre><code>scp /home/path/in/your/computer/*.prm username@clustername.calculcanada.ca:/scratch/teamname/username/path/in/cluster
 </code></pre>
+
+NB: simulation files must be in `scratch`.
 
 On Windows, use third-party, such as `PuTTY` (see the [wiki page on Transferring data](https://docs.computecanada.ca/wiki/Transferring_data)))
 
