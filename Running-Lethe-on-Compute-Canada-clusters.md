@@ -43,15 +43,13 @@ Download `Lethe` and compile it in Release mode using the `dealii` library:
 <pre><code>git clone https://github.com/lethe-cfd/lethe.git</code></pre>
 
 Create along a `build` directory for `Lethe`, and run in it:
-<pre><code>
-cmake ../lethe -DDEAL_II_DIR=/path/to/dealii/installation/folder -DCMAKE_BUILD_TYPE=Release
+<pre><code>cmake ../lethe -DDEAL_II_DIR=/path/to/dealii/installation/folder -DCMAKE_BUILD_TYPE=Release
 make -jX
 </code></pre>
 
 To install `Lethe`, so that applications can be found easily in `installation-folder/bin`, use:
 
-<pre><code>
-cmake ../lethe  -DDEAL_II_DIR=/path/to/dealii/installation/folder -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
+<pre><code>cmake ../lethe  -DDEAL_II_DIR=/path/to/dealii/installation/folder -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
 make install -jX
 </code></pre>
 
