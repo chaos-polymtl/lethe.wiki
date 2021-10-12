@@ -89,6 +89,12 @@ module load dealii/9.3.1
 srun $HOME/lethe/inst/bin/$lethe_application_name_wanted $parameter_file_name.prm
 </code></pre>
 
+The job is sent using:
+<pre><code>sbatch job.sh
+</code></pre>
+
+Status can be followed with the `sq` command: under `ST`, `PD` indicates a pending job, and `R` a running job.
+
 ## Annex: saving ssh key (Linux)
 
 To save your key on the cluster, so that it is not asked at each log or file copy, generate your ssh-key with:
