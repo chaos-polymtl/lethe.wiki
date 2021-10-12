@@ -95,6 +95,10 @@ The job is sent using:
 
 Status can be followed with the `sq` command: under `ST`, `PD` indicates a pending job, and `R` a running job.
 
+Console outputs are written in `slurm-$jobID.out`. For instance, to display the `20` last lines from this file, use:
+<pre><code>tail -n 20 slurm-$jobID.out
+</code></pre>
+
 ## Annex: saving ssh key (Linux)
 
 To save your key on the cluster, so that it is not asked at each log or file copy, generate your ssh-key with:
