@@ -65,6 +65,30 @@ NB: simulation files must be in `scratch`.
 
 On Windows, use third-party, such as `PuTTY` (see the [wiki page on Transferring data](https://docs.computecanada.ca/wiki/Transferring_data)))
 
+## Launching simulations
+
+Simulations sent to the scheduler via batch scripts, visit Compute Canada wiki page more information about the [scheduler](https://docs.computecanada.ca/wiki/What_is_a_scheduler%3F) and [running jobs](https://docs.computecanada.ca/wiki/Running_jobs). For your convenience, an example of `job.sh` used on Niagara is given below:
+
+<pre><code>#!/bin/bash
+#SBATCH --account=$yourgroupaccount
+#SBATCH --ntasks-per-node=$X #from 1 to 40 on Niagara
+#SBATCH --nodes=1 #number of whode nodes used (each with up to 40 tasks-per-node)
+#SBATCH --time=1:00:00 #maximum time for the simulation (hh:mm:ss)
+#SBATCH --job-name=$yourjobname
+#SBATCH --mail-type=BEGIN #email preferences
+#SBATCH --mail-type=END
+#SBATCH --mail-type=FAIL
+#SBATCH --mail-user=$your.email.adress@email.provider
+
+module load CCEnv
+module load StdEnv/2020
+module load gcc/9.3.0
+module load openmpi/4.0.3
+module load dealii/9.3.1
+
+srun $HOME/lethe/inst/bin/$lethe_application_name_wanted $parameter_file_name.prm
+</code></pre>
+
 ## Annex: saving ssh key (Linux)
 
 To save your key on the cluster, so that it is not asked at each log or file copy, generate your ssh-key with:
