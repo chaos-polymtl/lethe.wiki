@@ -30,9 +30,9 @@ We can compile `dealii` in the build folder, by defining path to installation fo
 <pre><code>cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOS -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DDEAL_II_WITH_METIS=ON -DMETIS_DIR=$EBROOTPARMETIS -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation</code></pre>
 
 and :
-<pre><code>make -j <nprocessor> install</code></pre>
+<pre><code>make -jX install</code></pre>
 
-Where `<nprocessor>` is the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
+Where `X` is the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
 
 :warning: if `make install` triggers an error, run the command `which trilinos`. If it returns `/usr/bin/which: no trilinos in`, try removing the deal.ii build folder, recreating it and specify explicitly libraries' paths on the `cmake`.
 
@@ -44,6 +44,6 @@ Create along a `build` directory for `Lethe`, and run in it:
 <pre><code>
 cmake -DDEAL_II_DIR=/path/to/dealii/installation/folder ../lethe
 cmake ../lethe -DCMAKE_BUILD_TYPE=Release
-make -j<nprocessor>
+make -jX
 </code></pre>
 
