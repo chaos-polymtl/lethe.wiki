@@ -279,13 +279,14 @@ Lethe can also run a simulation using the Nitsche immersed boundary method.
 end
 </code></pre>
 
-* `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 1 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. 
+* `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 1 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. A classical value is `beta = 10`.
 * `subsection nitsche solid 0` define a solid object on which Nitsche immersed boundary is applied. Multiple solids can be added in the same fashion (add `subsection nitsche solid 1` etc.)
 * `subsection mesh` defines the solid mesh used to apply Nitsche immersed boundary. In the mesh subsection, see [Mesh](#mesh) for more details.
   * NB: if `set type = gmsh` and a simplex mesh is given, pass argument `set simplex = true` (`false` by default)
 * `subsection solid velocity` defines the solid mesh velocity with a Function expression. 
 * `enable particles motion` must be set to `true` if the shape moves. If the mesh movement is static, for example a rotating cylinder, the shape does not have to move within the fluid and this option can be set to `false`.
 * `calculate forces on solid` enables forces calculation, written in the file of name `solid force name`. 
+* `calculate torques on solid` enables torques calculation, written in the file of name `solid torque name`. 
 * `particles sub iterations` splits the particle time-stepping into n sub time steps. This enables the particles to displace less per iteration and ensures optimal working of the sort_particles_into_cells_and_subdomain() which is used to locate the cells in which the particles reside.
 * `verbosity` enables printing Nitsche intermediary results to the terminal
 * `subsection test` enables particle position printing in the terminal.
