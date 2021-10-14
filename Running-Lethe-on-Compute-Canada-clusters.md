@@ -25,8 +25,14 @@ For the sake of clarity, this is the folder structure considered for the rest of
 
 ## Installing deal.ii
 
-All operations can be performed on login nodes. Before loading `Trilinos`, `Parmetis` and `P4est`, we need to load the prerequisite modules:
+All operations can be performed on login nodes.
 
+/!\ **If on Niagara**, two additional modules are needed beforehand:
+<pre><code>module load CCEnv
+module load StdEnv/2020
+</code></pre>
+
+For any cluster (Niagara, Beluga, Niagara, Graham, Cedar), load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
 <pre><code>module load nixpkgs/16.09
 module load gcc/7.3.0
 module load openmpi/3.1.2
