@@ -63,12 +63,7 @@ In the `$HOME/lethe` directory, download `Lethe`:
 
 <pre><code>git clone https://github.com/lethe-cfd/lethe.git</code></pre>
 
-In the `$HOME/lethe/build` directory, compile it in Release mode using the `dealii` library:
-<pre><code>cmake ../lethe -DDEAL_II_DIR=../../dealii/inst -DCMAKE_BUILD_TYPE=Release
-make -j8
-</code></pre>
-
-To install `Lethe` in the `$HOME/lethe/inst` directory (applications will be in `inst/bin`), run:
+To install `Lethe` in the `$HOME/lethe/inst` directory (applications will be in `inst/bin`), run in the `$HOME/lethe/build` directory:
 
 <pre><code>cmake ../lethe  -DDEAL_II_DIR=../../dealii/inst -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../inst
 make install -j8
