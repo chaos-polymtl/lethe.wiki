@@ -1,3 +1,20 @@
+## Setting-up the folder structure
+
+In your `$HOME`, create a "dealii" folder and a "lethe" folder, each containing "build" and "inst" folders:
+<pre><code> mkdir -p {dealii,lethe}/{build,inst}
+</code></pre>
+
+The deal.ii and Lethe projects can then be cloned in their corresponding folders, as indicated later in this tutorial. 
+
+After installation is complete, the folder structure will be, for deal.ii (and likewise for Lethe):
+* `$HOME/dealii/dealii` for deal.ii git,
+* `$HOME/dealii/build` for compilation (`cmake` command),
+* `$HOME/dealii/inst` for installation (`make install` command)
+
+Folders can be open with the `cd` command (`cd $folder_path`). 
+
+For the sake of clarity, this is the folder structure considered for the rest of this tutorial.
+
 ## Installing deal.ii
 
 All operations can be performed on login nodes. Before loading `Trilinos`, `Parmetis` and `P4est`, we need to load the prerequisite modules:
@@ -5,87 +22,94 @@ All operations can be performed on login nodes. Before loading `Trilinos`, `Parm
 <pre><code>module load nixpkgs/16.09
 module load gcc/7.3.0
 module load openmpi/3.1.2
-</code></pre>
+module load trilinos/12.12.1
+module load parmetis/4.0.3
+module load p4est/2.0</code></pre>
 
-`Trilinos12.12.1` can be loaded using:
-
-<pre><code>module load trilinos/12.12.1</code></pre>
-
-Loading `Parmetis4.0.3`:
-
-<pre><code>module load parmetis/4.0.3</code></pre>
-
-Loading `P4est2.0`:
-
-<pre><code>module load p4est/2.0</code></pre>
-
-Then, we can clone and compile `dealii`. To clone the master branch from `dealii` github repository:
+Then, we can clone and compile `dealii`. To clone the master branch from `dealii` github repository, execute in `$HOME/dealii` directory:
 
 <pre><code>git clone https://github.com/dealii/dealii.git</code></pre>
 
-We can compile `dealii` in the build folder, by defining path to installation folders of `Trilinos`, `Parmetis` and `P4est`:
+We can compile `dealii` in the `$HOME/dealii/build` folder, by defining path to installation folders of `Trilinos`, `Parmetis` and `P4est`:
 
-<pre><code>cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOS -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DDEAL_II_WITH_METIS=ON -DMETIS_DIR=$EBROOTPARMETIS -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation</code></pre>
+<pre><code>cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOS -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DDEAL_II_WITH_METIS=ON -DMETIS_DIR=$EBROOTPARMETIS -DCMAKE_INSTALL_PREFIX=../inst</code></pre>
 
 and :
-<pre><code>make -jX install</code></pre>
+<pre><code>make -j8 install</code></pre>
 
-Where `X` is the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
+The argument `-jX` specifies the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
 
 :warning: if `make install` triggers an error, run the command `which trilinos`. If it returns `/usr/bin/which: no trilinos in`, try removing the deal.ii build folder, recreating it and specify explicitly libraries' paths on the `cmake`.
 
-## Compiling Lethe
+## Installing Lethe
 
 After installing deal.ii, compiling `Lethe` on Beluga, Niagara, Graham or Cedar is relatively straightforward, especially since all of these cluster share a very similar environment. To compile Lethe, the `Trilinos`, `Parmetis` and `P4est` modules should be loaded. 
 
-Download `Lethe` and compile it in Release mode using the `dealii` library:
+In the `$HOME/lethe` directory, download `Lethe`:
 
 <pre><code>git clone https://github.com/lethe-cfd/lethe.git</code></pre>
 
-Create along a `build` directory for `Lethe`, and run in it:
-<pre><code>cmake ../lethe -DDEAL_II_DIR=/path/to/dealii/installation/folder -DCMAKE_BUILD_TYPE=Release
-make -jX
+In the `$HOME/lethe/build` directory, compile it in Release mode using the `dealii` library:
+<pre><code>cmake ../lethe -DDEAL_II_DIR=../../dealii/inst -DCMAKE_BUILD_TYPE=Release
+make -j8
 </code></pre>
 
-To install `Lethe`, so that applications can be found easily in `installation-folder/bin`, use:
+To install `Lethe` in the `$HOME/lethe/inst` directory (applications will be in `inst/bin`), run:
 
-<pre><code>cmake ../lethe  -DDEAL_II_DIR=/path/to/dealii/installation/folder -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=/path/to/desired/installation
-make install -jX
+<pre><code>cmake ../lethe  -DDEAL_II_DIR=../../dealii/inst -DCMAKE_BUILD_TYPE=Release -DCMAKE_INSTALL_PREFIX=../inst
+make install -j8
 </code></pre>
-
-where `X` is the number of processors used (`X<=8` on login nodes).
 
 ## Copying local files
 
 On Linux, use `scp` (for secure copy) to copy needed files for the simulation (`prm`, `msh`):
-<pre><code>scp /home/path/in/your/computer/*.prm username@clustername.calculcanada.ca:/scratch/teamname/username/path/in/cluster
+<pre><code>scp /home/path/in/your/computer/*.prm username@clustername.calculcanada.ca:/scratch/path/in/cluster
 </code></pre>
 
-NB: simulation files must be in `scratch`.
+NB: simulation files must be in `scratch`. 
+
+To get the address of your scratch folder, in your cluster account run:
+<pre><code> cd $SCRATCH
+pwd
+</code></pre>
 
 On Windows, use third-party, such as `PuTTY` (see the [wiki page on Transferring data](https://docs.computecanada.ca/wiki/Transferring_data)))
 
+## Creating a .dealii
+
+In order to call your dealii local installation, it is convenient to create a `.dealii` file in your `$HOME` directory:
+<pre><code> nano .dealii
+</code></pre>
+
+In the nano terminal, copy-paste (with `Ctrl+Shift+V`):
+<pre><code> module load nixpkgs/16.09
+module load gcc/7.3.0
+module load openmpi/3.1.2
+module load p4est/2.0
+module load trilinos/12.12.1
+module load parmetis/4.0.3
+
+export DEAL_II_DIR=$HOME/dealii/inst/
+export PATH=$PATH:$HOME/lethe/inst/bin/
+</code></pre>
+
+Exit the nano mode with `Ctrl+x` and save the document by hitting `y` on the prompt "Save modify buffer?" (in the bottom). The prompt "File Name to Write: .dealii" should then appear, hit `Enter`.
+
 ## Launching simulations
 
-Simulations sent to the scheduler via batch scripts, visit Compute Canada wiki page more information about the [scheduler](https://docs.computecanada.ca/wiki/What_is_a_scheduler%3F) and [running jobs](https://docs.computecanada.ca/wiki/Running_jobs). For your convenience, an example of `job.sh` used on Niagara is given below:
+Simulations are sent to the scheduler via batch scripts, visit Compute Canada wiki page more information about the [scheduler](https://docs.computecanada.ca/wiki/What_is_a_scheduler%3F) and [running jobs](https://docs.computecanada.ca/wiki/Running_jobs). For your convenience, an example of `job.sh` used on Beluga is given below:
 
 <pre><code>#!/bin/bash
 #SBATCH --account=$yourgroupaccount
-#SBATCH --ntasks-per-node=$X #from 1 to 40 on Niagara
-#SBATCH --nodes=1 #number of whode nodes used (each with up to 40 tasks-per-node)
+#SBATCH --ntasks-per-node=$X #number of parallel tasks (as in mpirun -np X)
+#SBATCH --nodes=1 #number of whole nodes used (each with up to 40 tasks-per-node)
 #SBATCH --time=1:00:00 #maximum time for the simulation (hh:mm:ss)
 #SBATCH --job-name=$yourjobname
-#SBATCH --mail-type=BEGIN #email preferences
-#SBATCH --mail-type=END
+#SBATCH --mail-type=END #email preferences
 #SBATCH --mail-type=FAIL
 #SBATCH --mail-user=$your.email.adress@email.provider
 
-module load CCEnv
-module load StdEnv/2020
-module load gcc/9.3.0
-module load openmpi/4.0.3
-module load dealii/9.3.1
-
+source $HOME/.dealii
 srun $HOME/lethe/inst/bin/$lethe_application_name_wanted $parameter_file_name.prm
 </code></pre>
 
@@ -101,7 +125,7 @@ Console outputs are written in `slurm-$jobID.out`. For instance, to display the 
 
 ## Annex: saving ssh key (Linux)
 
-To save your key on the cluster, so that it is not asked at each log or file copy, generate your ssh-key with:
+To save your key on the cluster, so that it is not asked for each log or `scp`, generate your ssh-key with:
 
 <pre><code>ssh-keygen
 </code></pre>
