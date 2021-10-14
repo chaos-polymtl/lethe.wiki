@@ -91,7 +91,9 @@ In order to call your dealii local installation, it is convenient to create a `.
 </code></pre>
 
 In the nano terminal, copy-paste (with `Ctrl+Shift+V`):
-<pre><code>module load nixpkgs/16.09
+<pre><code>module load CCEnv #if on Niagara
+module load StdEnv/2020 #if on Niagara
+module load nixpkgs/16.09
 module load gcc/7.3.0
 module load openmpi/3.1.2
 module load p4est/2.0
