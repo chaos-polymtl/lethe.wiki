@@ -34,9 +34,9 @@ module load trilinos/12.12.1
 module load parmetis/4.0.3
 module load p4est/2.0</code></pre>
 
-Then, we can clone and compile `dealii`. To clone the master branch from `dealii` github repository, execute in `$HOME/dealii` directory:
+Then, we can clone and compile `dealii`. Although Lethe always supports the master branch of deal.II, we maintain an identical deal.II fork on the lethe repository. This fork is always tested to make sure it works with lethe. To clone the  `dealii` fork github repository, execute in `$HOME/dealii` directory:
 
-<pre><code>git clone https://github.com/dealii/dealii.git</code></pre>
+<pre><code>git clone https://github.com/lethe-cfd/dealii.git</code></pre>
 
 We can compile `dealii` in the `$HOME/dealii/build` folder, by defining path to installation folders of `Trilinos`, `Parmetis` and `P4est`:
 
