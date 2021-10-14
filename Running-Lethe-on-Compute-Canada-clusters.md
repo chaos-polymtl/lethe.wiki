@@ -1,3 +1,11 @@
+- [Setting-up the folder structure](#setting-up-the-folder-structure)
+- [Installing deal.ii](#installing-dealii)
+- [Installing Lethe](#installing-lethe)
+- [Copying local files](#copying-local-files)
+- [Creating a .dealii](#creating-a-dealii)
+- [Launching simulations](#launching-simulations)
+- [Annex: saving ssh key (Linux)](#annex--saving-ssh-key--linux-)
+
 ## Setting-up the folder structure
 
 In your `$HOME`, create a "dealii" folder and a "lethe" folder, each containing "build" and "inst" folders:
