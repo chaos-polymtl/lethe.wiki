@@ -27,9 +27,8 @@ For the sake of clarity, this is the folder structure considered for the rest of
 
 All operations can be performed on login nodes.
 
-:warning: **If on Niagara**, two additional modules are needed beforehand:
+:warning: **If on Niagara**, this additional module is needed beforehand:
 <pre><code>module load CCEnv
-module load StdEnv/2020
 </code></pre>
 
 For any cluster (Niagara, Beluga, Niagara, Graham, Cedar), load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
@@ -92,7 +91,6 @@ In order to call your dealii local installation, it is convenient to create a `.
 
 In the nano terminal, copy-paste (with `Ctrl+Shift+V`):
 <pre><code>module load CCEnv #if on Niagara
-module load StdEnv/2020 #if on Niagara
 module load nixpkgs/16.09
 module load gcc/7.3.0
 module load openmpi/3.1.2
