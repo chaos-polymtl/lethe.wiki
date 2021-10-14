@@ -118,6 +118,7 @@ Simulations are sent to the scheduler via batch scripts, visit Compute Canada wi
 #SBATCH --ntasks-per-node=$X #number of parallel tasks (as in mpirun -np X)
 #SBATCH --nodes=1 #number of whole nodes used (each with up to 40 tasks-per-node)
 #SBATCH --time=1:00:00 #maximum time for the simulation (hh:mm:ss)
+#SBATCH --mem=120G #memory usage per node. See cluster specification for maximal amount.
 #SBATCH --job-name=$yourjobname
 #SBATCH --mail-type=END #email preferences
 #SBATCH --mail-type=FAIL
