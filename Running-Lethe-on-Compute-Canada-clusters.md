@@ -1,7 +1,7 @@
 ## Setting-up the folder structure
 
 In your `$HOME`, create a "dealii" folder and a "lethe" folder, each containing "build" and "inst" folders:
-<pre><code> mkdir -p {dealii,lethe}/{build,inst}
+<pre><code>mkdir -p {dealii,lethe}/{build,inst}
 </code></pre>
 
 The deal.ii and Lethe projects can then be cloned in their corresponding folders, as indicated later in this tutorial. 
@@ -69,7 +69,7 @@ On Linux, use `scp` (for secure copy) to copy needed files for the simulation (`
 NB: simulation files must be in `scratch`. 
 
 To get the address of your scratch folder, in your cluster account run:
-<pre><code> cd $SCRATCH
+<pre><code>cd $SCRATCH
 pwd
 </code></pre>
 
@@ -78,11 +78,11 @@ On Windows, use third-party, such as `PuTTY` (see the [wiki page on Transferring
 ## Creating a .dealii
 
 In order to call your dealii local installation, it is convenient to create a `.dealii` file in your `$HOME` directory:
-<pre><code> nano .dealii
+<pre><code>nano .dealii
 </code></pre>
 
 In the nano terminal, copy-paste (with `Ctrl+Shift+V`):
-<pre><code> module load nixpkgs/16.09
+<pre><code>module load nixpkgs/16.09
 module load gcc/7.3.0
 module load openmpi/3.1.2
 module load p4est/2.0
@@ -94,6 +94,12 @@ export PATH=$PATH:$HOME/lethe/inst/bin/
 </code></pre>
 
 Exit the nano mode with `Ctrl+x` and save the document by hitting `y` on the prompt "Save modify buffer?" (in the bottom). The prompt "File Name to Write: .dealii" should then appear, hit `Enter`.
+
+You can then source it on the terminal with:
+<pre><code>source $HOME/.dealii
+</code></pre>
+
+and use it in your `.sh` script (see Launching simulations below).
 
 ## Launching simulations
 
