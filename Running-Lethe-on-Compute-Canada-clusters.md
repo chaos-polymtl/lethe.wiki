@@ -27,7 +27,7 @@ For the sake of clarity, this is the folder structure considered for the rest of
 
 All operations can be performed on login nodes.
 
-/!\ **If on Niagara**, two additional modules are needed beforehand:
+:warning: **If on Niagara**, two additional modules are needed beforehand:
 <pre><code>module load CCEnv
 module load StdEnv/2020
 </code></pre>
@@ -53,7 +53,7 @@ and :
 
 The argument `-jX` specifies the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
 
-:warning: if `make install` triggers an error, run the command `which trilinos`. If it returns `/usr/bin/which: no trilinos in`, try removing the deal.ii build folder, recreating it and specify explicitly libraries' paths on the `cmake`.
+:bulb: if `make install` triggers an error, run the command `which trilinos`. If it returns `/usr/bin/which: no trilinos in`, try removing the deal.ii build folder, recreating it and specify explicitly libraries' paths on the `cmake`.
 
 ## Installing Lethe
 
