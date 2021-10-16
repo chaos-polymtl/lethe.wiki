@@ -139,7 +139,7 @@ Console outputs are written in `slurm-$jobID.out`. For instance, to display the 
 <pre><code>tail -n 20 slurm-$jobID.out
 </code></pre>
 
-If you need to launch multiple simulations, such as with varying parameter, feel free to adapt one of the scripts provided on (lethe-utils)[https://github.com/lethe-cfd/lethe-utils/tree/master/python/cluster].
+If you need to launch multiple simulations, such as with varying parameter, feel free to adapt one of the scripts provided on [lethe-utils](https://github.com/lethe-cfd/lethe-utils/tree/master/python/cluster).
 
 ## Annex: saving ssh key (Linux)
 
