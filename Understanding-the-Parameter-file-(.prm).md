@@ -540,10 +540,7 @@ The Navier-Stokes equations (and other) are non-linear equation. This section co
   # Maximum number of Newton Iterations
   set max iterations     = 10
 
-  # Time steps to skip before rebuilding the matrix
-  set skip iterations    = 1
-
-  # Non-linear solver that will be used Choices are <newton|skip_newton>.
+  # Non-linear solver that will be used. Choices is newton.
   set solver             = newton
 
   # Newton solver tolerance
@@ -558,7 +555,7 @@ The Navier-Stokes equations (and other) are non-linear equation. This section co
 end
 </code></pre>
 
-* Lethe currently has two `solver` for non-linear equations. The `newton` solver is a Newton-Raphson solver which recalculates the jacobian matrix at every iteration. the `skip_newton` solver recalculates the jacobian matrix at a `skip iterations` frequency. The newton solver should be used for steady-state problems whereas the `skip_newton` solver is indicated for transient problems, especially if the time step is small.
+* Lethe currently has one `solver` for non-linear equations. The `newton` solver is a Newton-Raphson solver which recalculates the jacobian matrix at every iteration. 
 * The `verbosity` options enables the display of the residual at each non-linear iteration. This allow ones to monitor how the non-linear iterations are progressing.
 * The `step tolerance` option controls how much the L2 norm of the residual must decrease for a non-linear step to be accepted. If the new_residual < old_residual * step tolerance, than a newton iteration is accepted. If this condition is not reached, then a theta weighting of the step is applied until this condition is reached.
 
