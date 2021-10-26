@@ -93,7 +93,7 @@ end
     * `sdirk2` (2nd order singly diagonally implicit Runge Kutta)
     * `sdirk3` (3rd order singly diagonally implicit Runge Kutta)
 
-* The `output frequency` controls after which number of iterations the results are written.
+* The `output frequency` controls after which number of iterations the `.pvd`/`.vtu` results are written (forces/torques values are written at every time step).
 
 * The `output name` and `output path` control the name of the output files and their directory.
 
