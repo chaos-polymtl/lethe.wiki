@@ -31,7 +31,9 @@ All operations can be performed on login nodes.
 <pre><code>module load CCEnv
 </code></pre>
 
-For any cluster (Niagara, Beluga, Niagara, Graham, Cedar), load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
+:warning: **If Narval**, see alternative installation instructions below
+
+For any cluster except Narval (that is: Niagara, Beluga, Niagara, Graham, Cedar), load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
 <pre><code>module load nixpkgs/16.09
 module load gcc/7.3.0
 module load openmpi/3.1.2
@@ -46,6 +48,33 @@ Then, we can clone and compile `dealii`. Although Lethe always supports the mast
 We can compile `dealii` in the `$HOME/dealii/build` folder, by defining path to installation folders of `Trilinos`, `Parmetis` and `P4est`:
 
 <pre><code>cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOS -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DDEAL_II_WITH_METIS=ON -DMETIS_DIR=$EBROOTPARMETIS -DCMAKE_INSTALL_PREFIX=../inst</code></pre>
+
+and :
+<pre><code>make -j8 install</code></pre>
+
+The argument `-jX` specifies the number of processors used for the compilation. On login nodes, a maximum of 8 cores should be used in order to ensure that other users can continue using the cluster without slowdowns.
+
+:bulb: if `make install` triggers an error, run the command `which trilinos`. If it returns `/usr/bin/which: no trilinos in`, try removing the deal.ii build folder, recreating it and specify explicitly libraries' paths on the `cmake`.
+
+## Installing deal.ii on Narval
+
+Load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
+<pre><code>module load nixpkgs/16.09
+module load gcc/7.3.0
+module load openmpi/3.1.2
+module load trilinos/12.12.1
+module load parmetis/4.0.3
+module load p4est/2.0</code></pre>
+
+Then, we can clone and compile `dealii`. Although Lethe always supports the master branch of deal.II, we maintain an identical deal.II fork on the lethe repository. This fork is always tested to make sure it works with lethe. To clone the  `dealii` fork github repository, execute in `$HOME/dealii` directory:
+
+<pre><code>git clone https://github.com/lethe-cfd/dealii.git</code></pre>
+
+We can compile `dealii` in the `$HOME/dealii/build` folder, by defining path to installation folders of `Trilinos`, `Parmetis` and `P4est`:
+
+<pre><code>cmake ../dealii -DDEAL_II_WITH_MPI=ON -DDEAL_II_WITH_TRILINOS=ON -DTRILINOS_DIR=$EBROOTTRILINOS -DDEAL_II_WITH_P4EST=ON -DP4EST_DIR=$EBROOTP4EST -DDEAL_II_WITH_METIS=ON -DMETIS_DIR=$EBROOTPARMETIS -DCMAKE_INSTALL_PREFIX=../inst -DTrilinos_FIND_COMPONENTS="Pike;PikeImplicit;PikeBlackBox;TrilinosCouplings;Panzer;PanzerMiniEM;PanzerAdaptersSTK;PanzerDiscFE;PanzerDofMgr;PanzerCore;Piro;ROL;Stokhos;Tempus;Rythmos;ShyLU;ShyLU_DD;ShyLU_DDCommon;ShyLU_DDFROSch;ShyLU_DDBDDC;Zoltan2;Zoltan2Sphynx;MueLu;Moertel;NOX;Phalanx;Percept;STK;STKExprEval;STKDoc_tests;STKUnit_tests;STKBalance;STKTools;STKTransfer;STKSearchUtil;STKSearch;STKUnit_test_utils;STKNGP_TEST;STKIO;STKMesh;STKTopology;STKSimd;STKUtil;STKMath;Compadre;Intrepid2;Intrepid;Teko;FEI;Stratimikos;Ifpack2;Anasazi;Komplex;SEACAS;SEACASEx2ex1v2;SEACASTxtexo;SEACASNumbers;SEACASNemspread;SEACASNemslice;SEACASMat2exo;SEACASMapvar-kd;SEACASMapvar;SEACASMapvarlib;SEACASExplore;SEACASGrepos;SEACASGenshell;SEACASGen3D;SEACASGjoin;SEACASFastq;SEACASEx1ex2v2;SEACASExo_format;SEACASExotxt;SEACASExomatlab;SEACASExodiff;SEACASExo2mat;SEACASEpu;SEACASEjoin;SEACASConjoin;SEACASBlot;SEACASAprepro;SEACASAlgebra;SEACASPLT;SEACASSVDI;SEACASSuplibCpp;SEACASSuplibC;SEACASSuplib;SEACASSupes;SEACASAprepro_lib;SEACASChaco;SEACASIoss;SEACASNemesis;SEACASExoIIv2for32;SEACASExodus_for;SEACASExodus;Amesos2;ShyLU_Node;ShyLU_NodeTacho;ShyLU_NodeHTS;Belos;ML;Ifpack;Zoltan2Core;Pamgen;Amesos;Galeri;AztecOO;Pliris;Isorropia;Xpetra;Thyra;ThyraTpetraAdapters;ThyraEpetraExtAdapters;ThyraEpetraAdapters;ThyraCore;Domi;TrilinosSS;Tpetra;TpetraCore;TpetraTSQR;TpetraClassic;EpetraExt;Triutils;Shards;Zoltan;Epetra;MiniTensor;Sacado;RTOp;KokkosKernels;Teuchos;TeuchosKokkosComm;TeuchosKokkosCompat;TeuchosRemainder;TeuchosNumerics;TeuchosComm;TeuchosParameterList;TeuchosParser;TeuchosCore;Kokkos;KokkosAlgorithms;KokkosContainers;KokkosCore;Gtest;TrilinosATDMConfigTests;TrilinosFrameworkTests"</code></pre>
+
+This command is absolutely barbaric, but it is required to prevent the usage of the Zadelus library within Trilinos 13.0.1.
 
 and :
 <pre><code>make -j8 install</code></pre>
