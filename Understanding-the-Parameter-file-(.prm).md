@@ -319,8 +319,10 @@ This subsection's purpose is defining the boundary conditions associated to the 
 
 <pre><code>subsection boundary conditions
   set number                  = 2
+  set time dependent          = false
   subsection bc 0
         set type              = function
+       
         subsection u
             set Function expression = -y
         end
@@ -345,6 +347,7 @@ end
 </code></pre>
 
 * `number`: This is the number of boundary conditions of the problem. Periodicity between 2 boundaries counts as 1 condition.
+* `time dependent`: This is a bool to define if the boundary condition is time dependent.
 * `type` is the type of the boundary condition. At the moment, only slip, no-slip, periodic and function are enabled. The function boundary condition enables one to set the individual value of u,v,w using a user-defined function. At the moment, these function can only depend on position (x,y,z) and not on time.
 
 ## Boundary conditions - Multiphysics ##
