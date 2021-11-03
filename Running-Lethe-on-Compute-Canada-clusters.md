@@ -1,5 +1,6 @@
 - [Setting-up the folder structure](#setting-up-the-folder-structure)
 - [Installing deal.ii](#installing-dealii)
+  - [Installing deal.ii](#installing-dealii)
 - [Installing Lethe](#installing-lethe)
 - [Copying local files](#copying-local-files)
 - [Creating a .dealii](#creating-a-dealii)
@@ -25,15 +26,16 @@ For the sake of clarity, this is the folder structure considered for the rest of
 
 ## Installing deal.ii
 
+### On Niagara, Beluga, Graham or Cedar
 All operations can be performed on login nodes.
 
 :warning: **If on Niagara**, this additional module is needed beforehand:
 <pre><code>module load CCEnv
 </code></pre>
 
-:warning: **If Narval**, see alternative installation instructions below
+:warning: **If on Narval**, see alternative installation instructions below
 
-For any cluster except Narval (that is: Niagara, Beluga, Niagara, Graham, Cedar), load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
+For any cluster except Narval (that is: Niagara, Beluga, Graham, Cedar), load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
 <pre><code>module load nixpkgs/16.09
 module load gcc/7.3.0
 module load openmpi/3.1.2
@@ -56,7 +58,7 @@ The argument `-jX` specifies the number of processors used for the compilation. 
 
 :bulb: if `make install` triggers an error, run the command `which trilinos`. If it returns `/usr/bin/which: no trilinos in`, try removing the deal.ii build folder, recreating it and specify explicitly libraries' paths on the `cmake`.
 
-## Installing deal.ii on Narval
+### On Narval
 
 Load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
 <pre><code>module load nixpkgs/16.09
