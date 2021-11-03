@@ -1,6 +1,7 @@
 - [Setting-up the folder structure](#setting-up-the-folder-structure)
 - [Installing deal.ii](#installing-dealii)
-  - [Installing deal.ii](#installing-dealii)
+  - [On Niagara Beluga Graham or Cedar](#on-niagara-beluga-graham-or-cedar)
+  - [On Narval](#on-narval)
 - [Installing Lethe](#installing-lethe)
 - [Copying local files](#copying-local-files)
 - [Creating a .dealii](#creating-a-dealii)
