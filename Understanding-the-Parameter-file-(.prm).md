@@ -650,7 +650,7 @@ It is also possible to obtain time-averaged velocities and pressure and the Reyn
   # Enable calculation of total kinetic energy
   set calculate kinetic energy    = false
 
-  # Enable calculation of the pressure drop
+  # Enable calculation of pressure drop
   set calculate pressure drop     = false
 
   # Boundary id of the inlet for the pressure drop calculation
