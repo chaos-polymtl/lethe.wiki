@@ -640,7 +640,7 @@ end
 
 
 ## Post-Processing ##
-This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy or kinetic energy in the post-processing. When `calculate enstrophy` and/or `calculate kinetic energy` is enabled, text files that are written for the various variables (e.g. enstrophy, kinetic energy, etc.) at a frequency controlled by `output frequency`. Those post-processing variables are not expensive to calculate and are thus calculated at every iteration.
+This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy, kinetic energy or pressure drop in the post-processing. When `calculate enstrophy`, `calculate kinetic energy` and/or `pressure drop` is enabled, text files that are written for the various variables (e.g. enstrophy, kinetic energy, etc.) at a frequency controlled by `output frequency`. Those post-processing variables are not expensive to calculate and are thus calculated at every iteration.
 It is also possible to obtain time-averaged velocities and pressure and the Reynolds stresses when `calculate average velocities` is enable. However, the averaged solutions and Reynolds stresses are not written in text files but are displayable using visualization software as other solutions. `initial time` has to be a time where the simulation is stable, this is the time calculating time-averaged solutions begins.
 
 <pre><code>subsection post-processing
@@ -650,6 +650,15 @@ It is also possible to obtain time-averaged velocities and pressure and the Reyn
   # Enable calculation of total kinetic energy
   set calculate kinetic energy    = false
 
+  # Enable calculation of the pressure drop
+  set calculate pressure drop     = false
+
+  # Boundary id of the inlet for the pressure drop calculation
+  set inlet boundary id           = 0
+
+  # Boundary id of the outlet for the pressure drop calculation
+  set outlet boundary id          = 1
+
   # Calculation frequency
   set calculation frequency       = 1
 
@@ -658,6 +667,9 @@ It is also possible to obtain time-averaged velocities and pressure and the Reyn
 
   # File output kinetic energy
   set kinetic energy name         = kinetic_energy
+
+  # File output pressure drop
+  set pressure drop name         = pressure_drop
 
   # Output frequency
   set output frequency            = 1
