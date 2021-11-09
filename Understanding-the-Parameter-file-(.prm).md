@@ -669,7 +669,7 @@ It is also possible to obtain time-averaged velocities and pressure and the Reyn
   set kinetic energy name         = kinetic_energy
 
   # File output pressure drop
-  set pressure drop name         = pressure_drop
+  set pressure drop name          = pressure_drop
 
   # Output frequency
   set output frequency            = 1
