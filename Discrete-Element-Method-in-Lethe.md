@@ -56,7 +56,7 @@ end
 </code></pre>
 
 ## Model Parameters
-In this subsection, DEM simulation parameters are defined. These parameters include _contact detection method_ and its subsequent information (_dynamic contact search size coefficient_ **or** _contact detection frequency_ for _dynamic_ **or** _constant_ contact detection method), _repartition method_ (once, frequent or dynamic) for load balancing (in parallel mode), _neighborhood threshold_ (which defines the contact neighbor list size: _neighborhood threshold_ * particle diameter), _particle particle contact force method_, _particle wall contact force method_ and _integration method_. Choosing once _repartition method_, requires defining the step at which the code calls load balancing (_load balance step_). Dynamic _repartition method_ requires defining _load balance frequency_, and in dynamic _repartition method_, we should define _load balance threshold_ and _dynamic load balance check frequency_. In dynamic load balancing, the code checks the distribution of particles among the processors, every _dynamic load balance check frequency_ steps, and if its non-uniformity exceeds _load balance threshold_, it calls load-balancing.
+In this subsection, DEM simulation parameters are defined. These parameters include _contact detection method_ and its subsequent information (_dynamic contact search size coefficient_ **or** _contact detection frequency_ for _dynamic_ **or** _constant_ contact detection method), _repartition method_ (once, frequent or dynamic) for load balancing (in parallel mode), particle weight which defines the particle weight compared to a default cell weight of 1000 _neighborhood threshold_ (which defines the contact neighbor list size: _neighborhood threshold_ * particle diameter), _particle particle contact force method_, _particle wall contact force method_ and _integration method_. Choosing once _repartition method_, requires defining the step at which the code calls load balancing (_load balance step_). Dynamic _repartition method_ requires defining _load balance frequency_, and in dynamic _repartition method_, we should define _load balance threshold_ and _dynamic load balance check frequency_. In dynamic load balancing, the code checks the distribution of particles among the processors, every _dynamic load balance check frequency_ steps, and if its non-uniformity exceeds _load balance threshold_, it calls load-balancing.
 
 <pre><code>subsection model parameters
   # Contact detection method
@@ -70,6 +70,7 @@ In this subsection, DEM simulation parameters are defined. These parameters incl
   # Load balancing method and its subsequent information
   set load balance method				 = frequent
   set load balance frequency				 = 200000
+  set load balance particle weight                       = 10000
 
   # Particle-particle contact neighborhood size
   set neighborhood threshold				 = 1.6
