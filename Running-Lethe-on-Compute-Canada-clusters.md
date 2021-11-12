@@ -3,6 +3,7 @@
   - [On Niagara Beluga Graham or Cedar](#on-niagara-beluga-graham-or-cedar)
   - [On Narval](#on-narval)
 - [Installing Lethe](#installing-lethe)
+  - [If numdiff is missing](#if-numdiff-is-missing)
 - [Copying local files](#copying-local-files)
 - [Creating a .dealii](#creating-a-dealii)
 - [Launching simulations](#launching-simulations)
@@ -99,15 +100,29 @@ To install `Lethe` in the `$HOME/lethe/inst` directory (applications will be in 
 make install -j8
 </code></pre>
 
+### If numdiff is missing
+
+If `numdiff` is not installed, you will have an error at the `cmake` step of Lethe's installation, stating that this module is missing. To install the package manually: 
+1. download the [compressed folder](http://mirror.csclub.uwaterloo.ca/nongnu/numdiff/) (ex/ numdiff-5.9.0.tar.gz)
+1. unzip it
+1. copy it with `scp -r` to your calculcanada account on the chosen cluster (see [copying local files](#copying-local-files) section)
+1. in the `numdiff` folder on the cluster, execute:
+<pre><code>./configure
+make
+</code></pre>
+1. add it to your path environment with: 
+<pre><code>PATH=$PATH:$HOME/path/to/numdiff/folder
+</code></pre>
+
 ## Copying local files
 
 On Linux, use `scp` (for secure copy) to copy needed files for the simulation (`prm`, `msh`):
 <pre><code>scp /home/path/in/your/computer/*.prm username@clustername.calculcanada.ca:/scratch/path/in/cluster
 </code></pre>
 
-NB: simulation files must be in `scratch`. 
+NB: if you need to copy a folder, use `scp -r`.
 
-To get the address of your scratch folder, in your cluster account run:
+Simulation files must be in `scratch`. To get the address of your scratch folder, in your cluster account run:
 <pre><code>cd $SCRATCH
 pwd
 </code></pre>
