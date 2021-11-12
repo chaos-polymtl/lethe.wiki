@@ -135,6 +135,9 @@ NB: Default behavior.
   # Specific Heat
   set specific heat = 1
 
+  # Thermal expansion coefficient
+  set thermal expansion = 1
+
   # Density
   set density = 1
 
