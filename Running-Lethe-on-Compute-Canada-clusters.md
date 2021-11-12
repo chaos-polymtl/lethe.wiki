@@ -62,8 +62,7 @@ The argument `-jX` specifies the number of processors used for the compilation. 
 ### On Narval
 
 Load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
-<pre><code>module load nixpkgs/16.09
-module load gcc/9.3.0
+<pre><code>module load gcc/9.3.0
 module load openmpi/4.0.3
 module load trilinos/13.0.1
 module load parmetis/4.0.3
