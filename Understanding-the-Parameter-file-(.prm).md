@@ -182,12 +182,15 @@ This subsection defines the multiphysics interface of Lethe and enables the solu
 
 <pre><code>subsection multiphysics
   set heat transfer = false
+  set buoyancy force = false
   set tracer = false
   set free surface = false
 end
 </code></pre>
 
 * The `heat transfer` parameter adds the heat transfer auxiliary physics. This is an advection-diffusion equation with viscous dissipation.
+
+* The `buoyancy force` parameter adds the buoyancy force auxiliary physics. The buoyancy force is calculated using the Boussinesq approximation. Note that `heat transfer` is a prerequisite for `buoyancy force`, and it must be set to true when we set `buoyancy force` to true.
 
 * The `tracer` parameter adds a passive tracer auxiliary physics. This is an advection-diffusion equation.
 
