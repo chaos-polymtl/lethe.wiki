@@ -152,6 +152,8 @@ end
 
 * The `specific heat` parameter is the specific heat of the fluid in units of Energy * Temperature^{-1} * Mass^{-1}.
 
+* The `thermal expansion` parameter is the thermal expansion coefficient of the fluid with dimension of Temperature^{-1}.
+
 * The `tracer diffusivity` parameter is the diffusivity coefficient of the tracer in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
 
 ### Multiphasic simulations ###
