@@ -110,7 +110,7 @@ If `numdiff` is not installed, you will have an error at the `cmake` step of Let
 <pre><code>./configure
 make
 </code></pre>
-1. add it to your path environment with: 
+Finally, add it to your path environment: 
 <pre><code>PATH=$PATH:$HOME/path/to/numdiff/folder
 </code></pre>
 
