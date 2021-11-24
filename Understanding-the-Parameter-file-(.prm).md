@@ -34,51 +34,69 @@ In the parameter file format, the parameters are established one by one using th
 This subsection contains the general information of the simulation, including the time integration method and the general output names. It is the most commonly modified section for a simulation.
 
 <pre><code>subsection simulation control
-  # Maximal number of vtu output files. 
-  set group files          = 1
-
-  # The time-stepping method.
-  # Choices are steady steady_bdf, bdf1, bdf2, bdf3, sdirk2 or sdirk3.
-  set method               = steady
-
-  # Number of mesh adaptation (for steady simulations)
-  set number mesh adapt    = 0
-
-  # Output frequency
-  set output frequency     = 1
-
-  # File output name
-  set output name          = out
-
-  # File output prefix
-  set output path          = ./
-
-  # Enable output of boundaries
-  set output boundaries    = no
-
-  # Subdivision of mesh cell in postprocessing
-  set subdivision          = 1
-
-  # Time step value
-  set time end             = 1
-
-  # Enable adaptative time-stepping
-  set adapt           = true
-
-  # Maximal CFL constraint
-  set max cfl         = 1
+  # Adaptative time-stepping <true|false>
+  set adapt                        = false
 
   # Adaptative time step scaling
-  set adaptative time step scaling   = 1.1
+  set adaptative time step scaling = 1.1
 
-  # Stop tolerance
-  set stop tolerance  = 1e-6
+  # The kind of method use to startup high order bdf methods Choices are
+  # <multiple step bdf|sdirk step|initial solution>.
+  set bdf startup method           = multiple step bdf
 
-  # Log frequency
-  set log frequency  = 1
+  # Maximal number of vtu output files
+  set group files                  = 1
 
-  # Log precision
-  set log precision  = 6
+  # log frequency
+  set log frequency                = 1
+
+  # Display precision when writing to log
+  set log precision                = 6
+
+  # Maximum CFL value
+  set max cfl                      = 1
+
+  # The kind of solver for the linear system. Choices are
+  # <steady|steady_bdf|bdf1|bdf2|bdf3|sdirk2|sdirk3>.
+  set method                       = steady
+
+  # Number of mesh adaptation (for steady simulations)
+  set number mesh adapt            = 0
+
+  # Output the boundaries of the domain along with their ID
+  set output boundaries            = false
+
+  # The control for the output of the simulation resultsResults can be either
+  # outputted at constant iteration frequency or at constant time
+  set output control               = iteration
+
+  # Output frequency
+  set output frequency             = 1
+
+  # File output prefix
+  set output name                  = out
+
+  # File output prefix
+  set output path                  = ./
+
+  # Output time
+  set output time                  = 1
+
+  # Scaling factor used in the iterations necessary to start-up the BDF
+  # schemes.
+  set startup time scaling         = 0.4
+
+  # Tolerance at which the simulation is stopped
+  set stop tolerance               = 1e-10
+
+  # Subdivision of mesh cell in postprocessing
+  set subdivision                  = 1
+
+  # Time step value
+  set time end                     = 1
+
+  # Time step value
+  set time step                    = 1.
 end
 </code></pre>
 
@@ -92,6 +110,8 @@ end
     * `bdf3` (3rd order backward differentiation)
     * `sdirk2` (2nd order singly diagonally implicit Runge Kutta)
     * `sdirk3` (3rd order singly diagonally implicit Runge Kutta)
+
+* The `bdf startup method ` parameter controls the scheme use to start high order bdf scheme.
 
 * The `output frequency` controls after which number of iterations the `.pvd`/`.vtu` results are written (forces/torques values are written at every time step).
 
@@ -116,6 +136,7 @@ end
 * The `log frequency` parameter controls the frequency at which information is written to the log (the terminal).
 
 * The `log precision` parameter controls the number of significant digit used when writing to the log (the terminal).
+
 
 
 
