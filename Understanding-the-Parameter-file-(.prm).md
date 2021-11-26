@@ -113,7 +113,7 @@ end
 
 * The `bdf startup method ` parameter controls the scheme use to start high order bdf scheme.
 
-* The `output frequency` controls after which number of iterations the `.pvd`/`.vtu` results are written (forces/torques values are written at every time step).
+* The `output frequency` controls after which number of iterations the `.pvd`/`.vtu` results are written (forces/torques values are written at every time step). If `output frequency = 0`, no `.pvd`/`.vtu` file will be written.
 
 * The `output name` and `output path` control the name of the output files and their directory.
 
@@ -523,7 +523,7 @@ This subsection controls the mesh adaptation method.
   # Type of mesh adaptation. Choices are  none, uniform or kelly.
   set type                 = none
 
-  # Variable for kelly estimation. Choices are velocity or pressure.
+  # Variable for kelly estimation. Choices are velocity, pressure or phase.
   set variable             = velocity
 end
 </code></pre>
@@ -538,6 +538,7 @@ end
 If the option kelly is chosen, variables for use for the kelly estimation should be specified:
 * velocity
 * pressure
+* phase (for multiphase flows)
 
 
 ## Restart ##
