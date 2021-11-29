@@ -290,7 +290,11 @@ Lethe can also run a simulation using the Nitsche immersed boundary method.
 <pre><code>subsection nitsche
     set beta = 10
     set verbosity = verbose
+    set calculate forces on solid = false
+    set solid force name = force_solid
     set calculate torques on solid = true
+    set solid torque name = torque_solid
+
     set number of solids = 1
 
     subsection nitsche solid 0
@@ -304,20 +308,24 @@ Lethe can also run a simulation using the Nitsche immersed boundary method.
 	subsection solid velocity
 		set Function expression = -y ; x
 	end
+        set particles sub iterations = 5
+        set stop if particles lost = true
     end
 end
 </code></pre>
 
 * `beta` is a parameter needed to apply the conditions of the immersed mesh on the fluid solution, its value is normally between 1 and 1000. `beta = 0` (the solid has no influence on the flow) can be used for debugging purposes. A classical value is `beta = 10`.
+* `verbosity` enables printing Nitsche intermediary results to the terminal
+* `calculate forces on solid` enables forces calculation, written in the file of name `solid force name`. 
+* `calculate torques on solid` enables torques calculation, written in the file of name `solid torque name`. 
+* `number of solids` specifies the number of Nitsche solids in the simulation. Each solid will then correspond to a `subsection nitsche solid`
 * `subsection nitsche solid 0` define a solid object on which Nitsche immersed boundary is applied. Multiple solids can be added in the same fashion (add `subsection nitsche solid 1` etc.)
 * `subsection mesh` defines the solid mesh used to apply Nitsche immersed boundary. In the mesh subsection, see [Mesh](#mesh) for more details.
   * NB: if `set type = gmsh` and a simplex mesh is given, pass argument `set simplex = true` (`false` by default)
 * `subsection solid velocity` defines the solid mesh velocity with a Function expression. 
 * `enable particles motion` must be set to `true` if the shape moves. If the mesh movement is static, for example a rotating cylinder, the shape does not have to move within the fluid and this option can be set to `false`.
-* `calculate forces on solid` enables forces calculation, written in the file of name `solid force name`. 
-* `calculate torques on solid` enables torques calculation, written in the file of name `solid torque name`. 
 * `particles sub iterations` splits the particle time-stepping into n sub time steps. This enables the particles to displace less per iteration and ensures optimal working of the sort_particles_into_cells_and_subdomain() which is used to locate the cells in which the particles reside.
-* `verbosity` enables printing Nitsche intermediary results to the terminal
+* `stop if particles lost` enables stopping the simulation if Nitsche particles have been lost. If `false`, the simulation will continue. To prevent particle loss, try increasing the `particles sub iterations`.
 * `subsection test` enables particle position printing in the terminal.
 
 ## FEM ##
