@@ -30,7 +30,7 @@ In the parameter file format, the parameters are established one by one using th
  1. [CFD-DEM](#cfd-dem)
 
 
-## Simulation Control ##
+## Simulation Control
 This subsection contains the general information of the simulation, including the time integration method and the general output names. It is the most commonly modified section for a simulation.
 
 <pre><code>subsection simulation control
@@ -137,13 +137,10 @@ end
 
 * The `log precision` parameter controls the number of significant digit used when writing to the log (the terminal).
 
-
-
-
-## Physical Properties ##
+## Physical Properties
 In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the CFD solver, the only physical property defined is the kinematic viscosity [(ref)](https://www.engineeringtoolbox.com/dynamic-absolute-kinematic-viscosity-d_412.html).
 
-### Monophasic simulations ###
+### Monophasic simulations
 NB: Default behavior.
 
 <pre><code>subsection physical properties
@@ -177,7 +174,7 @@ end
 
 * The `tracer diffusivity` parameter is the diffusivity coefficient of the tracer in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
 
-### Multiphasic simulations ###
+### Multiphasic simulations
 NB: Requires to define `set free surface = true` in [Multiphysics](#multiphysics) subsection.
 
 For multiphasic simulations, the properties are defined for each fluid. Default values are:
@@ -203,7 +200,7 @@ end
 * `number of fluids = 2` is required for a free surface simulations, otherwise an error will be thrown in the terminal.
 * `subsection fluid 0` indicates the properties of fluid where the phase indicator = 0 (Volume of Fluid method), as defined when initializing the free surface (see [Initial Condition](#initial-condition)), and correspondingly `fluid 1` is located where phase indicator = 1.
 
-## Multiphysics ##
+## Multiphysics
 This subsection defines the multiphysics interface of Lethe and enables the solution of Auxiliary Physics in addition to traditional fluid dynamics simulations.
 
 <pre><code>subsection multiphysics
@@ -224,7 +221,7 @@ end
   * _Current scope (03/05/2021):_ 2D simulations, with 2 fluids.
 
 
-## Initial Condition ##
+## Initial Condition
 It is often necessary to set-up complex initial condition when simulating transient problems. Furthermore, setting a coherent initial condition can greatly help the convergence of steady-state problem. Lethe offers three different strategies to set initial conditions : Nodal (through a function), L2 projection (through a function) and viscous. The viscous strategy solves the same CFD problem but with a user-defined viscosity. This can allow the user to initialize the velocity field with a Stokes-like flow for which convergence can be obtained more easily.
 
 <pre><code>subsection initial conditions
@@ -255,7 +252,7 @@ end
   * in the above example, `if (x<0.5 & y<1, 1, 0)` means that `fluid 1` fills initially the surface where `x<0.5` and `y<1`, the rest being filled with `fluid 0`.
   * equation in the Cartesian coordinate system can be used for more complex free surface initial geometry. Example for a circle with its center being the center of the mesh: `if ( (x^2+y^2)<=(r)^2 ,1,0)`
 
-## Mesh ##
+## Mesh
 This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = gmsh.
 
 <pre><code>subsection mesh
@@ -284,7 +281,7 @@ end
 
 * `simplex`. If simplex is set to true, it indicates that the mesh being read is made of only simplex elements. This is an experimental feature of deal.II.
 
-## Nitsche ##
+## Nitsche
 Lethe can also run a simulation using the Nitsche immersed boundary method. 
 
 <pre><code>subsection nitsche
@@ -328,7 +325,7 @@ end
 * `stop if particles lost` enables stopping the simulation if Nitsche particles have been lost. If `false`, the simulation will continue. To prevent particle loss, try increasing the `particles sub iterations`.
 * `subsection test` enables particle position printing in the terminal.
 
-## FEM ##
+## FEM
 In this subsection, the general information of the finite element method utilized in the simulation are specified. The interpolation orders of velocity and pressure, as well as other options for using high order mapping all over the simulation domain, are defined in this section.
 
 <pre><code>subsection FEM
@@ -351,7 +348,7 @@ end
 
 * The `qmapping all` option enables the use of isoparametric elements everywhere in the domain. By default these are only used on the elements which have a boundary face
 
-## Boundary conditions - CFD ##
+## Boundary conditions - CFD
 This subsection's purpose is defining the boundary conditions associated to the problem. 
 
 <pre><code>subsection boundary conditions
@@ -387,10 +384,10 @@ end
 * `time dependent`: This is a bool to define if the boundary condition is time dependent.
 * `type` is the type of the boundary condition. At the moment, only slip, no-slip, periodic and function are enabled. The function boundary condition enables one to set the individual value of u,v,w using a user-defined function. At the moment, these function can only depend on position (x,y,z) and not on time.
 
-## Boundary conditions - Multiphysics ##
+## Boundary conditions - Multiphysics
 This subsection's purpose is defining the boundary conditions associated to multiphysic problems. 
 
-### Heat Transfer ###
+### Heat Transfer
 <pre><code>subsection boundary conditions heat transfer
   set number                  = 2
     subsection bc 0
@@ -412,7 +409,7 @@ end
 
 * NB : by default, the boundary condition type is `temperature` with `value = 0`
 
-### Tracer ###
+### Tracer
 <pre><code>subsection boundary conditions tracer
   set number                  = 1
   subsection bc 0
@@ -429,7 +426,7 @@ end
 * `type` : This is the type of boundary condition been imposed. At the moment, only dirichlet boundary conditions can be imposed for tracer.
 
 
-## Source term ##
+## Source term
 Possible present source terms can be added to the simulation using this subsection. With enabling the source term by setting the set enable = true, the specified function expression is added as a source term to the simulation.
 
 <pre><code>subsection source term
@@ -476,7 +473,7 @@ Possible present source terms can be added to the simulation using this subsecti
 end
 </code></pre>
 
-## Analytical Solution ##
+## Analytical Solution
 If the problem being simulated has a known analytical solution, it can be added in this section by first setting the `set enable = true`. This allows for calculation of the error in the simulation by comparing the analytical solution with the simulated results.
 
 <pre><code>subsection analytical solution
@@ -492,7 +489,7 @@ end
   * `Function constants` can be defined and use for a more readable `Function expression`
   * NB: `Function expression` requires three entry for 2d-simulations (uvp-solution) and four for 3d-simulations (uvwp-solution)
 
-## Timer ##
+## Timer
 
 The timer section controls the frequency at which the timing of the simulation is output. Setting its value to `iteration` outputs the timing of all elements of the simulation at the end of each iteration. Setting its value to `end` outputs the timing all elements only at the end of the simulation. The timing can be disabled completely, which is necessary for the unit and functional tests.
 
@@ -502,7 +499,7 @@ The timer section controls the frequency at which the timing of the simulation i
 end
 </code></pre>
 
-## Mesh Adaptation Control ##
+## Mesh Adaptation Control
 This subsection controls the mesh adaptation method.
 
 <pre><code>subsection mesh adaptation
@@ -549,7 +546,7 @@ If the option kelly is chosen, variables for use for the kelly estimation should
 * phase (for multiphase flows)
 
 
-## Restart ##
+## Restart
 This subsection controls the restart and checkpointing of the simulation.
 
 <pre><code>subsection restart
@@ -574,7 +571,7 @@ end
 * The frequency controls the checkpointing frequency. Checkpointing is very intensive from an I/O point of view, consequently it should not be done at every iteration.
 
 
-## Non-Linear Solver Control ##
+## Non-Linear Solver Control
 The Navier-Stokes equations (and other) are non-linear equation. This section controls the non-linear solver used within lethe.
 
 <pre><code>subsection non-linear solver
@@ -600,7 +597,7 @@ end
 * The `verbosity` options enables the display of the residual at each non-linear iteration. This allow ones to monitor how the non-linear iterations are progressing.
 * The `step tolerance` option controls how much the L2 norm of the residual must decrease for a non-linear step to be accepted. If the new_residual < old_residual * step tolerance, than a newton iteration is accepted. If this condition is not reached, then a theta weighting of the step is applied until this condition is reached.
 
-## Linear Solver Control ##
+## Linear Solver Control
 In these subsections, the control options of linear solvers are specified. These control options may include solution method, maximum number of iterations, tolerance, residual precision and preconditioner information.
 
 Lethe currently supports three core solution strategy or `method` : 
@@ -677,7 +674,7 @@ end
 </code></pre>
 
 
-## Post-Processing ##
+## Post-Processing
 This subsection controls the post-processing options. For instance, the user can define to obtain enstrophy, kinetic energy or pressure drop in the post-processing. When `calculate enstrophy`, `calculate kinetic energy` and/or `pressure drop` is enabled, text files that are written for the various variables (e.g. enstrophy, kinetic energy, etc.) at a frequency controlled by `output frequency`. Those post-processing variables are not expensive to calculate and are thus calculated at every iteration.
 It is also possible to obtain time-averaged velocities and pressure and the Reynolds stresses when `calculate average velocities` is enable. However, the averaged solutions and Reynolds stresses are not written in text files but are displayable using visualization software as other solutions. `initial time` has to be a time where the simulation is stable, this is the time calculating time-averaged solutions begins.
 
@@ -724,7 +721,7 @@ It is also possible to obtain time-averaged velocities and pressure and the Reyn
 end
 </code></pre>
 
-## Force and Torques calculation ##
+## Force and Torques calculation
 This subsection controls the post-processing of the forces and the torque on the boundary conditions. For instance, the user can obtain the force acting on a wall or the torque acting on an object­. This is enabled by setting the parameters `calculate forces` and `calculate torques` to true. The frequency at which this is written to a text file is controlled by the `output frequency` parameter. The force and the torque on all boundary condition is calculated and written to it's own text file. This text file will bear the name of the parameter `force name` with a suffix ".boundary_id" where boundary id is the number associated with the boundary condition.
 
 <pre><code>subsection forces
@@ -754,7 +751,7 @@ This subsection controls the post-processing of the forces and the torque on the
 end
 </code></pre>
 
-## Dynamic flow control ##
+## Dynamic flow control
 This subsection's purpose is to enable a dynamic flow control. When a periodic boundary condition is set, the flow must be controlled at inlet. It calculates a Beta coefficient at each time step and may be added to a source term. If the chosen wall boundary to force the flow is at inlet, the volumetric flow rate targeted must be negative since outward normal vector is used. Therefore, if the chosen wall boundary is at outlet, volumetric flow rate must be positive.
 
 <pre><code>subsection flow control
@@ -781,10 +778,7 @@ end
 * The `flow direction` parameter set the absolute direction. 0 = x, 1 = y and 2 = z.
 * The `initial beta` parameter set a initial beta coefficient that may speed up the convergence of the flow rate targeted. Some tests should be done to find a good initial beta coefficient.
 
-# **Visualization** # 
-Once the solver executable and parameter file are provided, the simulation can be started. After finishing the simulation, user can open the output files (with extension .vtu in the test folder) using visualization software, such as ParaView.
-
-## Void Fraction ##
+## Void Fraction
 This subsection is required for the gas_vans solver as well as for the cfd-dem coupling. It allows the user to specify the method for void fraction calculation when there exists more than one phase in the simulation domain. Based on the method chosen, further parameters may be required as shown the the section below.
 <pre><code>subsection void fraction
    set mode = dem
@@ -808,7 +802,7 @@ If the `mode` chosen is `dem`, then the void fraction is calculated using the Pa
 * The `l2 smoothing factor` is a smoothing length used for smoothing the L2 projection of the void fraction to avoid sharp discontinuities which can lead to instabilities in the simulation.
 * The `l2 lower bound` and `l2 upper bound` are the minimum and maximum values around which the void fraction is bounded. This is important especially for upper bounds as the void fraction can sometimes slightly exceed a value of 1 when projected.
 
-## CFD-DEM ##
+## CFD-DEM
 This subsection includes parameters related to multiphase flow simulations using the both the gas_vans solver and the cfd-dem solver within Lethe. 
 <pre><code>
 subsection cfd-dem
