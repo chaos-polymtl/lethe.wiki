@@ -31,7 +31,6 @@ In the parameter file format, the parameters are established one by one using th
  1. [Void Fraction](#void-fraction)
  1. [CFD-DEM](#cfd-dem)
 
-
 ## Simulation Control
 This subsection contains the general information of the simulation, including the time integration method and the general output names. It is the most commonly modified section for a simulation.
 
@@ -220,7 +219,7 @@ end
 * The `tracer` parameter adds a passive tracer auxiliary physics. This is an advection-diffusion equation.
 
 * The `free-surface` parameter enable defining a multiphasic simulation, with 2 fluids separated by a free surface. Volume-of-Fluid method is used, with the phase parameter following an advection equation. See [Initial Condition](#initial-condition) for the free surface initial definition and [Physical Properties](#physical-properties) for the property definition of both fluids. 
-  * _Current scope (03/05/2021):_ 2D simulations, with 2 fluids.
+  * _Current scope (03/05/2021):_ maximum of 2 fluids.
 
 
 ## Initial Condition
