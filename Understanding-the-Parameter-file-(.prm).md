@@ -9,6 +9,8 @@ In the parameter file format, the parameters are established one by one using th
 
  1. [Simulation Control](#simulation-control)
  1. [Physical Properties](#physical-properties)
+    + [Monophasic simulations](#monophasic-simulations)
+    + [Multiphasic simulations](#multiphasic-simulations)
  1. [Multiphysics](#multiphysics)
  1. [Initial Condition](#initial-condition)
  1. [Mesh](#mesh)
