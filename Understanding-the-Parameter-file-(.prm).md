@@ -200,6 +200,7 @@ end
 
 * `number of fluids = 2` is required for a free surface simulations, otherwise an error will be thrown in the terminal.
 * `subsection fluid 0` indicates the properties of fluid where the phase indicator = 0 (Volume of Fluid method), as defined when initializing the free surface (see [Initial Condition](#initial-condition)), and correspondingly `fluid 1` is located where phase indicator = 1.
+  * NB : by convention, air is usually the `fluid 0` and the other fluid of interest is the `fluid 1`.
 
 ## Multiphysics
 This subsection defines the multiphysics interface of Lethe and enables the solution of Auxiliary Physics in addition to traditional fluid dynamics simulations.
