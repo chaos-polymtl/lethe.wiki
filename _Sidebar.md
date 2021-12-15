@@ -1,3 +1,10 @@
+# Developer tools
+
+[Explanation of the folder structure](https://github.com/lethe-cfd/lethe/wiki/Explanation-of-the-folder-structure-of-Lethe)
+
+[Contributing to Lethe](https://github.com/lethe-cfd/lethe/wiki/Contributing)
+
+
 # Introduction
 
 [Installation](https://github.com/lethe-cfd/lethe/wiki/Installation)
@@ -77,8 +84,3 @@
 ## CFD-DEM
 [Flow through a Packed Bed](https://github.com/lethe-cfd/lethe/wiki/Example-14-:-Flow-through-a-Packed-Bed)
 
-# Developer tools
-
-[Explanation of the folder structure](https://github.com/lethe-cfd/lethe/wiki/Explanation-of-the-folder-structure-of-Lethe)
-
-[Contributing to Lethe](https://github.com/lethe-cfd/lethe/wiki/Contributing)
