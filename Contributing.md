@@ -8,7 +8,6 @@ The title should start with an action verb and only contain one idea.
 
 REVIEW PROCESS
 
-There should always be AT LEAST 2 reviewers per pull request. 
 - At least 2 reviewers for minor changes, like a bug fix or a small feature
 - At least 3 reviewers for bigger changes like bigger features and architectural reconfiguration. 
 - The reviewer should be notified before opening the pull request. The reviewers should be selected from already existing contributor to the code. (See section: Insights\Contributors).  
