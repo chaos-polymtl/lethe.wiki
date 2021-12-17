@@ -1,18 +1,18 @@
 Check the [utils](https://github.com/lethe-cfd/lethe-utils) folder for additional cases, scripts, `geo` files and meshes.
 
 # Pull requests
-## PULL REQUEST TITLE
+## Title
 
 Each pull request should only either fix an issue, add a single feature or restructure the code for one aspect, plus a test, if needed, to certify it. If there are many aspects to change, it is better to create multiples branches and create multiple pull requests.
 The title should start with an action verb and only contain one idea.
 
-REVIEW PROCESS
+## Review process
 
 - At least 2 reviewers for minor changes, like a bug fix or a small feature
 - At least 3 reviewers for bigger changes like bigger features and architectural reconfiguration. 
 - The reviewer should be notified before opening the pull request. The reviewers should be selected from already existing contributor to the code. (See section: Insights\Contributors).  
 
-REVIEW RESPONSIBILITY
+## Review responsibility
 
 - Give a review of the code implementation and general functionality of the code.
 - Give a review on the code description and comments.
