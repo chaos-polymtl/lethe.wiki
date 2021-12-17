@@ -1,7 +1,7 @@
 Check the [utils](https://github.com/lethe-cfd/lethe-utils) folder for additional cases, scripts, `geo` files and meshes.
 
 # Pull requests
-PULL REQUEST TITLE
+## PULL REQUEST TITLE
 
 Each pull request should only either fix an issue, add a single feature or restructure the code for one aspect, plus a test, if needed, to certify it. If there are many aspects to change, it is better to create multiples branches and create multiple pull requests.
 The title should start with an action verb and only contain one idea.
