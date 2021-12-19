@@ -139,29 +139,20 @@ end
 * The `log precision` parameter controls the number of significant digit used when writing to the log (the terminal).
 
 ## Physical Properties
-In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the CFD solver, the only physical property defined is the kinematic viscosity [(ref)](https://www.engineeringtoolbox.com/dynamic-absolute-kinematic-viscosity-d_412.html).
+In this subsection, the physical properties of the materials present in the simulation (for instance, viscosity), are defined. For the CFD solver, the only physical property defined is the kinematic viscosity [(ref)](https://www.engineeringtoolbox.com/dynamic-absolute-kinematic-viscosity-d_412.html). Because lethe supports simulations with a single fluid or two fluids (through a VOF model), properties must be specified through a fluid block even if the simulation contains a singel fluid.
 
 ### Monophasic simulations
 NB: Default behavior.
 
-<pre><code>subsection physical properties
-  # Kinematic viscosity
-  set kinematic viscosity = 1
-
-  # Thermal conductivity
-  set thermal conductivity = 1
-
-  # Specific Heat
-  set specific heat = 1
-
-  # Thermal expansion coefficient
-  set thermal expansion = 1
-
-  # Density
-  set density = 1
-
-  # Tracer diffusivity
-  set tracer diffusivity = 0
+<pre><code>subsection physical proprties
+    set number of fluids	= 1
+    subsection fluid 0
+       set density 		= 1
+       set kinematic viscosity 	= 1
+       set specific heat 	= 1
+       set thermal conductivity = 1
+       set tracer diffusivity   = 0
+    end
 end
 </code></pre>
 
@@ -175,10 +166,10 @@ end
 
 * The `tracer diffusivity` parameter is the diffusivity coefficient of the tracer in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
 
-### Multiphasic simulations
+### Multiphasise simulations
 NB: Requires to define `set free surface = true` in [Multiphysics](#multiphysics) subsection.
 
-For multiphasic simulations, the properties are defined for each fluid. Default values are:
+For multiphase simulations, the properties are defined for each fluid. Default values are:
 <pre><code>subsection physical properties
 set number of fluids		= 2
     subsection fluid 0
