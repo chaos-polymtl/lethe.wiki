@@ -2,7 +2,7 @@ VOF simulation of dam break: A liquid is fixed at an initial rectangular domain.
 
 The following schematic describes the simulation.
 
-<img src="./images/example_dam_break/VOF_dam_break_configuration" width="300">
+<img src="./images/example_dam_break/VOF_dam_break_configuration.png" width="300">
 
 * bc = 0 : no slip and thermal insulation boundary condition
 * bc = 1 : flow in the y-direction (v=2) and heating at Tw
