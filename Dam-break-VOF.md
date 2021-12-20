@@ -62,6 +62,33 @@ In the `interface sharpening` subsection, the parameters required for sharpening
 where ![{\varphi}](https://latex.codecogs.com/svg.image?\varphi), ![{\phi}](https://latex.codecogs.com/svg.image?\phi) c, and ![{\alpha}](https://latex.codecogs.com/svg.image?\alpha) denote phase fraction before interface sharpening, updated phase fraction after interface sharpening, `sharpening threshold`, and `interface sharpness`, respectively. This interface sharpening method was proposed by Aliabadi and Tezduyar (2000): https://www.sciencedirect.com/science/article/pii/S0045782500002000
 
 `sharpening frequency` is an integer parameter which defines the frequency of interface sharpening; `sharpening threshold` defines a phase fraction threshold for interface sharpening (generally 0.5); and `interface sharpness` is a model parameter which is generally in the range of (1-2].
+<pre><code>
+#---------------------------------------------------
+# Interphase sharpening
+#---------------------------------------------------
+subsection interface sharpening
+  set sharpening threshold              = 0.5
+  set interface sharpness               = 2
+  set sharpening frequency      	= 10
+end
+</code></pre>
+
+In the `initial condition`, the initial velocity and initial position of the liquid phase are defined. The liquid phase is initially surrounded by a rectangle of length = 3.5 and height = 7.
+<pre><code>
+#---------------------------------------------------
+# Initial condition
+#---------------------------------------------------
+subsection initial conditions
+    set type = nodal
+    subsection uvwp
+            set Function expression = 0; 0; 0
+    end
+    subsection VOF
+            set Function expression = if (x<3.5 & y<7 , 1, 0)
+    end
+end
+</code></pre>
+
 
 
 
