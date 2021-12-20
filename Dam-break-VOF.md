@@ -11,6 +11,7 @@ The following schematic describes the simulation.
 ## Parameter file
 
 Time integration is defined by a 1st order backward differentiation (`bdf1`), for a 4.1 seconds simulation (`time end`) with an initial `time step` of 0.01 second. 
+
 :bulb: This example uses an adaptative time-stepping method in which the time-steps are modified during the simulation to keep the `max cfl` constant.
 
 <pre><code>
@@ -34,6 +35,7 @@ end
 </code></pre>
 
 The `multiphysics` subsection enables to turn on (`true`) and off (`false`) the physics of interest. Here `VOF` and `interface sharpening` are chosen.
+
 :heavy_exclamation_mark: If the `interface sharpening` is not selected, the interface between phases will become blurry (due to diffusion). The following section defines the `interface sharpening` parameters.
 <pre><code>
 #---------------------------------------------------
@@ -46,8 +48,10 @@ end
 </code></pre>
 
 In the `interface sharpening` subsection, the parameters required for sharpening the interface are defined. The current interface sharpening method consists of two steps. In the following, these steps and the implemented equations are explained:
+
 :one: phase fraction limiter (limits the phase fractions between 0 and 1 before interface sharpening:
-![\phi=\min{{max{\phi^{old},0}},1}](https://latex.codecogs.com/svg.latex?\phi=\min{{max{\phi^{old},0}},1})
+![\phi=\min({{max{(\phi^{old},0)}},1})](https://latex.codecogs.com/svg.latex?\phi=\min{{max{\phi^{old},0}},1})
+
 :two:
 
 
