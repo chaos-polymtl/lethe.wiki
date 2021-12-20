@@ -59,8 +59,9 @@ In the `interface sharpening` subsection, the parameters required for sharpening
 
 ![\phi=1-(1-c)^{1-\alpha}(1-\varphi)^\alpha\qquad\text{if}(c\leqslant\varphi{\leqslant}1)](https://latex.codecogs.com/svg.image?\phi=1-(1-c)^{1-\alpha}(1-\varphi)^\alpha\qquad\text{if}(c\leqslant\varphi{\leqslant}1))
 
-where ![{\varphi}](https://latex.codecogs.com/svg.image?\varphi), ![{\phi}](https://latex.codecogs.com/svg.image?\phi) c, and ![{\alpha}](https://latex.codecogs.com/svg.image?\alpha) denote phase fraction before interface sharpening, updated phase fraction after interface sharpening, `sharpening threshold`, and `interface sharpness`, respectively.
+where ![{\varphi}](https://latex.codecogs.com/svg.image?\varphi), ![{\phi}](https://latex.codecogs.com/svg.image?\phi) c, and ![{\alpha}](https://latex.codecogs.com/svg.image?\alpha) denote phase fraction before interface sharpening, updated phase fraction after interface sharpening, `sharpening threshold`, and `interface sharpness`, respectively. This interface sharpening method was proposed by Aliabadi and Tezduyar (2000): https://www.sciencedirect.com/science/article/pii/S0045782500002000
 
+`sharpening frequency` is an integer parameter which defines the frequency of interface sharpening; `sharpening threshold` defines a phase fraction threshold for interface sharpening (generally 0.5); and `interface sharpness` is a model parameter which is generally in the range of (1-2].
 
 
 
