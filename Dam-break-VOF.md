@@ -50,9 +50,18 @@ end
 In the `interface sharpening` subsection, the parameters required for sharpening the interface are defined. The current interface sharpening method consists of two steps. In the following, these steps and the implemented equations are explained:
 
 :one: phase fraction limiter (limits the phase fractions between 0 and 1 before interface sharpening:
+
 ![\varphi=\min({{\max{(\varphi^{old},0)}},1})](https://latex.codecogs.com/svg.latex?\varphi=\min({{\max{(\varphi^{old},0)}},1}))
 
-:two:
+:two: interface sharpener:
+
+![\Phi=\begin{cases}
+    c^{1-\varalpha}\varphi^\varalpha,& \text{if } 0<=\varphi<c\\
+    1-(1-c)^{1-\varalpha}(1-\varphi)^{\varalpha},              & \text{if} c<=\varphi<1
+\end{cases}](https://latex.codecogs.com/svg.latex?\varphi=\min(\Phi=\begin{cases}
+    c^{1-\varalpha}\varphi^\varalpha,& \text{if } 0<=\varphi<c\\
+    1-(1-c)^{1-\varalpha}(1-\varphi)^{\varalpha},              & \text{if} c<=\varphi<1
+\end{cases})
 
 
 
