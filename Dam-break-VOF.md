@@ -54,6 +54,7 @@ In the `interface sharpening` subsection, the parameters required for sharpening
 ![\varphi=\min({{\max{(\varphi^{old},0)}},1})](https://latex.codecogs.com/svg.latex?\varphi=\min({{\max{(\varphi^{old},0)}},1}))
 
 :two: interface sharpener:
+
 ![\Phi= c, \text{if } 0<a<c \\    1-(1-c)^{1-a}(1-\varphi)^{\varalpha},       & \text{if}](https://latex.codecogs.com/svg.latex?\Phi= c, \text{if } 0<a<c )
 
 
