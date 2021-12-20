@@ -4,10 +4,9 @@ The following schematic describes the simulation.
 
 <img src="./images/example_dam_break/VOF_dam_break_configuration.png" width="300">
 
-* bc = 0 : no slip and thermal insulation boundary condition
-* bc = 1 : flow in the y-direction (v=2) and heating at Tw
+* All the four boundary conditions are `slip` and an external gravity field of -1 is applied in the y direction.
 
-:warning: The whole simulation is carried out in the frame of one-way coupling: the fluid velocity influences the heat generated - through viscous dissipation -, but the heat transfer does not influence the fluid velocity. Moreover, fluid state changes are not considered.
+:warning: This simulation models the dam break experiments of Martin and Moyce (1952). The link to this article: https://royalsocietypublishing.org/doi/abs/10.1098/rsta.1952.0006
 
 ## Parameter file
 
