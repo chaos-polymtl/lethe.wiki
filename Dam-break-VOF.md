@@ -54,11 +54,12 @@ In the `interface sharpening` subsection, the parameters required for sharpening
 ![\varphi=\min({{\max{(\varphi^{old},0)}},1})](https://latex.codecogs.com/svg.latex?\varphi=\min({{\max{(\varphi^{old},0)}},1}))
 
 :two: interface sharpener:
+ 
+![\phi=c^{1-\alpha}\varphi^\alpha\qquad\qquad\text{if}(0\leqslant\varphi<c)](https://latex.codecogs.com/svg.image?\phi=c^{1-\alpha}\varphi^\alpha\qquad\qquad\qquad\qquad\quad\text{if}(0\leqslant\varphi<c))
 
-![\Phi= c, \text{if } 0<a<c \\    1-(1-c)^{1-a}(1-\varphi)^{\varalpha},       & \text{if}](https://latex.codecogs.com/svg.latex?\Phi= c, \text{if } 0<a<c )
+![\phi=1-(1-c)^{1-\alpha}(1-\varphi)^\alpha\qquad\text{if}(c\leqslant\varphi{\leqslant}1)](https://latex.codecogs.com/svg.image?\phi=1-(1-c)^{1-\alpha}(1-\varphi)^\alpha\qquad\text{if}(c\leqslant\varphi{\leqslant}1))
 
-
-
+where ![{\varphi}](https://latex.codecogs.com/svg.image?\varphi), ![{\phi}](https://latex.codecogs.com/svg.image?\phi) c, and ![{\alpha}](https://latex.codecogs.com/svg.image?\alpha) denote phase fraction before interface sharpening, updated phase fraction after interface sharpening, `sharpening threshold`, and `interface sharpness`, respectively.
 
 
 
