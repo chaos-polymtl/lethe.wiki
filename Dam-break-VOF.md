@@ -54,8 +54,7 @@ In the `interface sharpening` subsection, the parameters required for sharpening
 ![\varphi=\min({{\max{(\varphi^{old},0)}},1})](https://latex.codecogs.com/svg.latex?\varphi=\min({{\max{(\varphi^{old},0)}},1}))
 
 :two: interface sharpener:
-
-![\Phi=\begin{cases} c^{1-\varalpha}\varphi^\varalpha,& \text{if } 0<=\varphi<c\\    1-(1-c)^{1-\varalpha}(1-\varphi)^{\varalpha},       & \text{if} c<=\varphi<1 \end{cases}](https://latex.codecogs.com/svg.latex?\Phi=\begin{cases}    c^{1-\varalpha}\varphi^ varalpha,& \text{if } 0<=\varphi<c\\    1-(1-c)^{1-\varalpha}(1-\varphi)^{\varalpha},              & \text{if} c<=\varphi<1 \end{cases})
+![\Phi=\begin{cases} , & \text{if } 0<a<c \\    1-(1-c)^{1-a}(1-\varphi)^{\varalpha},       & \text{if}](https://latex.codecogs.com/svg.latex?\Phi=\begin{cases} , & \text{if } 0<a<c \\    1-(1-c)^{1-a}(1-\varphi)^{\varalpha},       & \text{if})
 
 
 
