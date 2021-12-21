@@ -137,7 +137,7 @@ subsection mesh adaptation
 end
 </code></pre>
 
-:heavy_check_mark:The `gls_navier_stokes_2d` solver should be used for this simulation.
+:heavy_check_mark: The `gls_navier_stokes_2d` solver should be used for this simulation.
 
 ### Results
 
@@ -147,7 +147,7 @@ The following image shows the screenshots of the simulation at 0, 1.1, 3, and 4 
 
 A python post-processing code (gls_VOF_dam-break_Martin_and_Moyce.py) is added to the example folder for post-processing the results. `python3 ./Dambreak_2d_lethe.py ./Output` executes this post-processing code, where `./Output` is the directory that contains the simulation results. In post-processing, the maximum dimensionless lateral position of the liquid phase is tracked through time and compared with the experiments of Martin and Moyce (1952). The following figure shows the result of the post-processing:
 
-<img src="./images/example_dam_break/max_t.png" width="300">
+<img src="./images/example_dam_break/xmax_t.png" width="300">
 
 As mentioned previously, this simulation uses adaptive mesh refinement. The following image shows the mesh and the position of the interface at 4 s. The mesh refinement detects and refines the meshes on the interface.
 
