@@ -6,11 +6,11 @@ The following schematic describes the simulation.
 
 :warning: All the four boundary conditions are `slip` and an external gravity field of -1 is applied in the y direction.
 
-:mega: This simulation models the dam break experiments of Martin and Moyce (1952). The link to this article: https://royalsocietypublishing.org/doi/abs/10.1098/rsta.1952.0006
+:mega: This example simulates the dam break experiments of Martin and Moyce (1952). The link to this article: https://royalsocietypublishing.org/doi/abs/10.1098/rsta.1952.0006
 
 ## Parameter file
 
-Time integration is defined by a 1st order backward differentiation (`bdf1`), for a 4.1 seconds simulation (`time end`) with an initial `time step` of 0.01 second. 
+Time integration is defined by a 1st order backward differentiation (`bdf1`), for a 4.1 seconds simulation (`time end`) with an initial `time step` of 0.01 seconds. 
 
 :bulb: This example uses an adaptative time-stepping method in which the time-steps are modified during the simulation to keep the `max cfl` constant.
 
@@ -61,7 +61,7 @@ In the `interface sharpening` subsection, the parameters required for sharpening
 
 where ![{\varphi}](https://latex.codecogs.com/svg.image?\varphi), ![{\phi}](https://latex.codecogs.com/svg.image?\phi) c, and ![{\alpha}](https://latex.codecogs.com/svg.image?\alpha) denote phase fraction before interface sharpening, updated phase fraction after interface sharpening, `sharpening threshold`, and `interface sharpness`, respectively. This interface sharpening method was proposed by Aliabadi and Tezduyar (2000): https://www.sciencedirect.com/science/article/pii/S0045782500002000
 
-`sharpening frequency` is an integer parameter which defines the frequency of interface sharpening; `sharpening threshold` defines a phase fraction threshold for interface sharpening (generally 0.5); and `interface sharpness` is a model parameter which is generally in the range of (1-2].
+`sharpening frequency` is an integer parameter that defines the frequency of interface sharpening; `sharpening threshold` defines a phase fraction threshold for interface sharpening (generally 0.5); and `interface sharpness` is a model parameter which is generally in the range of (1-2].
 <pre><code>
 #---------------------------------------------------
 # Interphase sharpening
@@ -89,9 +89,57 @@ subsection initial conditions
 end
 </code></pre>
 
+The `source term` subsection defines the gravitational acceleration:
+<pre><code>
+#---------------------------------------------------
+# Source term
+#---------------------------------------------------
+subsection source term
+    set enable = true
+    subsection xyz
+        set Function expression = 0;-1.0; 0
+    end
+end
+</code></pre>
 
+Two fluids are present in this simulation, hence in the `physical properties` subsection, their physical properties should be defined:
+<pre><code>
+#---------------------------------------------------
+# Physical Properties
+#---------------------------------------------------
+subsection physical properties
+  set number of fluids     = 2
+  subsection fluid 0
+    set density              = 0.02
+    set kinematic viscosity  = 0.1
+  end
+    subsection fluid 1
+    set density              = 0.9982
+    set kinematic viscosity  = 0.01
+  end
+end
+</code></pre>
 
+In the `mesh adaptation` subsection, adaptive mesh refinement is defined for `velocity`. `min refinement level` and `max refinement level` are 4 and 5, respectively.
+<pre><code>
+#---------------------------------------------------
+# Mesh Adaptation
+#---------------------------------------------------
+subsection mesh adaptation
+  set type                    = kelly
+  set variable                = velocity
+  set fraction type           = fraction
+  set max refinement level    = 5
+  set min refinement level    = 4
+  set frequency               = 5
+  set fraction refinement     = 0.2
+  set fraction coarsening     = 0.01
+end
+</code></pre>
 
+The `gls_navier_stokes_2d` solver should be used for this simulation.
 
-
+### Results
+The following image shows the screenshots of the simulation at 0, 1.1, 3, and 4 s.
+<img src="./images/example_dam_break/drawing.png" width="300">
 
