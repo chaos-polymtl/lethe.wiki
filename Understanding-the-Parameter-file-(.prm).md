@@ -30,6 +30,7 @@ In the parameter file format, the parameters are established one by one using th
  1. [Dynamic flow control](#dynamic-flow-control)
  1. [Void Fraction](#void-fraction)
  1. [CFD-DEM](#cfd-dem)
+ 1. [Interface Sharpening](#interface-sharpening)
 
 ## Simulation Control
 This subsection contains the general information of the simulation, including the time integration method and the general output names. It is the most commonly modified section for a simulation.
@@ -200,7 +201,8 @@ This subsection defines the multiphysics interface of Lethe and enables the solu
   set heat transfer = false
   set buoyancy force = false
   set tracer = false
-  set free surface = false
+  set VOF = false
+  set interface sharpening = false
 end
 </code></pre>
 
@@ -210,8 +212,10 @@ end
 
 * The `tracer` parameter adds a passive tracer auxiliary physics. This is an advection-diffusion equation.
 
-* The `free-surface` parameter enable defining a multiphasic simulation, with 2 fluids separated by a free surface. Volume-of-Fluid method is used, with the phase parameter following an advection equation. See [Initial Condition](#initial-condition) for the free surface initial definition and [Physical Properties](#physical-properties) for the property definition of both fluids. 
+* The `VOF` parameter enable defining a multiphasic simulation, with 2 fluids separated by a free surface. Volume-of-Fluid method is used, with the phase parameter following an advection equation. See [Initial Condition](#initial-condition) for the VOF initial definition and [Physical Properties](#physical-properties) for the property definition of both fluids. 
   * _Current scope (08/12/2021):_ maximum of 2 fluids.
+
+* The `interface sharpening` parameter activates the interface sharpening method in VOF simulations.
 
 
 ## Initial Condition
@@ -809,3 +813,16 @@ end
 * The `drag model` parameter allows to choose the type of drag model to be implemented for the calculation of the drag force between the particles and the fluids.
 * The `post processing` parameter, when enabled allows the calculation of the pressure drop, void fraction in the packed region, and the mass conservation in a packed bed.
 * The `coupling frequency` parameter is only applicable for the cfd-dem solver and it determines the number of DEM iterations per 1 CFD iteration.   
+
+## Interface Sharpening
+This subsection includes parameters related to the interface sharpening in VOF simulations simulations of Lethe. 
+<pre><code>
+subsection interface sharpening
+   set sharpening threshold   = 0.5
+   set interface sharpness    = 2
+   set sharpening frequency   = 10
+end
+</code></pre>
+* The `sharpening threshold` parameter defines the interface sharpening threshold that represents the mass conservation level. This parameter must be larger than 1 for interface sharpening. Choosing values less than 1 leads to interface smoothing instead of sharpening.
+* The `interface sharpness` parameter defines the sharpness of the moving interface (parameter alpha in the interface sharpening model).
+* The `sharpening frequency` parameter defines the VOF interface sharpening frequency.
