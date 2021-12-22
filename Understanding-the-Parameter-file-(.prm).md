@@ -815,7 +815,7 @@ end
 * The `coupling frequency` parameter is only applicable for the cfd-dem solver and it determines the number of DEM iterations per 1 CFD iteration.   
 
 ## Interface Sharpening
-This subsection includes parameters related to the interface sharpening in VOF simulations simulations of Lethe. 
+This subsection includes parameters related to the interface sharpening in VOF simulations of Lethe. 
 <pre><code>
 subsection interface sharpening
    set sharpening threshold   = 0.5
