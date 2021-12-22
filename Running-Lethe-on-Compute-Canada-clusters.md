@@ -35,7 +35,7 @@ All operations can be performed on login nodes.
 <pre><code>module load CCEnv
 </code></pre>
 
-:warning: **If on Narval**, see alternative installation instructions below
+:warning: **If on Narval**, see alternative installation instructions below. Note that Narval instructions use the newer Compute Canada environment and can be deployed on all clusters. They are just slightly more complicated.
 
 For any cluster except Narval (that is: Niagara, Beluga, Graham, Cedar), load `Trilinos`, `Parmetis` and `P4est`, and their prerequisite modules:
 <pre><code>module load nixpkgs/16.09
