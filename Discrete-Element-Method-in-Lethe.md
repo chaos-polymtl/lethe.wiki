@@ -76,15 +76,25 @@ where ![\phi](https://latex.codecogs.com/svg.latex?\phi), ![d_c^{min}](https://l
 
 :exclamation: `dynamic contact search size coefficient`, as illustrated in the equation above, is a safety factor to ensure the late detection of particles will not happen in the simulations with `dynamic` contact search; and its value should be defined generally in the range of 0.5-1. 0.5 is a rather conservative value for `dynamic contact search size coefficient`.
 
-:bulb: To optimize the computational performance of Lethe-DEM, the contact search is performed in two steps (broad and fine contact searches). In broad contact search, neighbor particles in adjacent cells are stored in a list. Then this list of adjacent particles is refined once more in the fine search. In the fine search, the particles (from the output list of broad search) which are located in a spherical region around each particle are stored in another list and sent to force calculation class. The size of this spherical region around each particle is defined as:
+:bulb: To optimize the computational performance of Lethe-DEM, the contact search is performed in two steps (broad and fine contact searches). In broad contact search, neighbor particles in adjacent cells are stored in a list. Then this list of adjacent particles is refined once more in the fine search. More information about the contact search algorithm in Lethe-DEM can be found [here](https://arxiv.org/abs/2106.09576). In the fine search, the particles (from the output list of broad search) which are located in a spherical region around each particle are stored in another list and sent to force calculation class. The diameter of this spherical region (![D](https://latex.codecogs.com/svg.latex?D) around each particle is defined as:
 
 ![D={\alpha}d_p^{max}](https://latex.codecogs.com/svg.latex?D={\alpha}d_p^{max})
 
-where ![d_p^{max}](https://latex.codecogs.com/svg.latex?D=d_p^{max}) denotes the maximum particle size in the simulation.
+where ![d_p^{max}](https://latex.codecogs.com/svg.latex?d_p^{max}) denotes the maximum particle size in the simulation.
 
 :exclamation: According to the definition of the spherical region in the fine search and contact force (equation above), the value of the `neighborhood threshold` (![\alpha](https://latex.codecogs.com/svg.latex?\alpha)) must be larger than 1. It is generally defined in the range of 1.3-1.5.
 
-Choosing once `repartition method`, requires defining the step at which the code calls load balancing (`load balance step`). `Dynamic` `repartition method` requires defining `load balance frequency`, and in `dynamic` `repartition method`, we should define `load balance threshold` and `dynamic load balance check frequency`. In `dynamic` load balancing, the code checks the distribution of particles among the processors, every `dynamic load balance check frequency` steps, and if its non-uniformity exceeds `load balance threshold`, it calls load-balancing.
+:bulb: Load-balancing updates the distribution of the subdomains between the processes in parallel simulation to achieve better computational performance (less simulation time). Three load-balancing methods are available in Lethe-DEM: `once`, `frequent`, or `dynamic`. Read here for more information about different load-balancing methods and their performances in various types of DEM simulations. The total weight of each cell with particles in load-balancing is defined as:
+
+![W=1000+W_pn_p](https://latex.codecogs.com/svg.latex?W=1000+W_pn_p)
+
+where ![W_p](https://latex.codecogs.com/svg.latex?W_p) is the `particle weight` and ![n_p](https://latex.codecogs.com/svg.latex?n_p) is the number of particles in the cell. 1000 is the default weight assigned to one cell.
+
+:exclamation: Selecting `repartition method = once`, requires defining the step at which the code calls load balancing (`load balance step`). `Dynamic` `repartition method` requires defining `load balance frequency`, and in `dynamic` `repartition method`, we should define `load balance threshold` and `dynamic load balance check frequency`. In `dynamic` load balancing, the code checks the distribution of particles among the processors, every `dynamic load balance check frequency` steps, and if 
+
+![L_{max}-L_{min}>{\beta}\bar{L}](https://latex.codecogs.com/svg.latex?L_{max}-L_{min}>{\beta}\bar{L})
+
+it calls load-balancing. ![\beta](https://latex.codecogs.com/svg.latex?\beta) denotes `load balance threshold`.
 
 <pre><code>subsection model parameters
   # Contact detection method
