@@ -1,8 +1,10 @@
-Launching a DEM simulation in Lethe requires an executable of the required solver (dem_2d or dem_3d based on the simulation dimension), and a parameters file (with extension .prm if it uses the parameter file format, or .json if it uses the JSON file format). The parameter file controls all aspect of the simulations. This section aims at describing the various parameters available within Lethe/DEM. The readers are recommended to visit [here](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files) before reading the following.
+Launching a DEM simulation in Lethe requires an executable of the required solver (dem_2d or dem_3d for two-dimensional and three-dimensional simulations, respectively), and a parameters file (with extension .prm if it uses the parameter file format, or .json if it uses the JSON file format). The parameter file controls all aspects of the simulations. This section aims at describing the various parameters available within Lethe-DEM. The readers are recommended to visit [here](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files) before reading the following.
 # Parameters file (.prm)
 The parameter file is composed of different subsections. In the following, the principal subsections of a DEM parameter template file are explained.
 
-In the parameter file format, the parameters are established one by one using the following syntax example: 'set time end = 10' would fix the _end time_ to 10. The arguments can be either doubles, integers, strings or a choice between a predefined number of variable. In the parameter files, comments are preceded by the sharp symbol (e.g. '#comment').
+:bulb: In the parameter file format, the parameters are established one by one using the following syntax example: `set time end = 10` sets the `end time` to 10 seconds. 
+
+:bulb: The arguments can be either double, integer, string, or a choice between a predefined number of variables. In the parameter files, comments are preceded by the sharp symbol (e.g. '#comment').
 
  1. [Simulation Control](#simulation-control)
  1. [Timer](#timer)
