@@ -78,7 +78,7 @@ where ![\phi](https://latex.codecogs.com/svg.latex?\phi), ![d_c^{min}](https://l
 
 :bulb: To optimize the computational performance of Lethe-DEM, the contact search is performed in two steps (broad and fine contact searches). In broad contact search, neighbor particles in adjacent cells are stored in a list. Then this list of adjacent particles is refined once more in the fine search. In the fine search, the particles (from the output list of broad search) which are located in a spherical region around each particle are stored in another list and sent to force calculation class. The size of this spherical region around each particle is defined as:
 
-![D=\alphad_p^{max}](https://latex.codecogs.com/svg.latex?D=\alphad_p^{max})
+![D={\alpha}d_p^{max}](https://latex.codecogs.com/svg.latex?D={\alpha}d_p^{max})
 
 where ![d_p^{max}](https://latex.codecogs.com/svg.latex?D=d_p^{max}) denotes the maximum particle size in the simulation.
 
