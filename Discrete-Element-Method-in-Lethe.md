@@ -72,6 +72,8 @@ In this subsection, DEM simulation parameters are defined. These parameters incl
 
 ![\phi=\min({d_c^{min}r_p^{max},\epsilon(\alpha-1)r_p^{max}})](https://latex.codecogs.com/svg.latex?\phi=\min({d_c^{min}r_p^{max},\epsilon(\alpha-1)r_p^{max}}))
 
+where ![\phi](https://latex.codecogs.com/svg.latex?\phi), ![d_c^{min}](https://latex.codecogs.com/svg.latex?d_c^{min}), ![r_p^{max}](https://latex.codecogs.com/svg.latex?r_p^{max}), ![\epsilon](https://latex.codecogs.com/svg.latex?\epsilon), ![\alpha](https://latex.codecogs.com/svg.latex?\alpha) denote smallest contact search criterion, minimum cell size (in the triangulation), maximum particle radius (in polydisperse simulations), `dynamic contact search size coefficient`, and `neighborhood threshold`.
+
 Choosing once `repartition method`, requires defining the step at which the code calls load balancing (`load balance step`). `Dynamic` `repartition method` requires defining `load balance frequency`, and in `dynamic` `repartition method`, we should define `load balance threshold` and `dynamic load balance check frequency`. In `dynamic` load balancing, the code checks the distribution of particles among the processors, every `dynamic load balance check frequency` steps, and if its non-uniformity exceeds `load balance threshold`, it calls load-balancing.
 
 <pre><code>subsection model parameters
