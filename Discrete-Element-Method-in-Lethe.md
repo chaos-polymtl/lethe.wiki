@@ -94,7 +94,13 @@ where ![W_p](https://latex.codecogs.com/svg.latex?W_p) is the `particle weight` 
 ![L_{max}-L_{min}>{\beta}\bar{L}](https://latex.codecogs.com/svg.latex?L_{max}-L_{min}>{\beta}\bar{L})
 it calls load-balancing. ![L](https://latex.codecogs.com/svg.latex?L) and ![\beta](https://latex.codecogs.com/svg.latex?\beta) denote computational load on a process and `load balance threshold`, respectively.
 
-:bulb: Four `particle particle contact models` are available in Lethe-DEM (`hertz_mindlin_limit_overlap`, `hertz_mindlin_limit_force`, `hertz`, and `linear`). `hertz_mindlin_limit_overlap` and `hertz_mindlin_limit_force` are non-linear contact models in which the stiffness and damping forces in both normal and tangential directions are considered. The only difference between these models is in their limiting method of the tangential force during gross sliding (where the tangential force exceeds the coulomb's limit). In `hertz_mindlin_limit_overlap` model, Lethe-DEM limits the tangential overlap and with limiting the overlap, the tangential force is limited; while in `hertz_mindlin_limit_force` model, the tangential force is limited directly without limiting the tangential overlap. `hertz` is another non-linear model in which the damping force is not considered in the tangential direction and the tangential force is limited in gross sliding.
+:bulb: Four `particle particle contact models` are available in Lethe-DEM (`hertz_mindlin_limit_overlap`, `hertz_mindlin_limit_force`, `hertz`, and `linear`). `hertz_mindlin_limit_overlap` and `hertz_mindlin_limit_force` are non-linear contact models in which the stiffness and damping forces in both normal and tangential directions are considered. The only difference between these models is in their limiting method of the tangential force during gross sliding (where the tangential force exceeds the coulomb's limit). In `hertz_mindlin_limit_overlap` model, Lethe-DEM limits the tangential overlap and with limiting the overlap, the tangential force is limited; while in `hertz_mindlin_limit_force` model, the tangential force is limited directly without limiting the tangential overlap. `hertz` is another non-linear model in which the damping force is not considered in the tangential direction and the tangential force is limited in gross sliding. Lethe-DEM also has a `linear` contact model (the stiffness and damping forces are linear functions of overlap and relative velocity, respectively).
+
+:bulb: Lethe-DEM has two linear and non-linear particle-wall models.
+
+:bulb: `euler` (1st order) and velocity-verlet (2nd order) are the available integration method in Lethe-DEM.
+
+:bulb" Three rolling resistance models are available in Lethe-DEM: `no_resistance`, `constant_resistance`, `viscous_resistance`.
 
 <pre><code>subsection model parameters
   # Contact detection method
@@ -114,21 +120,30 @@ it calls load-balancing. ![L](https://latex.codecogs.com/svg.latex?L) and ![\bet
   set neighborhood threshold				 = 1.6
 
   # Particle-particle contact force model
-  # Choices are pp_linear|pp_nonlinear
-  set particle particle contact force method             = pp_nonlinear
+  # Choices are linear|hertz_mindlin_limit_overlap|hertz_mindlin_limit_force|hertz
+  set particle particle contact force method             = hertz_mindlin_limit_overlap
 
   # Particle-wall contact force model
-  # Choices are pw_linear|pw_nonlinear
-  set particle wall contact force method                 = pw_nonlinear
+  # Choices are linear|nonlinear
+  set particle wall contact force method                 = nonlinear
 
   # Integration method
   # Choices are euler|velocity_verlet
   set integration method				 = velocity_verlet
+
+  # Rolling resistance method
+  # choices are no_resistance|constant_resistance|viscous_resistance
+  set rolling resistance torque method			 = no_resistance
 end
 </code></pre>
 
-## Physical Properties
-In this subsection, physical properties of the simulation are defined. These properties include gravitational acceleration (_gx_, _gy_ and _gz_), number of particle types, and for each type, particle _diameter_, particle _density_, _Young's modulus_ of particle and wall, _Poisson ratio_ of particle and wall, _restitution coefficient_ of particle and wall, _friction coefficient_ of particle and wall and _rolling friction coefficient_ of particle and wall.
+## Lagrangian Physical Properties
+
+In this subsection, the physical properties of the simulation are defined. These properties include gravitational acceleration (`gx`, `gy` and `gz`), `number of particle types`, and for each type, particle `diameter`, particle `density`, `Young's modulus` of particle and wall, `Poisson ratio` of particle and wall, `restitution coefficient` of particle and wall, `friction coefficient` of particle and wall and `rolling friction coefficient` of particle and wall.
+
+:bulb: If the particles in the simulation are monodispersed, the `number of particle types` should be equal to zero. For polydispersed systems, the `number of particle types` is selected equal to the number of particles types in the simulation. For each particle type, a separate subsection `particle type n` should be defined (n starts from zero to `number of particle types` - 1) which contains all the physical properties related to that particle type.
+
+:exclamation: For each particle type, two `size distribution type`s can be defined: `uniform` and `normal`. In `uniform` size distribution, the diameter of the particles is constant, while in `normal` size distribution, the particle diameters are sampled from a normal distribution with an average of `average diameter` and standard deviation of `standard deviation`.
 
 <pre><code>subsection model parameters
   # Gravitational acceleration in x direction
@@ -156,22 +171,22 @@ In this subsection, physical properties of the simulation are defined. These pro
 		set number				= 132300
 
   # Particle density
-                set density            	 		= 2000
+                set density particles           	= 2000
 
   # Young's modulus of particle
-                set young modulus particle         	= 1000000
+                set young modulus particles         	= 1000000
 
   # Poisson ratio of particle
-                set poisson ratio particle            	= 0.3
+                set poisson ratio particles            	= 0.3
 
   # Coefficient of restitution of particle
-                set restitution coefficient particle    = 0.95
+                set restitution coefficient particles   = 0.95
 
   # Coefficient of friction of particle
-                set friction coefficient particle       = 0.05
+                set friction coefficient particles      = 0.05
 
   # Coefficient of rolling friction of particle
-                set rolling friction particle           = 0.1
+                set rolling friction particles          = 0.1
 	end
 
   # Young's modulus of wall
@@ -192,6 +207,7 @@ end
 </code></pre>
 
 ## Insertion Info
+
 Particle insertion information are defined in this section. These information include _insertion method_, _inserted number of particles at each insertion step_, _insertion frequency_, dimensions of the insertion box, approximate initial distance between particles at insertion steps and information about randomness of initial positions of particles. If insertion method is _uniform_, the particles are uniformly (without randomness in initial location) inserted. On the other hand, in _non_uniform_ insertion, initial locations of particles in _x_ and _y_ directions are chosen randomly. Using _non_uniform_ insertion, insertion _random number range_ and _insertion random number seed_ are also required in the parameter handler file.
 
 <pre><code>subsection insertion info
