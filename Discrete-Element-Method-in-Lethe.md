@@ -91,10 +91,10 @@ where ![d_p^{max}](https://latex.codecogs.com/svg.latex?d_p^{max}) denotes the m
 where ![W_p](https://latex.codecogs.com/svg.latex?W_p) is the `particle weight` and ![n_p](https://latex.codecogs.com/svg.latex?n_p) is the number of particles in the cell. 1000 is the default weight assigned to one cell.
 
 :exclamation: Selecting `repartition method = once`, requires defining the step at which the code calls load balancing (`load balance step`). `Dynamic` `repartition method` requires defining `load balance frequency`, and in `dynamic` `repartition method`, we should define `load balance threshold` and `dynamic load balance check frequency`. In `dynamic` load balancing, the code checks the distribution of particles among the processors, every `dynamic load balance check frequency` steps, and if 
-
 ![L_{max}-L_{min}>{\beta}\bar{L}](https://latex.codecogs.com/svg.latex?L_{max}-L_{min}>{\beta}\bar{L})
+it calls load-balancing. ![L](https://latex.codecogs.com/svg.latex?L) and ![\beta](https://latex.codecogs.com/svg.latex?\beta) denote computational load on a process and `load balance threshold`, respectively.
 
-it calls load-balancing. ![\beta](https://latex.codecogs.com/svg.latex?\beta) denotes `load balance threshold`.
+:bulb: Four `particle particle contact models` are available in Lethe-DEM (`hertz_mindlin_limit_overlap`, `hertz_mindlin_limit_force`, `hertz`, and `linear`). `hertz_mindlin_limit_overlap` and `hertz_mindlin_limit_force` are non-linear contact models in which the stiffness and damping forces in both normal and tangential directions are considered. The only difference between these models is in their limiting method of the tangential force during gross sliding (where the tangential force exceeds the coulomb's limit). In `hertz_mindlin_limit_overlap` 
 
 <pre><code>subsection model parameters
   # Contact detection method
