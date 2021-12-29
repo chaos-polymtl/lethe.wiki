@@ -19,7 +19,11 @@ The parameter file is composed of different subsections. In the following, the p
 
 ## Simulation Control
 
-This subsection contains the general information of the simulation, including _time-step_, _end time_, _output path_, _log_ and _output frequency_. It is the most commonly modified section for a simulation. It should be mentioned that if the _output path_ is specified in the parameter handler file, a folder with the specified name should be created before starting simulation in the working directory.
+This subsection contains the general information of the simulation, including `time step`, `end time`, `output path`, `log frequency`, and `output frequency`. It is the most commonly modified section for a simulation. `time step` in DEM simulations is generally in the range of 1e-7 to 1e-5 seconds. With this small `time step`, the DEM simulation can capture a single collision in several iterations, which leads to the high accuracy of the simulation. 
+
+:exclamation: Lethe-DEM compares the selected `time step` to Rayleigh time-step and prints a warning if the selected `time step` is too small or too large. Users should modify the `time step` if they see this warning.
+
+:exclamation: It should be mentioned that if the `output path` is specified in the parameter handler file, a folder with the specified name should be created before starting simulation in the working directory.
 
 <pre><code>subsection simulation control
   # DEM time-step 
@@ -40,7 +44,7 @@ end
 </code></pre>
 
 ## Timer
-This subsection deals with simulation timing information. If it is set to _end_, the simulation timing information will be printed at the end of simulation.
+This subsection deals with simulation timing information. If it is set to `end`, the simulation timing information will be printed at the end of the simulation.
 
 <pre><code>subsection timer
   set type    					         = end
@@ -48,7 +52,7 @@ end
 </code></pre>
 
 ## Test
-This subsection deals with simulation testing. If it is set to _true_, the sorted (using particle id) information of all particles will be printed in _xyz_ format at the end of simulation. Then these information can be compared with predefined values to ensure reproducibility of the simulations.
+This subsection deals with simulation testing. If it is set to `true`, the sorted (using particle id) information of all particles will be printed in _xyz_ format at the end of the simulation. Then this information can be compared with predefined values to ensure the reproducibility of the simulations.
 
 <pre><code>subsection test
   # DEM test
