@@ -74,6 +74,16 @@ In this subsection, DEM simulation parameters are defined. These parameters incl
 
 where ![\phi](https://latex.codecogs.com/svg.latex?\phi), ![d_c^{min}](https://latex.codecogs.com/svg.latex?d_c^{min}), ![r_p^{max}](https://latex.codecogs.com/svg.latex?r_p^{max}), ![\epsilon](https://latex.codecogs.com/svg.latex?\epsilon), ![\alpha](https://latex.codecogs.com/svg.latex?\alpha) denote smallest contact search criterion, minimum cell size (in the triangulation), maximum particle radius (in polydisperse simulations), `dynamic contact search size coefficient`, and `neighborhood threshold`.
 
+:exclamation: `dynamic contact search size coefficient`, as illustrated in the equation above, is a safety factor to ensure the late detection of particles will not happen in the simulations with `dynamic` contact search; and its value should be defined generally in the range of 0.5-1. 0.5 is a rather conservative value for `dynamic contact search size coefficient`.
+
+:bulb: To optimize the computational performance of Lethe-DEM, the contact search is performed in two steps (broad and fine contact searches). In broad contact search, neighbor particles in adjacent cells are stored in a list. Then this list of adjacent particles is refined once more in the fine search. In the fine search, the particles (from the output list of broad search) which are located in a spherical region around each particle are stored in another list and sent to force calculation class. The size of this spherical region around each particle is defined as:
+
+![D=\alphad_p^{max}](https://latex.codecogs.com/svg.latex?D=\alphad_p^{max})
+
+where ![d_p^{max}](https://latex.codecogs.com/svg.latex?D=d_p^{max}) denotes the maximum particle size in the simulation.
+
+:exclamation: According to the definition of the spherical region in the fine search and contact force (equation above), the value of the `neighborhood threshold` (![\alpha](https://latex.codecogs.com/svg.latex?\alpha)) must be larger than 1. It is generally defined in the range of 1.3-1.5.
+
 Choosing once `repartition method`, requires defining the step at which the code calls load balancing (`load balance step`). `Dynamic` `repartition method` requires defining `load balance frequency`, and in `dynamic` `repartition method`, we should define `load balance threshold` and `dynamic load balance check frequency`. In `dynamic` load balancing, the code checks the distribution of particles among the processors, every `dynamic load balance check frequency` steps, and if its non-uniformity exceeds `load balance threshold`, it calls load-balancing.
 
 <pre><code>subsection model parameters
