@@ -70,7 +70,7 @@ In this subsection, DEM simulation parameters are defined. These parameters incl
 
 :grey_exclamation: smallest contact search criterion is defined as:
 
-![\phi=\min{d_{c,min}r_p^{max},\epsilon(\alpha-1)r_p^{max}}](https://latex.codecogs.com/svg.latex?\phi=\min{d_{c,min}r_p^{max},\epsilon(\alpha-1)r_p^{max}})
+![\phi=\min({d_c^{min}r_p^{max},\epsilon(\alpha-1)r_p^{max}})](https://latex.codecogs.com/svg.latex?\phi=\min({d_c^{min}r_p^{max},\epsilon(\alpha-1)r_p^{max}}))
 
 Choosing once `repartition method`, requires defining the step at which the code calls load balancing (`load balance step`). `Dynamic` `repartition method` requires defining `load balance frequency`, and in `dynamic` `repartition method`, we should define `load balance threshold` and `dynamic load balance check frequency`. In `dynamic` load balancing, the code checks the distribution of particles among the processors, every `dynamic load balance check frequency` steps, and if its non-uniformity exceeds `load balance threshold`, it calls load-balancing.
 
