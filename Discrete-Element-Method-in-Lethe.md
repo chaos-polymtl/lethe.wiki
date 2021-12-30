@@ -14,7 +14,7 @@ The parameter file is composed of different subsections. In the following, the p
  1. [Insertion Info](#insertion-info)
  1. [Floating walls](#floating-walls)
  1. [Mesh](#mesh)
- 1. [Boundary Conditions](#boundary-condition)
+ 1. [Boundary Conditions](#boundary-conditions)
 
 
 ## Simulation Control
