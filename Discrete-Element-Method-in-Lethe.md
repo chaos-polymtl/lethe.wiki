@@ -15,6 +15,8 @@ The parameter file is composed of different subsections. In the following, the p
  1. [Floating walls](#floating-walls)
  1. [Mesh](#mesh)
  1. [Boundary Conditions](#boundary-conditions)
+ 1. [Boundary Forces](#boundary-forces)
+ 1. [Triangulation Motion](#triangulation-motion)
 
 
 ## Simulation Control
@@ -342,19 +344,19 @@ end
 
 ## Boundary Forces
 In this subsection, boundary forces are calculated and thanks to that, specific motion is possible. 
-* _Calculation_ make the calculation possible.
-* _verbosity_ shows the forces (Force and Torque) in the screen with the output frequency
-* _filename_ is the filename where the outputs will be written 
-* _center of mass_ corresponds to the initial position of the triangulation's center of mass
-* _moment of inertia_ is the same but it won't change overtime
-* _triangulation mass_ corresponds to as the name suggests to the triangulation mass
+* `Calculation` makes the calculation possible.
+* `verbosity` shows the forces (Force and Torque) in the screen with the output frequency
+* `filename` is the filename where the outputs will be written 
+* `center of mass` corresponds to the initial position of the triangulation's center of mass
+* `moment of inertia` is the same but it won't change over time
+* `triangulation mass` corresponds to as the name suggests to the triangulation mass
 
 ### triangulation motion
-In this sub-subection, you make the triangulation motion thanks to the particles forces possible!
-* _Enable_ is the parameters that allows it
-* _Initial translational and rotational velocity_ sets the triangulation's initial velocity.
-* _case_ permits to the triangulation to moves with specifics conditions. There is just cylinder case now.
-* _slope's inclination_ is only used for the case cylinder right now and defines as the name suggests, a slope's inclination. 
+In this subsection, you make the triangulation motion thanks to the particles forces possible!
+* `Enable` is the parameter that allows it
+* `Initial translational and rotational velocity` sets the triangulation's initial velocity.
+* `case` permits the triangulation to move with specific conditions. There is just the cylinder case now.
+* `slope's inclination` is only used for the case cylinder right now and defines as the name suggests, a slope's inclination. 
 
 <pre><code>subsection boundary forces
     set calculation               	                                        = true
