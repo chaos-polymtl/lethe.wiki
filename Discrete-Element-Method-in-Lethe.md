@@ -208,7 +208,13 @@ end
 
 ## Insertion Info
 
-Particle insertion information are defined in this section. These information include _insertion method_, _inserted number of particles at each insertion step_, _insertion frequency_, dimensions of the insertion box, approximate initial distance between particles at insertion steps and information about randomness of initial positions of particles. If insertion method is _uniform_, the particles are uniformly (without randomness in initial location) inserted. On the other hand, in _non_uniform_ insertion, initial locations of particles in _x_ and _y_ directions are chosen randomly. Using _non_uniform_ insertion, insertion _random number range_ and _insertion random number seed_ are also required in the parameter handler file.
+Particle insertion information is defined in this section. This information includes `insertion method`, `inserted number of particles at each insertion step`, `insertion frequency`, dimensions of the insertion box, approximate initial distance between particles at insertion steps, and information about the randomness of initial positions of particles. If the insertion method is `uniform`, the particles are uniformly (without randomness in initial location) inserted. On the other hand, in `non_uniform` insertion, initial locations of particles in _x_ and _y_ directions are chosen randomly. Using `non_uniform` insertion, insertion `random number range` and `insertion random number seed` are also required in the parameter handler file.
+
+:bulb: Insertion in Lethe-DEM starts inserting particles from type 0 and proceeds to the next type when all the particles from the previous type are inserted.
+
+:bulb: If the insertion box is not large enough to insert `inserted number of particles at each time step`, Lethe-DEM prints a warning to inform the user about the number of particles that can fit in the insertion box.
+
+:bulb: `insertion distance threshold` determines the initial distance between the particles in the insertion phase. As a result, it must be larger than 1 to avoid any initial collision between the inserted particles. It should also be compatible with the `random number range`; especially if the `random number range` is large, a large value should be defined for `insertion distance threshold`. Generally, we recommend users to use a value in the range of 1.3-2 (depending on the value of `random number range`) for `insertion distance threshold`.
 
 <pre><code>subsection insertion info
   # Insertion method
@@ -229,7 +235,7 @@ Particle insertion information are defined in this section. These information in
   set insertion box maximum y           	 	= 0.05
   set insertion box maximum z            	        = 0.07
 
-  # This value controls the distance between center of inserted particles (the distance is: [distance threshold] * [diameter of particles]). The distance is modified by a random number if non_uniform insertion is chosen
+  # This value controls the distance between the center of inserted particles (the distance is: [distance threshold] * [diameter of particles]). The distance is modified by a random number if non_uniform insertion is chosen
   set insertion distance threshold			= 2
 
   # Random number range and seed for non_uniform insertion
