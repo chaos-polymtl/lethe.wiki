@@ -245,7 +245,7 @@ end
 </code></pre>
 
 ## Floating Walls
-In this subsection, the information of floating walls are defined. First of all, total number of floating walls is specified. Then for each floating wall, we should specify its normal vector, a point on the wall, start and end times.
+In this subsection, the information on floating walls is defined. First of all, the total `number of floating walls` is specified. Then for each floating wall, we should specify its `normal vector`, a `point on the wall`, `start` and `end times`.
 
 <pre><code>subsection floating walls
   # Total number of floating walls
@@ -276,7 +276,7 @@ end
 </code></pre>
 
 ## Mesh
-This subsection provides information of the simulation geometry and meshing. The simulation geometry shape and size, number of refinements and other required information can be provided here. It should be mentioned that meshes from gmsh can also be defined in this section by setting the type = gmsh
+This subsection provides information on the simulation geometry and meshing. The simulation geometry shape and size, the `number of refinements` and other required information can be provided here. It should be mentioned that meshes from `gmsh` can also be defined in this section by setting the `type = gmsh`.
 
 <pre><code>subsection mesh
   # Mesh type
@@ -295,7 +295,7 @@ end
 </code></pre>
 
 ## Boundary Motion
-In this subsection, motion of boundaries are defined. First of all, number of boundary motion is specified. Then for each boundary motion, information of motion are defined. There are two boundary motion types: rotational (around the center) and translational. For rotational motion, rotational speed and rotational vector are required, while for translational motion, the speed should be defined in each direction.
+In this subsection, the motion of boundaries is defined. First of all, the `number of boundary motions` is specified. Then for each boundary motion, information of motion is defined. There are two boundary motion types: `rotational` (around the center) and `translational`. For `rotational` motion, `rotational speed` and `rotational vector` are required, while for `translational` motion, the `speed` should be defined in each direction.
 
 <pre><code>subsection mesh
   # Total number of boundary motion
