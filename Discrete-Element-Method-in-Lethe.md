@@ -14,7 +14,7 @@ The parameter file is composed of different subsections. In the following, the p
  1. [Insertion Info](#insertion-info)
  1. [Floating walls](#floating-walls)
  1. [Mesh](#mesh)
- 1. [DEM Boundary Conditions](#boundary-condition)
+ 1. [Boundary Conditions](#boundary-condition)
 
 
 ## Simulation Control
@@ -294,7 +294,7 @@ This subsection provides information on the simulation geometry and meshing. The
 end
 </code></pre>
 
-## DEM Boundary Conditions
+## Boundary Conditions
 
 In this subsection, the boundary conditions of the DEM simulation are defined. First of all, the `number of boundary conditions` is specified. Then for each boundary condition, its information is defined. There are four boundary types: `fixed_wall`, `outlet`, `rotational` (around the center), and `translational`. For `rotational` motion, `rotational speed` and `rotational vector` are required, while for `translational` motion, the `speed` should be defined in each direction.
 
