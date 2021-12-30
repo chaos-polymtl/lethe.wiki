@@ -98,7 +98,7 @@ it calls load-balancing. ![L](https://latex.codecogs.com/svg.latex?L) and ![\bet
 
 :bulb: Lethe-DEM has two linear and non-linear particle-wall models.
 
-:bulb: `euler` (1st order) and `velocity-verlet` (2nd order) are the available integration method in Lethe-DEM.
+:bulb: `euler` (1st order) and `velocity-verlet` (2nd order) are the available integration methods in Lethe-DEM.
 
 :bulb" Three rolling resistance models are available in Lethe-DEM: `no_resistance`, `constant_resistance`, `viscous_resistance`.
 
