@@ -14,7 +14,7 @@ The parameter file is composed of different subsections. In the following, the p
  1. [Insertion Info](#insertion-info)
  1. [Floating walls](#floating-walls)
  1. [Mesh](#mesh)
- 1. [Boundary Motion](#boundary-motion)
+ 1. [DEM Boundary Conditions](#dem-boundary-condition)
 
 
 ## Simulation Control
@@ -300,7 +300,7 @@ In this subsection, the boundary conditions of the DEM simulation are defined. F
 
 :bulb: The default boundary condition type is `fixed_wall`. If the `outlet` condition is chosen for a boundary, particles can leave the simulation domain via this outlet.
 
-<pre><code>subsection mesh
+<pre><code>subsection DEM boundary conditions
   # Total number of boundary motion
   set number of boundary conditions         		= 1
 
