@@ -156,7 +156,7 @@ NB: Default behavior.
     end
 end
 </code></pre>
-. :warning: the fluid properties must be defined inside the `subsection fluid 0`, even if there is no other fluid.
+:warning: the fluid properties must be defined inside the `subsection fluid 0`, even if there is no other fluid.
 * The `kinematic viscosity` parameter is the kinematic viscosity of the fluid in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
 
 * The `density` parameter is the density of the fluid in units of Mass * Length^{-3}
