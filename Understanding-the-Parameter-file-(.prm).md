@@ -167,7 +167,7 @@ end
 
 * The `tracer diffusivity` parameter is the diffusivity coefficient of the tracer in units of Length^{2} * Time^{1}. In SI this is m^{2} * s^{-1}
 
-### Multiphasise simulations
+### Multiphasic simulations
 NB: Requires to define `set free surface = true` in [Multiphysics](#multiphysics) subsection.
 
 For multiphase simulations, the properties are defined for each fluid. Default values are:
