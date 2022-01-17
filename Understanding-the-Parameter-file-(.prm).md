@@ -133,7 +133,7 @@ end
 
 * The `checkpoint` option enables (true) or disables (false) checkpointing.
 * The `restart` option controls if the simulation will be restarted from a previous checkpoint. Turn to `false` for the first checkpoint creation. The simulation will start from the last checkpoint and will finish at the provided `time end` (see [Simulation Control](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files#simulation-control)).
-* The `filename` option fixes the prefix of all the checkpointing files
+* The `filename` option fixes the prefix of all the checkpointing files. :warning: restart files are searched for in the `output path` specified in `subsection simulation control`
 * The frequency controls the checkpointing frequency. Checkpointing is very intensive from an I/O point of view, consequently it should not be done at every iteration.
 
 
