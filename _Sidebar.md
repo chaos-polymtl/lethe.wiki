@@ -7,19 +7,9 @@
 
 # Introduction
 
-[Installation](https://github.com/lethe-cfd/lethe/wiki/Installation)
-
-[Overview of the solvers](https://github.com/lethe-cfd/lethe/wiki/Overview-of-the-solvers)
-
-[Launching your first simulation](https://github.com/lethe-cfd/lethe/wiki/Launching-your-first-simulation)
-
-[Running Lethe on Compute Canada](https://github.com/lethe-cfd/lethe/wiki/Running-Lethe-on-Compute-Canada-clusters)
-
 ## Parameter files
 
 [General/FEM parameters](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-file-(.prm))
-
-[DEM parameters](https://github.com/lethe-cfd/lethe/wiki/Discrete-Element-Method-in-Lethe)
 
 [RPT parameters](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS)
 
