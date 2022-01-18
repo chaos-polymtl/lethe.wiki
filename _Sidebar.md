@@ -47,20 +47,6 @@
 
 ## Discrete Element Method (DEM)
 
-[Particle Packing in Circle (2D)](https://github.com/lethe-cfd/lethe/wiki/Example-5-:-Particle-Packing-in-Circle-(Two-dimensional))      
-
-[Particle Packing in Ball (3D)](https://github.com/lethe-cfd/lethe/wiki/Example-6-:-Particle-Packing-in-Ball-(Three-dimensional))
-
-[Rotating Drum](https://github.com/lethe-cfd/lethe/wiki/Example-9-:-Rotating-Drum) 
-
-[Silo](https://github.com/lethe-cfd/lethe/wiki/Example-13-:-Silo)
-
-[Rotation in Box](https://github.com/lethe-cfd/lethe/wiki/Example-15-:-Rotation-in-Box)
-
-[Triangulation Motion of a Cube with Particles](https://github.com/lethe-cfd/lethe/wiki/Example-15-:-Triangulation-motion-of-a-cube-with-particles)    
-
-[Rotating Drum with Post-Processing](https://github.com/lethe-cfd/lethe/wiki/Example-17-:-Rotating-Drum-With-Lagrangian-Post-Processing) 
-
 ## Radioactive Particle Tracking (RPT)
 
 [Photon Count Calculation in a cylindrical vessel](https://github.com/lethe-cfd/lethe/wiki/Photon-count-calculation)
