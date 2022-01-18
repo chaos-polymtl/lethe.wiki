@@ -19,10 +19,6 @@
 
 ## Incompressible flow
 
-[Lid-driven cavity](https://github.com/lethe-cfd/lethe/wiki/Example-1--:-Lid%E2%80%90Driven-Cavity-Flow)      
-
-[Taylor‐Couette flow](https://github.com/lethe-cfd/lethe/wiki/Example-2-:-Taylor%E2%80%90Couette-flow)      
-
 [Flow around a cylinder](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder)   
 
 [Flow around a sphere](https://github.com/lethe-cfd/lethe/wiki/Example-4-:-3D-Flow-around-a-Sphere)
