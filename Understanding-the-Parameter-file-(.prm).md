@@ -3,7 +3,6 @@ The documentation for the parameter files is currently under migration to the ne
 
 
  1. [Boundary conditions - Multiphysics](#boundary-conditions---multiphysics)
- 1. [Non-Linear Solver Control](#non-linear-solver-control)
  1. [Linear Solver Control](#linear-solver-control)
  1. [Dynamic flow control](#dynamic-flow-control)
  1. [Interface Sharpening](#interface-sharpening)
@@ -59,34 +58,6 @@ end
 
 * `type` : This is the type of boundary condition been imposed. At the moment, only dirichlet boundary conditions can be imposed for tracer.
 
-
-
-
-## Non-Linear Solver Control
-The Navier-Stokes equations (and other) are non-linear equation. This section controls the non-linear solver used within lethe.
-
-<pre><code>subsection non-linear solver
-  # Maximum number of Newton Iterations
-  set max iterations     = 10
-
-  # Non-linear solver that will be used. Choices is newton.
-  set solver             = newton
-
-  # Newton solver tolerance
-  set tolerance          = 1e-6
-
-  # Tolerance for the acceptation of the step
-  set step tolerance     = 0.9
-
-  # State whether from the non-linear solver should be printed Choices are
-  # <quiet|verbose>.
-  set verbosity          = verbose
-end
-</code></pre>
-
-* Lethe currently has one `solver` for non-linear equations. The `newton` solver is a Newton-Raphson solver which recalculates the jacobian matrix at every iteration. 
-* The `verbosity` options enables the display of the residual at each non-linear iteration. This allow ones to monitor how the non-linear iterations are progressing.
-* The `step tolerance` option controls how much the L2 norm of the residual must decrease for a non-linear step to be accepted. If the new_residual < old_residual * step tolerance, than a newton iteration is accepted. If this condition is not reached, then a theta weighting of the step is applied until this condition is reached.
 
 ## Linear Solver Control
 In these subsections, the control options of linear solvers are specified. These control options may include solution method, maximum number of iterations, tolerance, residual precision and preconditioner information.
