@@ -4,7 +4,6 @@ The documentation for the parameter files is currently under migration to the ne
 
  1. [Boundary conditions - Multiphysics](#boundary-conditions---multiphysics)
  1. [Linear Solver Control](#linear-solver-control)
- 1. [Dynamic flow control](#dynamic-flow-control)
  1. [Interface Sharpening](#interface-sharpening)
 
 
@@ -135,34 +134,6 @@ the amg solver always outperforms the gmres or bicgstab for 2D steady-state prob
 end
 </code></pre>
 
-
-
-## Dynamic flow control
-This subsection's purpose is to enable a dynamic flow control. When a periodic boundary condition is set, the flow must be controlled at inlet. It calculates a Beta coefficient at each time step and may be added to a source term. If the chosen wall boundary to force the flow is at inlet, the volumetric flow rate targeted must be negative since outward normal vector is used. Therefore, if the chosen wall boundary is at outlet, volumetric flow rate must be positive.
-
-<pre><code>subsection flow control
- # Enable the dynamic flow control
- set enable = true
-
- # Volumetric flow rate targeted (negative if at inlet)
- set volumetric flow rate = -91.75
- 
- # Wall boundary where the flow is adjusted
- set boundary id = 0
-
- # Flow direction
- set flow direction = 0
-
- # Initial Beta coefficient
- set initial beta = 100
- 
-end
-</code></pre>
-
-* The `volumetric flow rate` parameter set a flow rate where the algorithm will target at each time step. Important : when there is a periodic boundary, the wall boundary should be at inlet only and if the chosen wall boundary is at inlet, flow rate must be negative and vice versa.
-* The `boundary id` parameter is the wall boundary where the flow rate intended is controlled. (inlet or outlet).
-* The `flow direction` parameter set the absolute direction. 0 = x, 1 = y and 2 = z.
-* The `initial beta` parameter set a initial beta coefficient that may speed up the convergence of the flow rate targeted. Some tests should be done to find a good initial beta coefficient.
 
 ## Interface Sharpening
 This subsection includes parameters related to the interface sharpening in VOF simulations of Lethe. 
