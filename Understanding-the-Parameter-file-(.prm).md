@@ -3,7 +3,6 @@ The documentation for the parameter files is currently under migration to the ne
 
 
  1. [Boundary conditions - Multiphysics](#boundary-conditions---multiphysics)
- 1. [Restart](#restart)
  1. [Non-Linear Solver Control](#non-linear-solver-control)
  1. [Linear Solver Control](#linear-solver-control)
  1. [Dynamic flow control](#dynamic-flow-control)
@@ -61,31 +60,6 @@ end
 * `type` : This is the type of boundary condition been imposed. At the moment, only dirichlet boundary conditions can be imposed for tracer.
 
 
-
-
-## Restart
-This subsection controls the restart and checkpointing of the simulation.
-
-<pre><code>subsection restart
-  # Enable checkpointing
-  set checkpoint = true
-
-  # Enable restart from previous checkpoint
-  set restart    = false
-
-  # Prefix for the filename of checkpoints
-  set filename   = restart
-
-  # Frequency for checkpointing
-  set frequency  = 1
-
-end
-</code></pre>
-
-* The `checkpoint` option enables (true) or disables (false) checkpointing.
-* The `restart` option controls if the simulation will be restarted from a previous checkpoint. Turn to `false` for the first checkpoint creation. The simulation will start from the last checkpoint and will finish at the provided `time end` (see [Simulation Control](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-files#simulation-control)).
-* The `filename` option fixes the prefix of all the checkpointing files. :warning: restart files are searched for in the `output path` specified in `subsection simulation control`
-* The frequency controls the checkpointing frequency. Checkpointing is very intensive from an I/O point of view, consequently it should not be done at every iteration.
 
 
 ## Non-Linear Solver Control
