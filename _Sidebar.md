@@ -23,17 +23,11 @@
 
 [Flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)     
 
-[Periodic Hills](https://github.com/lethe-cfd/lethe/wiki/Example-7-:-Periodic-Hills)  
-
-[Taylor‐Couette flow using Nitsche IB](https://github.com/lethe-cfd/lethe/wiki/Taylor-Couette-flow-using-Nitsche-IB)    
-
 [Junction with Tracer on Simplex grid](https://github.com/lethe-cfd/lethe/wiki/Example-16-:-Vessels-Junction-with-Tracer-Physics-on-a-Simplex-Mesh)
 
 ## Multiphysics
 
 [Warming up a viscous fluid](https://github.com/lethe-cfd/lethe/wiki/Warming-up-a-viscous-fluid)  
-
-[Dam break VOF](https://github.com/lethe-cfd/lethe/wiki/Dam-break-VOF)    
 
 <!--- [Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))   
 
