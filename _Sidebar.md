@@ -15,12 +15,6 @@
 
 ## Incompressible flow
 
-[Flow around a cylinder](https://github.com/lethe-cfd/lethe/wiki/Example-3-:-2D-flow-around-a-cylinder)   
-
-[Flow around a sphere](https://github.com/lethe-cfd/lethe/wiki/Example-4-:-3D-Flow-around-a-Sphere)
-
-[Transient flow around an Ahmed body](https://github.com/lethe-cfd/lethe/wiki/Example-8-:-Transient-flow-around-an-Ahmed-body)      
-
 [Flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)     
 
 [Junction with Tracer on Simplex grid](https://github.com/lethe-cfd/lethe/wiki/Example-16-:-Vessels-Junction-with-Tracer-Physics-on-a-Simplex-Mesh)
