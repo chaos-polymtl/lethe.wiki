@@ -21,7 +21,3 @@
 [Tuning Count Calculation Model Parameters with NOMAD](https://github.com/lethe-cfd/lethe/wiki/[WIP]-Tuning-Parameters-with-NOMAD)
 
 [Path Reconstruction with Grid Cells](https://github.com/lethe-cfd/lethe/wiki/[WIP]-Particle-Reconstruction-with-Grid-Cells)
-
-## CFD-DEM
-[Flow through a Packed Bed](https://github.com/lethe-cfd/lethe/wiki/Example-14-:-Flow-through-a-Packed-Bed)
-
