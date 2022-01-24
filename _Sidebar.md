@@ -1,6 +1,3 @@
-# Developer tools
-
-
 # Introduction
 
 ## Parameter files
@@ -16,8 +13,6 @@
 ## Incompressible flow
 
 [Flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)     
-
-[Junction with Tracer on Simplex grid](https://github.com/lethe-cfd/lethe/wiki/Example-16-:-Vessels-Junction-with-Tracer-Physics-on-a-Simplex-Mesh)
 
 ## Radioactive Particle Tracking (RPT)
 
