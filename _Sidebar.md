@@ -19,18 +19,6 @@
 
 [Junction with Tracer on Simplex grid](https://github.com/lethe-cfd/lethe/wiki/Example-16-:-Vessels-Junction-with-Tracer-Physics-on-a-Simplex-Mesh)
 
-## Multiphysics
-
-[Warming up a viscous fluid](https://github.com/lethe-cfd/lethe/wiki/Warming-up-a-viscous-fluid)  
-
-<!--- [Heat transfer with immersed moving body (simple mixer)](https://github.com/lethe-cfd/lethe/wiki/Exemple-12-:-Heat-transfer-with-immersed-moving-body-(simple-mixer))   
-
-[Heat transfer on Lid driven Cavity](https://github.com/lethe-cfd/lethe/wiki/Exemple-11-:-Heat-transfer-on-Lid-driven-Cavity)   
-
-!--->
-
-## Discrete Element Method (DEM)
-
 ## Radioactive Particle Tracking (RPT)
 
 [Photon Count Calculation in a cylindrical vessel](https://github.com/lethe-cfd/lethe/wiki/Photon-count-calculation)
