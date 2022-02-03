@@ -1,18 +1,3 @@
-# Introduction
-
-## Parameter files
-
-[General/FEM parameters](https://github.com/lethe-cfd/lethe/wiki/Understanding-the-Parameter-file-(.prm))
-
-[RPT parameters](https://github.com/lethe-cfd/lethe/wiki/RPT-PARAMETERS)
-
-
-
-# Tutorials
-
-## Incompressible flow
-
-[Flow around a cylinder using the sharp interface method](https://github.com/lethe-cfd/lethe/wiki/Exemple-10-:-2D-flow-around-a-cylinder-using-the-sharp-interface-method)     
 
 ## Radioactive Particle Tracking (RPT)
 
